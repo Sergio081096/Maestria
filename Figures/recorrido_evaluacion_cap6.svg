@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="670.896pt" height="538.2pt" viewBox="0 0 670.896 538.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-13T05:32:37.325831</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.7, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 538.2 
+L 670.896 538.2 
+L 670.896 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 108.95688 61.9371 
+L 561.93912 61.9371 
+Q 569.817072 61.9371 569.817072 55.6515 
+L 569.817072 21.6045 
+Q 569.817072 15.3189 561.93912 15.3189 
+L 108.95688 15.3189 
+Q 101.078928 15.3189 101.078928 21.6045 
+L 101.078928 55.6515 
+Q 101.078928 61.9371 108.95688 61.9371 
+z
+" clip-path="url(#p45653e40cb)" style="fill: #e8efea; stroke: #24364b; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 108.95688 130.0311 
+L 561.93912 130.0311 
+Q 569.817072 130.0311 569.817072 123.7455 
+L 569.817072 84.4605 
+Q 569.817072 78.1749 561.93912 78.1749 
+L 108.95688 78.1749 
+Q 101.078928 78.1749 101.078928 84.4605 
+L 101.078928 123.7455 
+Q 101.078928 130.0311 108.95688 130.0311 
+z
+" clip-path="url(#p45653e40cb)" style="fill: #dcebfa; stroke: #24364b; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 335.448 64.197778 
+Q 335.448 70.055879 335.448 74.572339 
+" clip-path="url(#p45653e40cb)" style="fill: none; stroke: #24364b; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 338.248 68.972339 
+L 335.448 74.572339 
+L 332.648 68.972339 
+z
+" clip-path="url(#p45653e40cb)" style="fill: #24364b; stroke: #24364b; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 108.95688 202.0536 
+L 561.93912 202.0536 
+Q 569.817072 202.0536 569.817072 195.768 
+L 569.817072 153.864 
+Q 569.817072 147.5784 561.93912 147.5784 
+L 108.95688 147.5784 
+Q 101.078928 147.5784 101.078928 153.864 
+L 101.078928 195.768 
+Q 101.078928 202.0536 108.95688 202.0536 
+z
+" clip-path="url(#p45653e40cb)" style="fill: #fff0c7; stroke: #24364b; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 335.448 132.29408 
+Q 335.448 138.674329 335.448 143.712938 
+" clip-path="url(#p45653e40cb)" style="fill: none; stroke: #24364b; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 338.248 138.112938 
+L 335.448 143.712938 
+L 332.648 138.112938 
+z
+" clip-path="url(#p45653e40cb)" style="fill: #24364b; stroke: #24364b; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 118.80432 204.05241 
+Q 118.80432 229.028275 118.80432 252.6625 
+" clip-path="url(#p45653e40cb)" style="fill: none; stroke: #24364b; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 121.60432 247.0625 
+L 118.80432 252.6625 
+L 116.00432 247.0625 
+z
+" clip-path="url(#p45653e40cb)" style="fill: #24364b; stroke: #24364b; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 335.448 204.05241 
+Q 335.448 229.028275 335.448 252.6625 
+" clip-path="url(#p45653e40cb)" style="fill: none; stroke: #24364b; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 338.248 247.0625 
+L 335.448 252.6625 
+L 332.648 247.0625 
+z
+" clip-path="url(#p45653e40cb)" style="fill: #24364b; stroke: #24364b; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 552.09168 204.05241 
+Q 552.09168 229.028275 552.09168 252.6625 
+" clip-path="url(#p45653e40cb)" style="fill: none; stroke: #24364b; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 554.89168 247.0625 
+L 552.09168 252.6625 
+L 549.29168 247.0625 
+z
+" clip-path="url(#p45653e40cb)" style="fill: #24364b; stroke: #24364b; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 28.53612 364.4316 
+L 209.07252 364.4316 
+Q 216.950472 364.4316 216.950472 358.146 
+L 216.950472 263.862 
+Q 216.950472 257.5764 209.07252 257.5764 
+L 28.53612 257.5764 
+Q 20.658168 257.5764 20.658168 263.862 
+L 20.658168 358.146 
+Q 20.658168 364.4316 28.53612 364.4316 
+z
+" clip-path="url(#p45653e40cb)" style="fill: #f1f4f7; stroke: #24364b; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 245.1798 364.4316 
+L 425.7162 364.4316 
+Q 433.594152 364.4316 433.594152 358.146 
+L 433.594152 263.862 
+Q 433.594152 257.5764 425.7162 257.5764 
+L 245.1798 257.5764 
+Q 237.301848 257.5764 237.301848 263.862 
+L 237.301848 358.146 
+Q 237.301848 364.4316 245.1798 364.4316 
+z
+" clip-path="url(#p45653e40cb)" style="fill: #e8efea; stroke: #24364b; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 461.82348 364.4316 
+L 642.35988 364.4316 
+Q 650.237832 364.4316 650.237832 358.146 
+L 650.237832 263.862 
+Q 650.237832 257.5764 642.35988 257.5764 
+L 461.82348 257.5764 
+Q 453.945528 257.5764 453.945528 263.862 
+L 453.945528 358.146 
+Q 453.945528 364.4316 461.82348 364.4316 
+z
+" clip-path="url(#p45653e40cb)" style="fill: #f1f4f7; stroke: #24364b; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 118.80432 366.956096 
+Q 118.80432 383.287974 118.80432 398.27821 
+" clip-path="url(#p45653e40cb)" style="fill: none; stroke: #24364b; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 121.60432 392.67821 
+L 118.80432 398.27821 
+L 116.00432 392.67821 
+z
+" clip-path="url(#p45653e40cb)" style="fill: #24364b; stroke: #24364b; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 335.448 366.956096 
+Q 335.448 383.287974 335.448 398.27821 
+" clip-path="url(#p45653e40cb)" style="fill: none; stroke: #24364b; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 338.248 392.67821 
+L 335.448 398.27821 
+L 332.648 392.67821 
+z
+" clip-path="url(#p45653e40cb)" style="fill: #24364b; stroke: #24364b; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 552.09168 366.956096 
+Q 552.09168 383.287974 552.09168 398.27821 
+" clip-path="url(#p45653e40cb)" style="fill: none; stroke: #24364b; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 554.89168 392.67821 
+L 552.09168 398.27821 
+L 549.29168 392.67821 
+z
+" clip-path="url(#p45653e40cb)" style="fill: #24364b; stroke: #24364b; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 28.53612 516.3336 
+L 642.35988 516.3336 
+Q 650.237832 516.3336 650.237832 510.048 
+L 650.237832 410.526 
+Q 650.237832 404.2404 642.35988 404.2404 
+L 28.53612 404.2404 
+Q 20.658168 404.2404 20.658168 410.526 
+L 20.658168 510.048 
+Q 20.658168 516.3336 28.53612 516.3336 
+z
+" clip-path="url(#p45653e40cb)" style="fill: #fff0c7; stroke: #24364b; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #24364b" transform="translate(254.822219 34.937174)">Orden y ficha de evaluación</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #24364b" transform="translate(206.72257 49.125389)">Contexto, requisitos y respuestas admisibles</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #24364b" transform="translate(251.111672 100.412174)">Ejecución de la configuración</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #24364b" transform="translate(177.624875 114.600389)">Primer intento registrado, incluida cualquier incidencia</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #24364b" transform="translate(195.422023 170.814674)">Comprobación técnica, de formato y de contrato</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; fill: #24364b" transform="translate(199.432648 185.623889)">La aceptación formal no acredita cumplimiento</text>
+   </g>
+   <g id="text_4">
+    <g id="patch_17">
+     <path d="M 61.260632 236.823625 
+L 176.348007 236.823625 
+L 176.348007 222.806375 
+L 61.260632 222.806375 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #24364b" x="118.80432" y="232.68475" transform="rotate(-0 118.80432 232.68475)">Fallo o salida inválida</text>
+   </g>
+   <g id="text_5">
+    <g id="patch_18">
+     <path d="M 269.914187 236.823625 
+L 400.981812 236.823625 
+L 400.981812 222.806375 
+L 269.914187 222.806375 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #24364b" x="335.448" y="232.68475" transform="rotate(-0 335.448 232.68475)">Plan formalmente válido</text>
+   </g>
+   <g id="text_6">
+    <g id="patch_19">
+     <path d="M 501.11543 236.823625 
+L 603.06793 236.823625 
+L 603.06793 222.806375 
+L 501.11543 222.806375 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #24364b" x="552.09168" y="232.68475" transform="rotate(-0 552.09168 232.68475)">Respuesta sin plan</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; fill: #24364b" transform="translate(63.780851 294.213248)">Diagnóstico del fallo</text>
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; fill: #24364b" transform="translate(70.982258 307.537833)">Error de contrato,</text>
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; fill: #24364b" transform="translate(40.946445 320.862417)">transporte o tiempo agotado</text>
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; fill: #24364b" transform="translate(60.290257 334.187002)">Se conserva su causa</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; fill: #24364b" transform="translate(289.537031 294.213248)">Revisión del plan</text>
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; fill: #24364b" transform="translate(267.199594 307.537833)">Subtareas y restricciones</text>
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; fill: #24364b" transform="translate(268.169906 320.862417)">Argumentos y referentes</text>
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; fill: #24364b" transform="translate(297.029531 334.187002)">Dependencias</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; fill: #24364b" transform="translate(492.694211 293.630048)">Revisión de respuesta</text>
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; fill: #24364b" transform="translate(494.929305 306.954633)">Rechazo: adecuación</text>
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; fill: #24364b" transform="translate(491.793086 320.862417)">Aclaración: se registra</text>
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; fill: #24364b" transform="translate(484.711492 334.770202)">Diálogo fuera de alcance</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #24364b" transform="translate(210.132219 442.591309)">Registro de dictámenes y cálculo de métricas</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #24364b" transform="translate(115.156672 456.756645)">En una tarea que exige plan, solo el cumplimiento completo cuenta como éxito.</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #24364b" transform="translate(86.090031 470.32798)">Errores, tiempos agotados y respuestas sin cumplimiento permanecen en el denominador.</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #24364b" transform="translate(187.444719 484.493316)">La recuperación se informa aparte del primer intento.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p45653e40cb">
+   <rect x="7.2" y="7.2" width="656.496" height="523.8"/>
+  </clipPath>
+ </defs>
+</svg>

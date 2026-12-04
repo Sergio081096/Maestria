@@ -1,0 +1,76 @@
+<!doctype html><html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escuchar mi tesis · PDF</title>
+<style>
+:root{color-scheme:light;--ink:#19302c;--accent:#176c5a}*{box-sizing:border-box}body{margin:0;background:#edf1ed;color:var(--ink);font:16px/1.5 system-ui}header{padding:18px 24px;background:white;border-bottom:1px solid #d5ded7}h1{font-size:25px;margin:0}header p{margin:4px 0;color:#53675f}.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:20px;max-width:1550px;margin:auto;padding:20px}.sidebar{position:sticky;top:15px;align-self:start;background:white;border:1px solid #d5ded7;border-radius:14px;padding:18px;max-height:95vh;overflow:auto}h2{font-size:18px;line-height:1.4;margin:0 0 12px}label{display:block;font-size:14px;margin:12px 0}select,input[type=number]{width:100%;padding:9px;border:1px solid #9cad9f;border-radius:7px;background:white;font:inherit}input[type=range]{width:100%;accent-color:var(--accent)}button{font:inherit;padding:9px 12px;border:1px solid #9cad9f;border-radius:8px;cursor:pointer;margin:4px 4px 4px 0;background:white;color:var(--ink)}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}#status{min-height:48px;font-weight:600;margin:12px 0}a{color:var(--accent)}details{font-size:14px;margin:14px 0}summary{cursor:pointer}.muted{font-size:13px;color:#58685f}.error{color:#a32929}.viewer{min-width:0}.viewerbar{display:flex;align-items:center;justify-content:space-between;gap:15px;background:white;border:1px solid #d5ded7;border-radius:12px;padding:10px 16px;margin-bottom:12px}.viewerbar label{margin:0;min-width:140px}.paper{overflow:auto;background:#d8dfdb;padding:14px;min-height:75vh;border-radius:10px}#pdfImage{display:block;width:100%;height:auto;background:white;box-shadow:0 2px 12px #0002;max-width:none;margin:auto}#pdfImage[hidden],#nativePdf[hidden]{display:none}#nativePdf{width:100%;height:83vh;border:0;background:white}#position{font-weight:650}#printed{font-size:13px;color:#58685f}#transcript{white-space:pre-wrap;background:white;padding:18px;border-radius:10px;font:18px/1.8 Georgia,serif}.active{border-color:var(--accent);box-shadow:0 0 0 2px #176c5a33}#clock{font-variant-numeric:tabular-nums;text-align:center}.smallLink{font-size:14px}@media(max-width:850px){.layout{grid-template-columns:1fr;padding:10px}.sidebar{position:static;max-height:none}.paper{padding:6px}.viewerbar{flex-wrap:wrap}header{padding:14px}#nativePdf{height:75vh}}
+@media(max-width:850px){body{padding-bottom:75px}.transport{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;justify-content:center;gap:5px;background:white;padding:10px;border-top:1px solid #9cad9f}.transport button{font-size:14px;padding:9px 8px;margin:0}}
+</style>
+<header><h1>Escuchar mi tesis</h1><p>Escucha una página mientras ves el PDF, con sus imágenes y tablas.</p></header>
+<main class="layout"><aside class="sidebar" id="controls" aria-label="Controles de lectura">
+<h2 id="chapterTitle"></h2><label>Ir a un capítulo <select id="chapter"></select></label>
+<label>Página del PDF <input id="page" type="number" min="1" step="1"></label>
+<div class="row"><button id="prev">← Anterior</button><button id="next">Siguiente →</button></div>
+<label>Voz <select id="voice"><option value="andrea">Andrea · español de Ecuador</option><option value="local">Español local · sin internet</option></select></label>
+<label>Velocidad <select id="speed"><option value="0.8">0,8× · más despacio</option><option value="0.9">0,9× · pausada</option><option value="1">1× · normal</option><option value="1.15">1,15× · ágil</option><option value="1.3">1,3× · rápida</option></select></label>
+<label>Cuándo hacer una pausa <select id="block"><option value="1">Al terminar cada página</option><option value="2">Cada 2 páginas</option><option value="5">Cada 5 páginas</option><option value="0">Continuar hasta que pause</option></select></label>
+<div class="transport"><button class="primary" id="play">▶ Escuchar página</button><button id="pause" disabled>⏸ Pausar</button><button id="repeat">↺ Repetir página</button></div>
+<div id="status" role="status" aria-live="polite">Listo para escuchar.</div>
+<input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Posición dentro del audio" disabled><div class="muted" id="clock">0:00 / 0:00</div>
+<details><summary>Cómo funciona</summary><p id="notice"></p><p>Andrea necesita internet para generar el audio de cada página nueva. El texto se envía al servicio de voz de Microsoft y el audio queda guardado en tu computadora. Puedes repetir los audios guardados sin conexión.</p><p>El número del PDF incluye portada e índices. La numeración impresa se indica junto a la página. Cambiar de página detiene la narración actual.</p><p>La vista «Página completa» muestra la página original renderizada; «PDF seleccionable» permite seleccionar texto con el visor del navegador. Ambas muestran la misma página que se está narrando.</p></details>
+<p id="storage" class="muted"></p></aside>
+<section class="viewer" aria-label="Visor de la tesis"><div class="viewerbar"><div><div id="position"></div><div id="printed"></div></div><label>Vista <select id="view"><option value="image">Página completa</option><option value="pdf">PDF seleccionable</option></select></label></div>
+<div class="viewerbar"><label>Ampliación <input type="range" id="zoom" min="80" max="200" value="100" step="10"></label><span id="zoomLabel">100 %</span><a class="smallLink" id="openPdf" href="/tesis.pdf" target="_blank" rel="noopener">Abrir PDF completo ↗</a></div>
+<div class="paper" id="paper"><img id="pdfImage" alt="Página de la tesis"><iframe id="nativePdf" title="Página actual del PDF" hidden></iframe></div><p class="muted" id="imageStatus" role="status"></p>
+<details><summary>Texto que se está narrando</summary><div id="transcript"></div></details></section></main>
+<script id="data" type="application/json">__DATA__</script><script>
+'use strict';
+const data=JSON.parse(document.getElementById('data').textContent),pages=data.pages,$=id=>document.getElementById(id),synth=window.speechSynthesis,key='tesis-lector-pdf-v1';
+let state={page:data.defaultPage,voice:'andrea',speed:'0.9',block:'1',view:'image',zoom:100,pdf:data.pdf_sha256},audio=null,utterance=null,token=0,playing=false,paused=false,readInBlock=0,migration='';
+try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&Number.isInteger(saved.page)&&pages[saved.page-1]){state={...state,...saved};if(saved.pdf!==data.pdf_sha256)migration='El PDF cambió. Comprueba la página antes de continuar.';state.pdf=data.pdf_sha256;}
+ else{const old=JSON.parse(localStorage.getItem('tesis-lector-avance-v1')||'null');if(old){const title=data.legacySections[old.section]?.chapterTitle;state.page=data.chapters.find(c=>c.title===title)?.page||data.defaultPage;state.voice=old.voice||'andrea';state.speed=old.speed||'0.9';migration='Lectura por páginas activada. Retomamos el inicio del capítulo que tenías abierto.';}}}catch(e){}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));$('storage').textContent='Página y preferencias guardadas en este navegador.';}catch(e){$('storage').textContent='No se pudo guardar el avance; anota tu página antes de cerrar.';}}
+function current(){return pages[state.page-1];}
+const preloadedAudio=new Set();
+function audioUrl(page,voice){return '/audio/'+page.id+(voice==='andrea'?'.mp3':'.wav');}
+function preloadNext(){
+ if(!['local','andrea'].includes(state.voice))return;
+ const next=pages.slice(state.page).find(page=>page.text);
+ if(!next)return;
+ const url=audioUrl(next,state.voice);
+ if(preloadedAudio.has(url))return;
+ preloadedAudio.add(url);
+ fetch(url).then(async response=>{if(!response.ok)throw new Error('Precarga no disponible');await response.arrayBuffer();})
+  .catch(()=>preloadedAudio.delete(url));
+}
+function message(text,error=false){$('status').textContent=text;$('status').className=error?'error':'';}
+function buttons(){$('controls').classList.toggle('active',playing&&!paused);$('pause').disabled=!playing||paused;$('play').disabled=playing&&!paused;}
+function stop(){token++;if(audio){audio.pause();audio.removeAttribute('src');audio.load();audio=null;}if(synth)synth.cancel();utterance=null;playing=false;paused=false;buttons();}
+function clock(t){if(!Number.isFinite(t))return '0:00';return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');}
+function audioTime(){const duration=audio?.duration||0,time=audio?.currentTime||0;$('seek').disabled=!Number.isFinite(duration)||duration<=0;$('seek').max=Number.isFinite(duration)&&duration>0?duration:1;$('seek').value=time;$('clock').textContent=clock(time)+' / '+clock(duration);}
+function render(){const page=current();$('page').value=state.page;$('chapterTitle').textContent=page.chapter;const chapter=[...data.chapters].reverse().find(c=>c.page<=state.page);$('chapter').value=chapter.page;
+ $('position').textContent=`Página ${state.page} de ${pages.length} del PDF`;$('printed').textContent=`Numeración impresa: ${page.label}`;$('prev').disabled=state.page===1;$('next').disabled=state.page===pages.length;$('transcript').textContent=page.text||'Esta página no contiene texto narrable.';
+ $('openPdf').href='/tesis.pdf#page='+state.page;$('view').value=state.view;$('zoom').value=state.zoom;$('zoomLabel').textContent=state.zoom+' %';$('pdfImage').style.width=state.zoom+'%';$('pdfImage').alt=`Página ${state.page} del PDF de la tesis. Numeración impresa: ${page.label}.`;
+ $('pdfImage').hidden=state.view!=='image';$('nativePdf').hidden=state.view!=='pdf';$('zoom').disabled=state.view==='pdf';
+ if(state.view==='image'){$('nativePdf').removeAttribute('src');$('imageStatus').textContent='Cargando la página…';$('pdfImage').src='/pagina/'+state.page+'.png';}
+ else{$('imageStatus').textContent='Si tu navegador no muestra el PDF, elige Página completa.';$('nativePdf').src='/pagina/'+state.page+'.pdf#toolbar=1&navpanes=0&view=FitH';}
+ $('paper').scrollLeft=0;audioTime();buttons();save();}
+function move(number){if(!Number.isInteger(number)||number<1||number>pages.length){$('page').value=state.page;message('Elige una página entre 1 y '+pages.length+'.',true);return;}stop();state.page=number;readInBlock=0;render();message('Página lista. Pulsa Escuchar página.');}
+function completed(myToken){if(myToken!==token)return;playing=false;paused=false;readInBlock++;buttons();if(state.page===pages.length){message('Terminaste la última página del PDF.');return;}
+ if(Number(state.block)>0&&readInBlock>=Number(state.block)){message('Página terminada. Puedes mirar las figuras y tablas, repetir o pasar a la siguiente.');readInBlock=0;return;}state.page++;render();start(false);}
+function start(resetBlock=true){if(paused){if(audio)audio.play().then(()=>{paused=false;buttons();message('Escuchando esta página.');}).catch(()=>message('No se pudo reanudar. Pulsa Repetir página.',true));else if(synth){synth.resume();paused=false;buttons();message('Escuchando esta página.');}return;}
+ stop();if(resetBlock)readInBlock=0;if(!current().text){message('Esta página no contiene texto narrable. Puedes verla y pasar a la siguiente.');return;}const myToken=token;playing=true;buttons();
+ if(['local','andrea'].includes(state.voice)){if(location.protocol==='file:'){playing=false;buttons();message('Abre el lector en http://127.0.0.1:8765.',true);return;}
+  message('Preparando el audio de la página…');audio=new Audio(audioUrl(current(),state.voice));audio.playbackRate=Number(state.speed);audio.preservesPitch=true;audio.onplaying=()=>{if(myToken===token){message('Escuchando esta página.');preloadNext();}};audio.onloadedmetadata=audioTime;audio.ontimeupdate=audioTime;audio.onended=()=>completed(myToken);
+  audio.onerror=()=>{if(myToken!==token)return;playing=false;buttons();message('No se pudo cargar el audio. Comprueba que el servidor esté activo y, para Andrea, que haya internet. También puedes usar la voz local.',true);};audio.play().catch(()=>{if(myToken===token){playing=false;buttons();message('No se pudo iniciar el audio. Pulsa Escuchar página para intentar de nuevo.',true);}});
+ }else{const voice=synth?.getVoices().find(v=>v.voiceURI===state.voice);if(!voice){playing=false;buttons();message('Elige Andrea o la voz local.',true);return;}
+  utterance=new SpeechSynthesisUtterance(current().text);utterance.voice=voice;utterance.lang=voice.lang;utterance.rate=Number(state.speed);utterance.onstart=()=>{if(myToken===token)message('Escuchando esta página.');};utterance.onend=()=>completed(myToken);utterance.onerror=()=>{if(myToken===token){playing=false;buttons();message('La voz se interrumpió. Puedes usar Andrea o la voz local.',true);}};synth.speak(utterance);
+ }}
+for(const chapter of data.chapters){const option=document.createElement('option');option.value=chapter.page;option.textContent=chapter.title;$('chapter').append(option);}$('page').max=pages.length;$('notice').textContent=data.notice;
+for(const id of ['speed','block','view']){if([...$(id).options].some(o=>o.value===String(state[id])))$(id).value=state[id];else state[id]=$(id).value;}
+function voices(){const fixed=[...$('voice').options].filter(o=>['andrea','local'].includes(o.value));$('voice').replaceChildren(...fixed);for(const v of synth?.getVoices().filter(v=>v.lang.toLowerCase().startsWith('es'))||[]){const o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name+' · '+v.lang;$('voice').append(o);}if(![...$('voice').options].some(o=>o.value===state.voice))state.voice='andrea';$('voice').value=state.voice;}
+voices();if(synth)synth.addEventListener('voiceschanged',voices);$('play').onclick=()=>start();$('repeat').onclick=()=>{stop();start();};$('pause').onclick=()=>{if(audio)audio.pause();else if(synth)synth.pause();paused=true;buttons();message('En pausa. Pulsa Escuchar página para continuar.');};
+$('prev').onclick=()=>move(state.page-1);$('next').onclick=()=>move(state.page+1);$('page').onchange=()=>move(Number($('page').value));$('chapter').onchange=()=>move(Number($('chapter').value));$('voice').onchange=()=>{stop();state.voice=$('voice').value;save();message('Voz seleccionada. Pulsa Escuchar página.');};
+$('speed').onchange=()=>{state.speed=$('speed').value;if(audio)audio.playbackRate=Number(state.speed);else if(playing){stop();message('Velocidad ajustada. Pulsa Escuchar página para repetir.');}save();};$('block').onchange=()=>{state.block=$('block').value;readInBlock=0;save();};$('seek').oninput=()=>{if(audio&&Number.isFinite(audio.duration)){audio.currentTime=Number($('seek').value);audioTime();}};
+$('view').onchange=()=>{state.view=$('view').value;render();};$('zoom').oninput=()=>{state.zoom=Number($('zoom').value);$('pdfImage').style.width=state.zoom+'%';$('zoomLabel').textContent=state.zoom+' %';save();};$('pdfImage').onload=()=>{$('imageStatus').textContent='Página original del PDF, con sus figuras y tablas.';};$('pdfImage').onerror=()=>{$('imageStatus').textContent='No se pudo mostrar la página. Comprueba el servidor o prueba PDF seleccionable.';};
+window.addEventListener('pagehide',()=>{stop();save();});render();if(migration)message(migration);
+</script></html>

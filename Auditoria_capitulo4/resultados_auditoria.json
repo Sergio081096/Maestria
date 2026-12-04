@@ -1,0 +1,648 @@
+{
+  "audited_at_utc": "2026-11-04T08:43:26.059913+00:00",
+  "scope": "Auditoría actual; no acredita las ejecuciones históricas de generación o entrenamiento.",
+  "dataset": {
+    "path": "/home/sergio/Qwen2.5-7B/data/datasets/dataset_gpsr.jsonl",
+    "sha256": "0695f400370b93abbe97fc403a2acaa9f2d6bc8241667788bd466c6ad7c1c406",
+    "categories": {
+      "people": 20000,
+      "objects": 20000
+    },
+    "normalized_duplicates": 0,
+    "observed_variants_per_family": {
+      "answerQuestionOfPersInRoom": 3,
+      "bringMeObjFromPlcmt": 3,
+      "bringObjFromTo": 3,
+      "countClothPrsInRoom": 3,
+      "countObjOnPlcmt": 3,
+      "countPrsInRoom": 3,
+      "findNameInRoom": 3,
+      "findObjInRoom": 3,
+      "findObjectInRoomSimple": 3,
+      "findPrsInRoom": 3,
+      "followNameFromBeacToRoom": 3,
+      "followPrsAtLoc": 3,
+      "goToLoc": 3,
+      "greetClothDscInRm": 3,
+      "greetNameInRm": 3,
+      "greetNameInRoomSimple": 3,
+      "guideClothPrsFromBeacToBeac": 3,
+      "guideNameFromBeacToBeac": 3,
+      "guidePrsFromBeacToBeac": 3,
+      "meetNameAtLocThenFindInRm": 3,
+      "meetPrsAtBeac": 3,
+      "simpleGoToLoc": 3,
+      "takeObjFromPlcmt": 3,
+      "takeObjInRoom": 3,
+      "talkInfoToGestPrsInRoom": 3,
+      "tellCatPropOnPlcmt": 3,
+      "tellObjPropOnPlcmt": 3,
+      "tellPrsInfoAtLocToPrsAtLoc": 3,
+      "tellPrsInfoInLoc": 3
+    }
+  },
+  "validation": {
+    "totals": {
+      "rows": 40000,
+      "valid": 40000,
+      "clips_checked": 200,
+      "clips_planifiable": 200
+    },
+    "families": {
+      "guidePrsFromBeacToBeac": 1260,
+      "talkInfoToGestPrsInRoom": 1260,
+      "takeObjFromPlcmt": 2687,
+      "findObjInRoom": 2687,
+      "guideNameFromBeacToBeac": 1260,
+      "findObjectInRoomSimple": 2686,
+      "countClothPrsInRoom": 1163,
+      "bringObjFromTo": 2686,
+      "bringMeObjFromPlcmt": 2686,
+      "meetPrsAtBeac": 1260,
+      "greetNameInRoomSimple": 1260,
+      "goToLoc": 3947,
+      "followPrsAtLoc": 545,
+      "findNameInRoom": 1260,
+      "tellCatPropOnPlcmt": 900,
+      "greetNameInRm": 1260,
+      "greetClothDscInRm": 1260,
+      "guideClothPrsFromBeacToBeac": 1260,
+      "takeObjInRoom": 2686,
+      "simpleGoToLoc": 89,
+      "countObjOnPlcmt": 159,
+      "tellPrsInfoAtLocToPrsAtLoc": 1260,
+      "findPrsInRoom": 1260,
+      "meetNameAtLocThenFindInRm": 1260,
+      "followNameFromBeacToRoom": 1260,
+      "answerQuestionOfPersInRoom": 143,
+      "tellPrsInfoInLoc": 204,
+      "tellObjPropOnPlcmt": 136,
+      "countPrsInRoom": 216
+    },
+    "entity_kinds": {
+      "person": 22597,
+      "object": 20000
+    },
+    "goal_signatures": {
+      "go -> find -> guide": 5040,
+      "go -> find -> tell": 3556,
+      "go -> find -> take -> go -> find -> deliver": 2686,
+      "go -> find -> take -> deliver": 5373,
+      "go -> find -> take -> place": 5374,
+      "go -> find": 3946,
+      "go -> count": 1538,
+      "go -> find -> follow": 3065,
+      "go -> find -> greet": 1260,
+      "go -> find -> greet -> tell": 840,
+      "go -> find -> greet -> follow": 840,
+      "go -> find -> take": 2686,
+      "go": 89,
+      "go -> find -> save -> go -> find -> tell": 1260,
+      "go -> find -> go -> find": 1260,
+      "go -> find -> greet -> guide": 840,
+      "go -> find -> answer_question": 143,
+      "go -> find -> save -> go -> tell": 204
+    },
+    "family_goal_signatures": {
+      "guidePrsFromBeacToBeac": {
+        "go -> find -> guide": 1260
+      },
+      "talkInfoToGestPrsInRoom": {
+        "go -> find -> tell": 1260
+      },
+      "takeObjFromPlcmt": {
+        "go -> find -> take -> go -> find -> deliver": 895,
+        "go -> find -> take -> deliver": 896,
+        "go -> find -> take -> place": 896
+      },
+      "findObjInRoom": {
+        "go -> find -> take -> place": 896,
+        "go -> find -> take -> deliver": 896,
+        "go -> find -> take -> go -> find -> deliver": 895
+      },
+      "guideNameFromBeacToBeac": {
+        "go -> find -> guide": 1260
+      },
+      "findObjectInRoomSimple": {
+        "go -> find": 2686
+      },
+      "countClothPrsInRoom": {
+        "go -> count": 1163
+      },
+      "bringObjFromTo": {
+        "go -> find -> take -> place": 2686
+      },
+      "bringMeObjFromPlcmt": {
+        "go -> find -> take -> deliver": 2686
+      },
+      "meetPrsAtBeac": {
+        "go -> find -> follow": 420,
+        "go -> find -> tell": 420,
+        "go -> find -> guide": 420
+      },
+      "greetNameInRoomSimple": {
+        "go -> find -> greet": 1260
+      },
+      "goToLoc": {
+        "go -> find -> follow": 420,
+        "go -> find -> take -> place": 896,
+        "go -> find -> take -> deliver": 895,
+        "go -> find -> take -> go -> find -> deliver": 896,
+        "go -> find -> guide": 420,
+        "go -> find -> tell": 420
+      },
+      "followPrsAtLoc": {
+        "go -> find -> follow": 545
+      },
+      "findNameInRoom": {
+        "go -> find": 1260
+      },
+      "tellCatPropOnPlcmt": {
+        "go -> find -> tell": 900
+      },
+      "greetNameInRm": {
+        "go -> find -> greet -> tell": 420,
+        "go -> find -> greet -> follow": 420,
+        "go -> find -> greet -> guide": 420
+      },
+      "greetClothDscInRm": {
+        "go -> find -> greet -> tell": 420,
+        "go -> find -> greet -> follow": 420,
+        "go -> find -> greet -> guide": 420
+      },
+      "guideClothPrsFromBeacToBeac": {
+        "go -> find -> guide": 1260
+      },
+      "takeObjInRoom": {
+        "go -> find -> take": 2686
+      },
+      "simpleGoToLoc": {
+        "go": 89
+      },
+      "countObjOnPlcmt": {
+        "go -> count": 159
+      },
+      "tellPrsInfoAtLocToPrsAtLoc": {
+        "go -> find -> save -> go -> find -> tell": 1260
+      },
+      "findPrsInRoom": {
+        "go -> find -> tell": 420,
+        "go -> find -> follow": 420,
+        "go -> find -> guide": 420
+      },
+      "meetNameAtLocThenFindInRm": {
+        "go -> find -> go -> find": 1260
+      },
+      "followNameFromBeacToRoom": {
+        "go -> find -> follow": 1260
+      },
+      "answerQuestionOfPersInRoom": {
+        "go -> find -> answer_question": 143
+      },
+      "tellPrsInfoInLoc": {
+        "go -> find -> save -> go -> tell": 204
+      },
+      "tellObjPropOnPlcmt": {
+        "go -> find -> tell": 136
+      },
+      "countPrsInRoom": {
+        "go -> count": 216
+      }
+    },
+    "surface_templates": {
+      "guidePrsFromBeacToBeac": {
+        "guidePrsFromBeacToBeac:v2": 412,
+        "guidePrsFromBeacToBeac:v3": 410,
+        "guidePrsFromBeacToBeac:v1": 438
+      },
+      "talkInfoToGestPrsInRoom": {
+        "talkInfoToGestPrsInRoom:v3": 428,
+        "talkInfoToGestPrsInRoom:v2": 413,
+        "talkInfoToGestPrsInRoom:v1": 419
+      },
+      "takeObjFromPlcmt": {
+        "takeObjFromPlcmt:v1": 874,
+        "takeObjFromPlcmt:v3": 907,
+        "takeObjFromPlcmt:v2": 906
+      },
+      "findObjInRoom": {
+        "findObjInRoom:v3": 925,
+        "findObjInRoom:v1": 885,
+        "findObjInRoom:v2": 877
+      },
+      "guideNameFromBeacToBeac": {
+        "guideNameFromBeacToBeac:v1": 416,
+        "guideNameFromBeacToBeac:v3": 430,
+        "guideNameFromBeacToBeac:v2": 414
+      },
+      "findObjectInRoomSimple": {
+        "findObjectInRoomSimple:v3": 550,
+        "findObjectInRoomSimple:v1": 941,
+        "findObjectInRoomSimple:v2": 1195
+      },
+      "countClothPrsInRoom": {
+        "countClothPrsInRoom:v2": 385,
+        "countClothPrsInRoom:v1": 389,
+        "countClothPrsInRoom:v3": 389
+      },
+      "bringObjFromTo": {
+        "bringObjFromTo:v1": 872,
+        "bringObjFromTo:v3": 899,
+        "bringObjFromTo:v2": 915
+      },
+      "bringMeObjFromPlcmt": {
+        "bringMeObjFromPlcmt:v3": 501,
+        "bringMeObjFromPlcmt:v1": 893,
+        "bringMeObjFromPlcmt:v2": 1292
+      },
+      "meetPrsAtBeac": {
+        "meetPrsAtBeac:v1": 467,
+        "meetPrsAtBeac:v3": 417,
+        "meetPrsAtBeac:v2": 376
+      },
+      "greetNameInRoomSimple": {
+        "greetNameInRoomSimple:v2": 406,
+        "greetNameInRoomSimple:v1": 399,
+        "greetNameInRoomSimple:v3": 455
+      },
+      "goToLoc": {
+        "goToLoc:v3": 1293,
+        "goToLoc:v1": 1326,
+        "goToLoc:v2": 1328
+      },
+      "followPrsAtLoc": {
+        "followPrsAtLoc:v3": 176,
+        "followPrsAtLoc:v2": 186,
+        "followPrsAtLoc:v1": 183
+      },
+      "findNameInRoom": {
+        "findNameInRoom:v1": 475,
+        "findNameInRoom:v3": 216,
+        "findNameInRoom:v2": 569
+      },
+      "tellCatPropOnPlcmt": {
+        "tellCatPropOnPlcmt:v3": 304,
+        "tellCatPropOnPlcmt:v1": 295,
+        "tellCatPropOnPlcmt:v2": 301
+      },
+      "greetNameInRm": {
+        "greetNameInRm:v2": 425,
+        "greetNameInRm:v1": 406,
+        "greetNameInRm:v3": 429
+      },
+      "greetClothDscInRm": {
+        "greetClothDscInRm:v1": 397,
+        "greetClothDscInRm:v3": 452,
+        "greetClothDscInRm:v2": 411
+      },
+      "guideClothPrsFromBeacToBeac": {
+        "guideClothPrsFromBeacToBeac:v3": 437,
+        "guideClothPrsFromBeacToBeac:v1": 427,
+        "guideClothPrsFromBeacToBeac:v2": 396
+      },
+      "takeObjInRoom": {
+        "takeObjInRoom:v1": 870,
+        "takeObjInRoom:v2": 933,
+        "takeObjInRoom:v3": 883
+      },
+      "simpleGoToLoc": {
+        "simpleGoToLoc:v1": 43,
+        "simpleGoToLoc:v2": 23,
+        "simpleGoToLoc:v3": 23
+      },
+      "countObjOnPlcmt": {
+        "countObjOnPlcmt:v1": 52,
+        "countObjOnPlcmt:v3": 54,
+        "countObjOnPlcmt:v2": 53
+      },
+      "tellPrsInfoAtLocToPrsAtLoc": {
+        "tellPrsInfoAtLocToPrsAtLoc:v3": 432,
+        "tellPrsInfoAtLocToPrsAtLoc:v1": 427,
+        "tellPrsInfoAtLocToPrsAtLoc:v2": 401
+      },
+      "findPrsInRoom": {
+        "findPrsInRoom:v3": 402,
+        "findPrsInRoom:v2": 432,
+        "findPrsInRoom:v1": 426
+      },
+      "meetNameAtLocThenFindInRm": {
+        "meetNameAtLocThenFindInRm:v2": 414,
+        "meetNameAtLocThenFindInRm:v1": 436,
+        "meetNameAtLocThenFindInRm:v3": 410
+      },
+      "followNameFromBeacToRoom": {
+        "followNameFromBeacToRoom:v3": 422,
+        "followNameFromBeacToRoom:v1": 403,
+        "followNameFromBeacToRoom:v2": 435
+      },
+      "answerQuestionOfPersInRoom": {
+        "answerQuestionOfPersInRoom:v2": 47,
+        "answerQuestionOfPersInRoom:v3": 48,
+        "answerQuestionOfPersInRoom:v1": 48
+      },
+      "tellPrsInfoInLoc": {
+        "tellPrsInfoInLoc:v2": 67,
+        "tellPrsInfoInLoc:v3": 70,
+        "tellPrsInfoInLoc:v1": 67
+      },
+      "tellObjPropOnPlcmt": {
+        "tellObjPropOnPlcmt:v3": 47,
+        "tellObjPropOnPlcmt:v2": 43,
+        "tellObjPropOnPlcmt:v1": 46
+      },
+      "countPrsInRoom": {
+        "countPrsInRoom:v3": 71,
+        "countPrsInRoom:v2": 70,
+        "countPrsInRoom:v1": 75
+      }
+    },
+    "slot_coverage": {
+      "1.go.target": 40000,
+      "2.find.target": 38373,
+      "2.find.kind": 38373,
+      "2.find.pose": 1777,
+      "3.guide.target": 5040,
+      "3.guide.to": 5040,
+      "2.find.gesture": 3282,
+      "3.tell.target": 3556,
+      "3.take.target": 16119,
+      "4.go.target": 4150,
+      "5.find.target": 3946,
+      "5.find.kind": 3946,
+      "5.find.pose": 651,
+      "6.deliver.target": 2686,
+      "6.deliver.arg2": 2686,
+      "4.deliver.target": 5373,
+      "4.deliver.to": 5373,
+      "4.place.target": 5374,
+      "4.place.in": 1371,
+      "2.count.target": 1538,
+      "2.count.kind": 1538,
+      "2.count.wearing": 1163,
+      "4.place.at": 2686,
+      "3.follow.target": 3065,
+      "3.greet.target": 3780,
+      "3.follow.to": 1944,
+      "2.find.property": 1036,
+      "3.tell.property": 1036,
+      "4.tell.target": 840,
+      "2.find.wearing": 2520,
+      "4.follow.target": 840,
+      "4.place.on": 1317,
+      "3.save.target": 1464,
+      "6.tell.target": 1260,
+      "3.go.target": 1260,
+      "4.find.target": 1260,
+      "4.find.kind": 1260,
+      "4.guide.target": 840,
+      "4.guide.to": 840,
+      "5.find.gesture": 671,
+      "4.follow.to": 391,
+      "3.answer_question.target": 143,
+      "5.tell.target": 204,
+      "2.count.pose": 87,
+      "2.count.gesture": 129
+    },
+    "issues": {},
+    "clips_by_family": {
+      "guidePrsFromBeacToBeac": {
+        "ok": 14
+      },
+      "talkInfoToGestPrsInRoom": {
+        "ok": 7
+      },
+      "takeObjFromPlcmt": {
+        "ok": 13
+      },
+      "findObjInRoom": {
+        "ok": 12
+      },
+      "guideNameFromBeacToBeac": {
+        "ok": 8
+      },
+      "findObjectInRoomSimple": {
+        "ok": 15
+      },
+      "countClothPrsInRoom": {
+        "ok": 7
+      },
+      "bringObjFromTo": {
+        "ok": 14
+      },
+      "bringMeObjFromPlcmt": {
+        "ok": 10
+      },
+      "meetPrsAtBeac": {
+        "ok": 2
+      },
+      "greetNameInRoomSimple": {
+        "ok": 8
+      },
+      "goToLoc": {
+        "ok": 20
+      },
+      "followPrsAtLoc": {
+        "ok": 6
+      },
+      "findNameInRoom": {
+        "ok": 4
+      },
+      "tellCatPropOnPlcmt": {
+        "ok": 6
+      },
+      "greetNameInRm": {
+        "ok": 7
+      },
+      "greetClothDscInRm": {
+        "ok": 5
+      },
+      "guideClothPrsFromBeacToBeac": {
+        "ok": 5
+      },
+      "takeObjInRoom": {
+        "ok": 13
+      },
+      "simpleGoToLoc": {
+        "ok": 2
+      },
+      "countObjOnPlcmt": {
+        "ok": 2
+      },
+      "tellPrsInfoAtLocToPrsAtLoc": {
+        "ok": 6
+      },
+      "findPrsInRoom": {
+        "ok": 4
+      },
+      "meetNameAtLocThenFindInRm": {
+        "ok": 3
+      },
+      "followNameFromBeacToRoom": {
+        "ok": 7
+      }
+    }
+  },
+  "clips_selection": "Primeras 200 secuencias válidas en orden de lectura; no muestra aleatoria.",
+  "clips_rules": {
+    "path": "/home/sergio/Justina/src/Planning/clips/clips_node/clips_rules/goals_planning.clp",
+    "sha256": "dcbb00056c9c42dbf75a229d40b6ce8ec70259f03fe3b12a913af71a4bbada74"
+  },
+  "catalog_issues": [
+    {
+      "severity": "warning",
+      "code": "duplicates",
+      "message": "objects: bowl, cup, plate"
+    },
+    {
+      "severity": "warning",
+      "code": "object_case",
+      "message": "objetos con mayúsculas que no deben usarse para inferir tipo: Water"
+    },
+    {
+      "severity": "warning",
+      "code": "name_catalog_drift",
+      "message": "solo CompetitionTemplate=adel, angel, paris, simone; solo Justina=abraham, adam, adeline, adrian, aidan, alan, albert, alex, alexander, alexandra, alfred, ali, alice, alison, alistair, aljoscha, allison, alvin, amanda, amber, amelia, amy, anas, andre, andrea, andrew, angela, annabelle, anthony, archer, archie, aria, arlo, arthur, asher, ashley, ashton, athena, atlas, atticus, audrey, aurora, austin, autumn, ava, avery, barbara, barrett, barry, beatrice, beau, bella, benjamin, bennett, bernard, bernardo, beverly, billy, blair, blake, bobby, bonnie, bradley, brady, brandon, brayden, brendan, brennan, brent, brett, brian, brock, brody, brooke, brooklyn, brooks, bruce, bryan, bryce, bryson, byron, caleb, callum, calvin, cameron, camila, carl, caroline, carolyn, carter, casey, cassandra, catherine, cedric, chad, chantal, charles, charlotte, chase, chayud, chester, chloe, chris, christian, christina, christoph, christopher, cicely, claire, clara, clarence, clark, clayton, clifford, clifton, clinton, clive, cody, cohen, cole, colin, connor, conrad, cooper, cora, corbin, corey, craig, crystal, curtis, daiki, daisy, dakota, dallas, dalton, damian, damien, damon, dan, daniela, danielle, danny, dante, daphne, darlene, darren, dash, dawn, dawson, dean, deborah, debra, declan, deef, delilah, dennis, derek, derrick, desmond, destiny, devin, devon, dexter, diana, diane, diego, dillon, dishant, dominic, don, donald, donna, donovan, dorian, dorothy, douglas, drake, drew, duncan, dustin, dwayne, dwight, dylan, earl, easton, eden, edgar, edison, edith, edmund, edward, edwin, eleanor, elena, eli, eliana, elias, elijah, elisson, eliza, elizabeth, ella, ellen, ellie, elliot, elliott, ellis, elmer, eloise, elsa, elten, elvis, emerson, emery, emiel, emma, emmanuel, emmett, emy, eric, erica, erick, erik, erin, ernest, esther, ethan, eugene, eva, evan, evelyn, everett, ezekiel, ezra, fabian, fabrice, faith, fanqin, faye, felicity, felix, fernando, finley, finn, fiona, flora, florence, floyd, flynn, ford, forrest, foster, frances, francis, frangelo, frank, frankie, franklin, fraser, fred, freddie, frederick, frederik, freya, fábio, gabriel, gabriella, gage, garrett, gary, gavin, gemma, gene, geoffrey, george, georgia, gerald, gerard, gianna, gideon, gilbert, giles, gillian, giselle, glen, glenn, gloria, gordon, gorkem, grace, graham, grant, grayson, greg, gregory, griffin, gwendolyn, hailey, hank, hanna, hannah, harlan, harley, harmony, harold, harper, harrison, harry, harvey, hayden, hayes, hazel, heath, heather, hector, heidi, helen, henry, herbert, hikari, hirotaka, hiroya, holly, hope, howard, hudson, hugh, hugo, hunter, ian, imogen, irene, iris, isaac, isabel, isabella, isabelle, isaiah, isiah, isla, ivan, ivy, jace, jack, jackson, jacob, jacqueline, jade, jaden, jaeger, jake, jameson, jamie, janet, janice, jared, jarvis, jason, jasper, jay, jayce, jayden, jean, jeff, jefferson, jeffrey, jenna, jennifer, jeremy, jerrod, jerry, jesse, jessica, jessie, jet, jett, jill, jim, jimmie, jimmy, jo, joan, joanne, joaquin, jocelyn, joe, joel, joey, johnny, jon, jonah, jonas, jonathan, jones, jordan, jordon, jorge, jorn, jose, joseph, josephine, josh, joshua, josiah, joy, joyce, joão, juan, judah, judas, judd, jude, judith, julen, julia, julian, julie, julio, julius, jun, june, junior, junius, justin, justus, kaden, kai, kaiden, kaitlin, kaito, kale, kaleb, kane, karen, karl, karson, kasper, kate, katherine, kathleen, katie, kayden, kayla, kayson, kazuaki, kazuki, keanu, keaton, keefe, keegan, keelan, keenan, keira, keitaro, keith, kellen, keller, kelley, kelly, kelsey, kelvin, ken, kendall, kendrick, kenley, kennedy, kenneth, kenny, kent, kenton, kenyon, kenzo, kepa, kerby, kermit, kerry, kerwin, kester, kevin, keyon, keyshawn, khalid, khalil, kian, kieran, kieron, killian, kimball, kimberly, king, kingsley, kingston, kip, kipp, kirby, kirk, kit, kiyan, klaus, kobe, koby, koda, koen, kole, kolten, kolton, korbin, korbyn, kory, kostas, kosuke, koto, kraig, kris, krish, kristian, kristoff, kristopher, kruz, kyan, kye, kylan, kyle, kyler, kymani, kyon, kyran, kyree, kyrie, kyron, lacey, lachlan, lachy, ladd, ladislas, lafayette, lafe, laird, laith, lajos, lake, laken, lamar, lamarcus, lambert, lamont, lana, lance, lancelot, landan, landen, landon, landyn, lane, laney, langdon, langis, langston, lanny, lantz, lanza, lapo, laramie, laramy, laren, larenzo, larrie, larry, lars, larsen, larson, laser, lashawn, laszlo, latham, lathrop, latimer, latravious, laurence, laurent, laurie, laurits, lauritz, lavender, lavern, laverne, lavon, law, lawler, lawlor, lawrance, lawrence, lawrie, lawson, lawton, lawyer, layla, layne, layton, laz, lazar, lazare, lazaro, lazarus, lazzaro, le, lea, leach, leah, leal, leander, leandra, leandro, leanzo, lear, leary, leathan, leaven, leavitt, lebon, lecrae, ledell, ledger, lee, leeland, leevi, leffert, lefti, legacy, leger, leggett, lehi, leif, leigh, leighton, leith, leland, lem, lemar, lemmie, lemuel, len, lena, lenard, lenas, lenci, lennard, lennart, lennie, lennon, lennox, lenny, leno, lenon, lenox, lenzo, leo, leobardo, leocadio, leofric, leon, leona, leonard, leonardo, leonas, leonel, leonidas, leonide, leonids, leonis, leonzio, leopold, leopoldo, leor, leorik, leroy, les, leshawn, lesley, leslie, lester, lettice, lev, levan, leven, leverett, levi, levin, levon, levy, lew, lewin, lewis, lewys, lex, lexus, leyton, liam, lian, liborio, lidio, lien, lige, lije, lillian, lilton, lily, lin, lincoln, lind, lindall, lindberg, lindbergh, lindell, linden, lindon, lindsay, lindsey, lindy, link, linn, lino, linus, linwood, lionel, lionell, liron, lisa, lisandro, lish, liston, litton, liu, livingston, livingstone, livio, lizard, llewellyn, lloyd, llywelyn, lochlan, lochlin, lock, locke, locket, lockhart, lockie, lockwood, lodovico, logan, logen, logun, loic, loki, lola, loman, lomar, lon, lonas, london, long, lonie, lonn, lonnie, lonny, lonzo, loran, lorance, lorcan, lord, lorelai, loren, lorence, lorenzo, lorenzy, loric, lorimer, lorin, loris, lorne, lornie, loron, lorrie, lorry, lorton, lorus, louise, lovell, lovett, lowen, lowery, lowman, lowndes, lowrie, lowry, loy, loyal, loyd, luca, lucas, luce, lucia, lucian, luciano, lucien, lucio, lucius, lucky, lucy, ludlow, ludovic, ludovico, ludwig, luigi, luis, luka, lukas, luke, luken, lukus, lundy, lunn, lunt, lupe, luster, luther, lutil, lutz, lux, luxton, luy, luz, lyall, lycan, lydell, lydia, lyle, lyman, lynch, lynden, lyndon, lyne, lynn, lynne, lynwood, lyon, lyron, lysander, lytle, lyttleton, mabel, mac, mackenzie, macy, maddock, maddox, madeline, madison, mae, maggie, magnus, malachi, malcolm, malik, mallory, malte, manny, manuel, marc, marcus, marek, margaret, maria, mariah, marie, marilyn, marissa, mark, marlon, marshall, martha, martin, marvin, mary, masaki, mason, mateo, mathew, mathewson, mathias, mathieu, matilda, matis, mats, matt, matteo, matthias, matti, mattia, mattias, mattie, matty, mattye, matus, matvei, maurice, mauricio, maverick, max, maxence, maxim, maxima, maximiano, maximilian, maximiliano, maximilianus, maximilien, maximin, maximino, maximos, maximus, maxon, maxson, maxwell, maxx, maxy, may, maya, mayberry, maybin, mayborn, mayburn, mayes, maynard, mayne, mayo, mayon, mayor, mays, mayson, maysonet, mayton, mazen, mckay, mckenzie, mckinley, mckinnon, mead, meade, meadows, meallan, meares, mearl, mearle, mears, medard, medardo, medford, medwin, meehan, meek, meeker, meet, mefford, megan, megginson, meggison, meggitt, mehan, mehdi, meier, meinrad, meint, meir, mel, melanie, melbourne, melby, melchior, melchiorre, melchizedek, melchor, meldon, meldrum, melford, melhem, melik, melinda, melissa, mell, mellen, mellor, melody, melvyn, melwin, melwynn, memphis, menachem, menandros, menard, mendel, mendell, mendelson, mendenhall, mendes, mendez, mendl, mendoza, menelaos, menelaus, mennen, menno, menton, mercer, merchant, mercia, merck, mercurio, mercury, mercy, meredith, merick, meris, merit, meritt, meriwether, merl, merle, merlin, merline, merling, merv, mervin, mervyn, meryll, meshach, messer, messia, messiah, mestre, metcalf, metcalfe, methuselah, metin, metis, meton, metrodorus, meyer, meyrick, mia, micah, michal, micheal, michel, michelangelo, michele, michelet, michelin, michelino, michell, michelle, michelon, michie, michiel, mick, mickael, mickell, mickey, mickie, micky, midas, middleton, middy, midge, midgett, midgette, midgley, midon, miguel, miguelangel, miguelito, mihai, mihail, mihailo, mihajlo, mihaly, mihangel, mika, mikael, mikail, mikala, mike, mikel, mikell, mikhail, mikhal, miki, mikkel, miko, mikolaj, mikos, milam, milan, miland, milbank, milberg, milborn, milborne, milbourn, milbourne, milburn, milby, milcah, mildred, mile, milen, milenko, miles, milestone, milford, mili, milko, mill, millan, millard, millay, millburn, mille, millen, miller, millicent, millie, milligan, millikan, milliken, millikin, millman, millon, mills, millson, millward, millwood, milman, milner, milnes, milo, milorad, milos, milosh, miloslaw, milson, milten, milton, miltz, mina, mingo, minor, minter, minton, mir, miran, miranda, mirko, miron, miroslav, miroslaw, misael, mischa, misha, mitch, mitchel, mitchell, mitchum, mo, mobley, mock, modest, modeste, modesto, modestus, moeller, moen, moes, moffatt, moffett, moffitt, mogan, mohamed, mohammad, mohammad hossein, mohammed, mohan, moises, mojtaba, molly, monet, monica, monico, monier, monroe, montague, montana, monte, montenegro, montero, montes, montez, montgomery, montie, montray, montre, montrell, montresor, montrose, monty, moody, moon, mooney, moore, moorhead, moorman, moran, morand, morando, morant, mordaunt, mordecai, mordechai, mordie, mordy, more, moreland, morell, morello, morely, moreman, moreno, morfit, morfitt, morgen, morgun, moriah, morio, moris, morison, moritz, moriz, morlan, morland, morlee, morlen, morley, morlon, morly, morman, mornay, moro, moroni, morpheus, morrell, morrill, morris, morrison, morrissey, morritt, morrow, morse, mort, morten, mortie, mortimer, morton, morty, morvan, morven, morvin, mosaic, moscati, mosco, moscow, mose, moseley, mosely, moses, mosheh, mosher, mosiah, mosie, mosier, mosley, moson, moss, mostafa, mostyn, moten, mott, motta, motte, moultrie, mount, mountford, mountfort, mowbray, moxley, moxon, moyer, moyers, moyes, moynahan, moynihan, mozes, mudge, mudgley, muhammad, muir, muirhead, mulcahy, muldoon, mulford, mulhall, mulholland, mull, mullan, mullane, mullaney, mullen, mullens, muller, mulligan, mullikin, mullin, mullinax, mullinger, mullins, mullis, mulloy, mulroy, mulva, mulvahill, mulvaney, mulvehill, mulvey, mulvihill, mummery, mun, muncaster, munch, muncie, muncy, munday, mundy, mungo, munir, munn, munns, munoz, munro, munroe, munsell, munson, munster, muntean, munteanu, murad, muras, murat, murch, murchison, murdo, murdoc, murdoch, murdock, murillo, murlo, murph, murphey, murphy, murray, murrell, murrill, murrow, murry, murtagh, murtha, musa, muscarella, musco, musgrave, musgrove, musk, muskat, musselman, musser, mussi, mussina, musso, mustaf, mustafa, mustapha, mutch, mutchler, mya, myers, myles, mylo, myrick, myron, myrvyn, myth, nace, nachman, nacho, nadal, nadar, nadeem, nader, nadia, nadim, nadir, naeem, naftali, nagel, nagle, naheem, nahum, nail, naim, nairn, nairne, naismith, nait, naji, najib, najm, naldo, nall, nally, nam, naman, nambiar, namir, nan, nancarrow, nance, nancy, nanda, nando, nandy, nanji, nann, nanni, nannini, nanny, nano, nansen, nanson, nantais, naomi, naor, naoyuki, nap, nape, napier, napoleon, napoleone, narain, narayan, narcis, narciso, narcisse, narcissus, nardo, nardone, naren, narendra, naresh, nario, naris, narr, narvaez, nary, nash, nason, nasr, nasser, nassim, nassir, nat, nata, natal, natale, natali, natalie, natalio, natan, natanael, nataniel, natasha, nate, nath, nathan, nathanael, nathanial, nathaniel, nathen, nathin, nation, natividad, nats, natt, nattie, natty, naughton, nauman, nava, navar, navarre, navarro, naveen, navid, navin, nawaf, nawaz, naylor, nazaire, nazar, nazareno, nazaret, nazareth, nazari, nazario, nazariy, nazer, nazim, nazir, nazmi, nazzareno, nazzaro, ndiaye, neal, neale, nealon, nealson, neander, neary, neave, neaves, nebinger, nebojsa, necati, ned, neddy, nedelcho, nedelko, nedialko, nedim, nedko, nedrick, nedyalko, needham, needy, neel, neely, neem, neer, neeraj, neeson, neff, negasi, negley, negri, negrin, negrini, negroni, nehemiah, nehemias, nehemie, neher, nehru, neif, neigh, neil, neilan, neild, neill, neils, neilson, neiman, neiva, nejad, nejdet, nejedlo, nejo, nel, nelan, neldon, nelis, nelk, nell, nellan, nellis, nelms, nelo, nels, nelson, nelu, nelvin, nemanja, nemat, nemec, nemer, nemesio, nemeth, nemo, nen, nenad, neno, neo, neofytos, neon, neral, neri, nerin, nerio, nero, neron, neros, nery, nesbet, nesbitt, nesby, nesfield, nesham, neshem, nesim, nesimi, nesip, nesler, nesmith, nespor, ness, nessen, nesser, nessim, nestor, nestore, nestori, neth, netherland, netheron, nethery, netinho, neto, nettel, nettles, nettleton, neubauer, neubert, neufeld, neuhaus, neuhoff, neuman, neumann, neumark, neuner, neuville, neuwirth, nev, nevan, nevas, neve, nevel, neveli, nevell, neville, nevin, nevins, nevio, nevis, new, newall, newberry, newbery, newbigging, newbold, newborn, newby, newcomb, newcombe, newcomer, newdigate, newell, newfield, newhall, newham, newhouse, newkirk, newland, newlands, newlin, newman, newmark, newnham, newport, newsam, newsham, newsom, newsome, newson, newstead, newton, nibbs, niblett, niblock, nic, nicanor, nicco, niccolo, niccolò, nicephorus, nicetas, niceto, nichol, nicholas, nicholaus, nicholay, nichole, nicholl, nicholls, nichols, nicholson, nick, nickalas, nicklaus, nickolas, nickole, nickoll, nickolls, nickols, nickolson, nicky, nico, nicodemo, nicodemus, nicolai, nicolas, nicolaus, nicole, nicolet, nicolino, nicolo, nicolson, nicolò, nicos, nicot, nicoud, nicu, nicusor, nidal, nidd, niel, nield, nielsen, nielson, nieman, niemeyer, niemi, nien, nies, niese, niet, nieto, nieuwenhuis, nieve, nieves, nigel, nigell, nightingale, nigro, nihad, nihat, nijaz, nik, nika, nikandros, nikanor, nike, nikel, niki, nikifor, nikiforos, nikita, nikitas, nikko, niklas, niko, nikodemos, nikodemus, nikodin, nikola, nikolai, nikolaj, nikolao, nikolaos, nikolas, nikolaus, nikolay, nikole, nikoli, nikolich, nikolin, nikolina, nikolovski, nikos, nils, nilsson, nim, nima, nimai, nimal, nimitz, nimr, nimrod, nims, nina, ninas, ninian, nino, ninus, nio, nion, nip, nipp, nippy, niquet, niram, niran, niranjan, nirav, niren, nirin, nirmal, nirmala, nis, nisam, nisanci, nisar, nisbet, nisbitt, nischal, nisco, nisen, niser, nish, nishan, nishant, nishat, nishi, nishikant, nishith, nisi, nisim, nissan, nissen, nissim, nistor, nit, nital, nitan, nite, nitesh, nithan, nitin, nitis, nitish, nito, niton, nits, nitsch, nitz, nitzan, niv, niva, nivaldo, nivan, nivek, niven, nivens, niver, nivi, nixon, nizar, noah, noam, nolan, nora, norman, nova, oliver, olivia, omar, opal, orion, orlando, oscar, owen, paige, pamela, parker, patricia, patrick, paul, pedro, pedro arthur, penelope, pengfei, penny, peter, petr, phil, philip, phoebe, pierce, piper, pippa, polly, poppy, preston, priscilla, quentin, quincy, quinn, quinton, rachel, rafael, rafaella, ralph, ramona, randall, randy, raymond, rebecca, reece, reed, regina, reginald, reid, remington, renee, reuben, rex, rhea, rhett, rhys, richard, rick, ricky, riei, riley, river, roberto, rocco, rodney, roger, ronald, rory, rosa, rosalie, rosalind, rose, rosemary, rowan, roy, royce, ruben, ruby, russell, ruth, ryan, ryder, ryker, rylan, ryoma, ryota, ryoya, sadie, sam, samantha, samara, samson, samuel, sanders, sandra, sara, savannah, sawyer, scarlett, scott, sean, sebastian, selena, serena, seth, shane, shannon, sharon, shaun, shawn, sheila, sheryl, shinjitsu, shirley, shohei, sienna, sierra, silas, silvia, simon, skye, skyler, solomon, sophie, spencer, stacey, stanley, stefan, stella, stephanie, stephen, sterling, steven, sui-yu, sullivan, susan, suzanna, suzanne, sybil, sydney, sylvia, tabitha, taichi, takumu, talia, tamara, tammy, tamsin, tan, tanner, tara, tate, taylor, teresa, terrance, terrence, terry, tess, tessa, thaddeus, theodore, thomas, tiana, tiffany, timothy, tobias, toby, todd, toko, tom, tomas, tommy, tony, tracy, travis, trent, trenton, trevor, trey, trinity, tristan, troy, tucker, tyler, tyson, ulysses, uma, ursula, valentina, valeria, valerie, vance, vanessa, vaughan, vaughn, vera, veronica, victor, victoria, vincent, vinicius, vinnie, violet, virginia, vivian, wade, walker, wallace, walter, wanda, wang, warren, wataru, waylon, wayne, wendy, wesley, westin, weston, wheeler, whitley, whitney, will, willis, willow, winifred, winston, winter, wu, wyatt, wynne, xanthe, xavier, xenia, yahya, yash, yasmin, yujia, yuta, yuzuru, yvette, yvonne, zachariah, zachary, zack, zackary, zander, zane, zara, zayden, zeke, zelda, zendaya, zheyuan, zion, zoe, zuri"
+    }
+  ],
+  "templates": {
+    "families": 29,
+    "variants": 87,
+    "issues": []
+  },
+  "training": {
+    "3b": {
+      "base_model": "Qwen/Qwen2.5-3B",
+      "best_checkpoint": "/home/sergio/Qwen2.5-7B/models/nl2cd_qwen3b/checkpoint-7000",
+      "best_metric": 0.2271965593099594,
+      "saved_adapter_sha256": "f2804e2ef8082f01821f8e1a3e794c46454ead24e4df50064cc4698ee7936ca7",
+      "best_adapter_sha256": "f2804e2ef8082f01821f8e1a3e794c46454ead24e4df50064cc4698ee7936ca7",
+      "saved_equals_best": true,
+      "args": {
+        "per_device_train_batch_size": 4,
+        "gradient_accumulation_steps": 2,
+        "learning_rate": 0.0001,
+        "num_train_epochs": 2,
+        "seed": 42,
+        "load_best_model_at_end": true,
+        "metric_for_best_model": "eval_loss",
+        "greater_is_better": false
+      },
+      "recorded_inference_revision": "3aab1f1954e9cc14eb9509a215f9e5ca08227a9b",
+      "revision_evidence": "/home/sergio/Qwen2.5-7B/reports/experiments/qwen3b_repeticiones_60_20261023/assets/qwen_metadata_qwen_clips.json"
+    },
+    "7b": {
+      "base_model": "Qwen/Qwen2.5-7B",
+      "best_checkpoint": "nl2cd_qwen7b/checkpoint-5000",
+      "best_metric": 0.23214000463485718,
+      "saved_adapter_sha256": "8596b985b27b553d8f211d5b749612ae886e04efe8a05a1569103c5511b246c7",
+      "best_adapter_sha256": "8596b985b27b553d8f211d5b749612ae886e04efe8a05a1569103c5511b246c7",
+      "saved_equals_best": true,
+      "args": {
+        "per_device_train_batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "learning_rate": 0.0001,
+        "num_train_epochs": 2,
+        "seed": 42,
+        "load_best_model_at_end": true,
+        "metric_for_best_model": "eval_loss",
+        "greater_is_better": false
+      },
+      "recorded_inference_revision": "d149729398750b98c0af14eb82c78cfe92750796",
+      "revision_evidence": "/home/sergio/Qwen2.5-7B/reports/experiments/qwen7b_repeticiones_60_20261023/assets/qwen_metadata_qwen_clips.json"
+    }
+  },
+  "development": {
+    "benchmark_count": 48,
+    "development_count": 60,
+    "normalized_overlap_count": 0,
+    "reference_statuses": {
+      "approved": 60
+    },
+    "files": [
+      {
+        "path": "/home/sergio/Qwen2.5-7B/data/benchmarks/model_evaluation_cases.jsonl",
+        "sha256": "1fefe82c4b5ca3fdbf1208d393c85af5414352cb0f3b00962ad32a51d0368178"
+      },
+      {
+        "path": "/home/sergio/Qwen2.5-7B/data/development/desarrollo_60_entradas.jsonl",
+        "sha256": "4c1a356fa50ac317ad6b428c101a48183968a41e2771e2ad2bd7c622f61d4480"
+      },
+      {
+        "path": "/home/sergio/Qwen2.5-7B/data/development/desarrollo_60_referencias.jsonl",
+        "sha256": "833c7fc26e4d8dd0dda185707c9ae4df581f7e0268a8c898188867b7f24758e4"
+      }
+    ],
+    "scope": "Versiones actuales; la ausencia de coincidencia textual no demuestra independencia semántica."
+  },
+  "sources": [
+    {
+      "path": "/home/sergio/Qwen2.5-7B/qwen_gpsr/evaluation/dataset_evaluation.py",
+      "sha256": "bba593ca698e47ee4aa1ad35f4ea02f0fd0016574af3629cc28090b11fb5da94"
+    },
+    {
+      "path": "/home/sergio/Qwen2.5-7B/qwen_gpsr/domain/goal_schema.py",
+      "sha256": "30582304100ecc75304a0e47690ee73497ba128f27189196d945cd5dc1acc063"
+    },
+    {
+      "path": "/home/sergio/Qwen2.5-7B/qwen_gpsr/domain/command_constants.py",
+      "sha256": "0a0ffd7572e7e0c5a49464f3054be02973cb9b0626e5e225d5602d7f2c75eaeb"
+    },
+    {
+      "path": "/home/sergio/Qwen2.5-7B/qwen_gpsr/runtime/inference.py",
+      "sha256": "552c3ef4cc71c87cc5e1ee48d31dc1678597be9cdbb6bdcf15214207fcd04c3c"
+    },
+    {
+      "path": "/home/sergio/Qwen2.5-7B/experiments/backends.py",
+      "sha256": "0b15ab1aa3d12491909149eaffb08c1d508bb03186e9af2e7c883069271f6588"
+    },
+    {
+      "path": "/home/sergio/Qwen2.5-7B/experiments/vendor/goal_adapter.py",
+      "sha256": "dbd54e06d8544b92246b2aa8833cc2242d82320ac74832c68db7b76b4f30021f"
+    },
+    {
+      "path": "/home/sergio/Qwen2.5-7B/experiments/vendor/goals_planning.clp",
+      "sha256": "dcbb00056c9c42dbf75a229d40b6ce8ec70259f03fe3b12a913af71a4bbada74"
+    },
+    {
+      "path": "/home/sergio/Qwen2.5-7B/qwen_gpsr/training/train.py",
+      "sha256": "d97829f744498cf8163fe0ac5ba9c03ebd4920532d84fb7f4a5c2cce33aa294e"
+    },
+    {
+      "path": "/home/sergio/Qwen2.5-7B/qwen_gpsr/training/train_3b.py",
+      "sha256": "2f2d95eb684d7385b8248a9c73e135c1353243ef372a641a99c6cbf7a2873ac5"
+    },
+    {
+      "path": "/home/sergio/Qwen2.5-7B/data/CompetitionTemplate/README.md",
+      "sha256": "cf0b19b1fcdb42ce0e35336613e02716b115584dce6e44b420f3be12d825aa74"
+    },
+    {
+      "path": "/home/sergio/Qwen2.5-7B/data/CompetitionTemplate/maps/location_names.md",
+      "sha256": "24d2ad3272e75a3b8e548226fcebb8196ee2c9516a8611ee097bfaf633b65bb3"
+    },
+    {
+      "path": "/home/sergio/Qwen2.5-7B/data/CompetitionTemplate/maps/room_names.md",
+      "sha256": "a2df9b739ead6e82b6001272b216eb053ec08916db3cfed5ed109e0f610348eb"
+    },
+    {
+      "path": "/home/sergio/Qwen2.5-7B/data/CompetitionTemplate/names/names.md",
+      "sha256": "0cf18f585bbdb9e5741ed809fc51682728af432bffa41383eae1a8163f995722"
+    },
+    {
+      "path": "/home/sergio/Qwen2.5-7B/data/CompetitionTemplate/objects/README.md",
+      "sha256": "baf4b17700522f80aba2942d349e1a68a3ec94dab802945296d87044b40aba98"
+    },
+    {
+      "path": "/home/sergio/Qwen2.5-7B/data/CompetitionTemplate/objects/objects.md",
+      "sha256": "24933bf43e2f0e0c3ea22de3d90a83b0ed825b0b4a2dd974104347955ed68d89"
+    },
+    {
+      "path": "/home/sergio/Qwen2.5-7B/data/CompetitionTemplate/objects/test_objects.md",
+      "sha256": "a321c4e3b889a7bd7cb611ba2e9d66e32b17b3b353f4a7fbaab5499767067d26"
+    }
+  ],
+  "audit_script_sha256": "3e4964756ba0892c04761f14b658197eae9e05a6ee219424a154269206c100a9",
+  "audit_packages": {
+    "clipspy": "1.0.5",
+    "PyYAML": "6.0.1"
+  }
+}

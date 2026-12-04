@@ -41,3 +41,31 @@
 !Revision_dictamenes/
 !Revision_dictamenes/**
 !Figures/generar_figuras_metodologia_cap4.py
+
+# Fuentes de figuras y herramientas que se conservan en la versión final.
+!Figures/*.py
+!Figures/*.svg
+!Figures/*.json
+!Lector_tesis/
+!Lector_tesis/**
+!Auditoria_capitulo4/
+!Auditoria_capitulo4/**
+!Revision_implementacion_cap3/
+!Revision_implementacion_cap3/**
+!VERSION_FINAL_1.json
+
+# Productos regenerables: estas reglas prevalecen sobre las anteriores.
+**/__pycache__/
+*.py[cod]
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.synctex.gz
+*.toc
+Lector_tesis/lector.html

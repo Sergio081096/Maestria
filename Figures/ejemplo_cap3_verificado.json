@@ -1,0 +1,85 @@
+{
+  "input": "Go to the kitchen and find an apple.",
+  "goals": [
+    "go(kitchen)",
+    "find(apple, kind=object)"
+  ],
+  "facts": [
+    "(gpsr-goal (step 1) (name go) (target \"kitchen\") (kind location) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))",
+    "(gpsr-goal (step 2) (name find) (target \"apple\") (kind object) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))"
+  ],
+  "plan": [
+    {
+      "step": 1,
+      "robot": "Justina",
+      "action": "say",
+      "params": [
+        "I will navigate to kitchen"
+      ]
+    },
+    {
+      "step": 2,
+      "robot": "Justina",
+      "action": "say",
+      "params": [
+        "I will search for apple"
+      ]
+    },
+    {
+      "step": 1001,
+      "robot": "Justina",
+      "action": "go_to",
+      "params": [
+        "kitchen"
+      ]
+    },
+    {
+      "step": 1002,
+      "robot": "Justina",
+      "action": "say",
+      "params": [
+        "I have arrived at kitchen"
+      ]
+    },
+    {
+      "step": 1003,
+      "robot": "Justina",
+      "action": "find_object",
+      "params": [
+        "apple_1"
+      ]
+    },
+    {
+      "step": 1004,
+      "robot": "Justina",
+      "action": "go_to",
+      "params": [
+        "instruction_point"
+      ]
+    },
+    {
+      "step": 1005,
+      "robot": "Justina",
+      "action": "say",
+      "params": [
+        "task completed"
+      ]
+    }
+  ],
+  "initial_state": {
+    "location": "unknown",
+    "holding": "nothing",
+    "focus": false,
+    "manipulation_enabled": true
+  },
+  "rules_sha256": "dcbb00056c9c42dbf75a229d40b6ce8ec70259f03fe3b12a913af71a4bbada74",
+  "planning_done": true,
+  "remaining_goals": [],
+  "adapter_sha256": "dbd54e06d8544b92246b2aa8833cc2242d82320ac74832c68db7b76b4f30021f",
+  "source_files": {
+    "rules": "experiments/vendor/goals_planning.clp",
+    "adapter": "experiments/vendor/goal_adapter.py",
+    "runner": "experiments/symbolic.py"
+  },
+  "interpretation_source": "Objetivos suministrados para ilustración; sin inferencia Qwen"
+}

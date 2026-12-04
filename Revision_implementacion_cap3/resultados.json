@@ -1,0 +1,4434 @@
+{
+  "scope": "Componentes deterministas actuales; objetivos suministrados; sin modelos ni robot",
+  "initial_state": {
+    "location": "unknown",
+    "holding": "nothing",
+    "focus": false,
+    "manipulation_enabled": true
+  },
+  "source_manifest": {
+    "adapter": {
+      "path": "/home/sergio/Qwen2.5-7B/experiments/vendor/goal_adapter.py",
+      "sha256": "dbd54e06d8544b92246b2aa8833cc2242d82320ac74832c68db7b76b4f30021f"
+    },
+    "rules": {
+      "path": "/home/sergio/Qwen2.5-7B/experiments/vendor/goals_planning.clp",
+      "sha256": "dcbb00056c9c42dbf75a229d40b6ce8ec70259f03fe3b12a913af71a4bbada74"
+    },
+    "schema": {
+      "path": "/home/sergio/Qwen2.5-7B/qwen_gpsr/domain/goal_schema.py",
+      "sha256": "30582304100ecc75304a0e47690ee73497ba128f27189196d945cd5dc1acc063"
+    },
+    "runner": {
+      "path": "/home/sergio/Qwen2.5-7B/experiments/symbolic.py",
+      "sha256": "727bf9380657ef6a812883cfc2d65f00676c6bc8b5d2ee3cd3bf898a2a20e096"
+    },
+    "inference": {
+      "path": "/home/sergio/Qwen2.5-7B/qwen_gpsr/runtime/inference.py",
+      "sha256": "552c3ef4cc71c87cc5e1ee48d31dc1678597be9cdbb6bdcf15214207fcd04c3c"
+    },
+    "README": {
+      "path": "/home/sergio/Qwen2.5-7B/README.md",
+      "sha256": "0cfeb2ca96268b39383b992cb99a4748395963566c84d85f4fdaf75cb455f1c6"
+    }
+  },
+  "justina_comparison": {
+    "rules_byte_equal": true,
+    "adapter_classes_ast_equal": true,
+    "justina_adapter_path": "/home/sergio/Justina/src/Planning/clips/clips_node/clips_node/goals_to_clips_node.py",
+    "justina_rules_path": "/home/sergio/Justina/src/Planning/clips/clips_node/clips_rules/goals_planning.clp"
+  },
+  "cases": [
+    {
+      "case_id": "R01_atributo_unico",
+      "input_goals": [
+        "find(person, kind=person, pose=sitting)",
+        "follow(person, to=kitchen)"
+      ],
+      "schema_issues": [],
+      "passes_current_goal_schema": true,
+      "passes_server_output_predicate": true,
+      "adapted": [
+        {
+          "name": "find",
+          "target": "person",
+          "args": [
+            "person"
+          ],
+          "kwargs": {
+            "kind": "person",
+            "pose": "sitting"
+          },
+          "kind": "person"
+        },
+        {
+          "name": "follow",
+          "target": "person",
+          "args": [
+            "person"
+          ],
+          "kwargs": {
+            "to": "kitchen"
+          },
+          "kind": "person"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name find) (target \"person\") (kind person) (destination \"\") (relation \"pose\") (value \"sitting\") (qualifier \"pose:sitting\"))",
+        "(gpsr-goal (step 2) (name follow) (target \"person\") (kind person) (destination \"kitchen\") (relation \"to\") (value \"kitchen\") (qualifier \"\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for person_pose:sitting"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will follow person to kitchen"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "find_pose",
+          "params": [
+            "sitting_1"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "customer_1"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will follow person to kitchen"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "instruct_follow_to_kitchen"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-find-person",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"person|customer_1\"))",
+            "(last-person-context \n   (target \"person\") \n   (source \"customer_1\") \n   (guest-index \"\") \n   (customer-index \"1\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"person\") \n   (source \"customer_1\"))"
+          ]
+        },
+        {
+          "rule": "add-final-return",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(last-person-context \n   (target \"person\") \n   (source \"customer_1\") \n   (guest-index \"\") \n   (customer-index \"1\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"person\") \n   (source \"customer_1\"))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(last-person-context \n   (target \"person\") \n   (source \"customer_1\") \n   (guest-index \"\") \n   (customer-index \"1\"))",
+        "(manipulation-mode \n   (enabled TRUE))",
+        "(visual-person-found \n   (target \"person\") \n   (source \"customer_1\"))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "R02_dos_nombres",
+      "input_goals": [
+        "find(Laura, kind=person)",
+        "find(Morgan, kind=person)",
+        "take(apple)",
+        "deliver(apple, to=Laura)"
+      ],
+      "schema_issues": [],
+      "passes_current_goal_schema": true,
+      "passes_server_output_predicate": true,
+      "adapted": [
+        {
+          "name": "find",
+          "target": "Laura",
+          "args": [
+            "Laura"
+          ],
+          "kwargs": {
+            "kind": "person"
+          },
+          "kind": "person"
+        },
+        {
+          "name": "find",
+          "target": "Morgan",
+          "args": [
+            "Morgan"
+          ],
+          "kwargs": {
+            "kind": "person"
+          },
+          "kind": "person"
+        },
+        {
+          "name": "take",
+          "target": "apple",
+          "args": [
+            "apple"
+          ],
+          "kwargs": {},
+          "kind": "object"
+        },
+        {
+          "name": "deliver",
+          "target": "apple",
+          "args": [
+            "apple"
+          ],
+          "kwargs": {
+            "to": "Laura"
+          },
+          "kind": "object"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name find) (target \"Laura\") (kind person) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))",
+        "(gpsr-goal (step 2) (name find) (target \"Morgan\") (kind person) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))",
+        "(gpsr-goal (step 3) (name take) (target \"apple\") (kind object) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))",
+        "(gpsr-goal (step 4) (name deliver) (target \"apple\") (kind object) (destination \"Laura\") (relation \"to\") (value \"Laura\") (qualifier \"\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for Laura"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for Morgan"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will pick up apple"
+          ]
+        },
+        {
+          "step": 4,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will deliver apple to Laura"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "find_person",
+          "params": [
+            "anybody"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "ask_name"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "listen",
+          "params": [
+            "guest_name_last"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "acknowledge_name_last"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "find_person",
+          "params": [
+            "anybody"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "ask_name"
+          ]
+        },
+        {
+          "step": 1010,
+          "robot": "Justina",
+          "action": "listen",
+          "params": [
+            "guest_name_last"
+          ]
+        },
+        {
+          "step": 1011,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "acknowledge_name_last"
+          ]
+        },
+        {
+          "step": 1012,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1013,
+          "robot": "Justina",
+          "action": "take",
+          "params": [
+            "apple_1"
+          ]
+        },
+        {
+          "step": 1014,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have picked up apple"
+          ]
+        },
+        {
+          "step": 1015,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "guest_last"
+          ]
+        },
+        {
+          "step": 1016,
+          "robot": "Justina",
+          "action": "give",
+          "params": [
+            "apple_1"
+          ]
+        },
+        {
+          "step": 1017,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have delivered apple"
+          ]
+        },
+        {
+          "step": 1018,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1019,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-find-named-person",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"Laura|guest_last\"))",
+            "(last-person-context \n   (target \"Laura\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"Laura\") \n   (source \"guest_last\"))"
+          ]
+        },
+        {
+          "rule": "process-find-named-person",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"Morgan|guest_last\"))",
+            "(last-person-context \n   (target \"Morgan\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"Laura\") \n   (source \"guest_last\"))",
+            "(visual-person-found \n   (target \"Morgan\") \n   (source \"guest_last\"))"
+          ]
+        },
+        {
+          "rule": "process-take-enabled",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"apple\"))",
+            "(interaction-context \n   (interlocutor \"Morgan|guest_last\"))",
+            "(last-person-context \n   (target \"Morgan\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"Laura\") \n   (source \"guest_last\"))",
+            "(visual-person-found \n   (target \"Morgan\") \n   (source \"guest_last\"))"
+          ]
+        },
+        {
+          "rule": "process-deliver-to-person",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"\"))",
+            "(last-person-context \n   (target \"Morgan\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"Laura\") \n   (source \"guest_last\"))",
+            "(visual-person-found \n   (target \"Morgan\") \n   (source \"guest_last\"))"
+          ]
+        },
+        {
+          "rule": "add-final-return",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(last-person-context \n   (target \"Morgan\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"Laura\") \n   (source \"guest_last\"))",
+            "(visual-person-found \n   (target \"Morgan\") \n   (source \"guest_last\"))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(last-person-context \n   (target \"Morgan\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+        "(manipulation-mode \n   (enabled TRUE))",
+        "(visual-person-found \n   (target \"Laura\") \n   (source \"guest_last\"))",
+        "(visual-person-found \n   (target \"Morgan\") \n   (source \"guest_last\"))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "R03_dos_descripciones",
+      "input_goals": [
+        "find(person, kind=person, pose=sitting)",
+        "find(person, kind=person, gesture=waving)",
+        "guide(person, to=kitchen)"
+      ],
+      "schema_issues": [],
+      "passes_current_goal_schema": true,
+      "passes_server_output_predicate": true,
+      "adapted": [
+        {
+          "name": "find",
+          "target": "person",
+          "args": [
+            "person"
+          ],
+          "kwargs": {
+            "kind": "person",
+            "pose": "sitting"
+          },
+          "kind": "person"
+        },
+        {
+          "name": "find",
+          "target": "person",
+          "args": [
+            "person"
+          ],
+          "kwargs": {
+            "kind": "person",
+            "gesture": "waving"
+          },
+          "kind": "person"
+        },
+        {
+          "name": "guide",
+          "target": "person",
+          "args": [
+            "person"
+          ],
+          "kwargs": {
+            "to": "kitchen"
+          },
+          "kind": "person"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name find) (target \"person\") (kind person) (destination \"\") (relation \"pose\") (value \"sitting\") (qualifier \"pose:sitting\"))",
+        "(gpsr-goal (step 2) (name find) (target \"person\") (kind person) (destination \"\") (relation \"gesture\") (value \"waving\") (qualifier \"gesture:waving\"))",
+        "(gpsr-goal (step 3) (name guide) (target \"person\") (kind person) (destination \"kitchen\") (relation \"to\") (value \"kitchen\") (qualifier \"\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for person_pose:sitting"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for person waving"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will guide person to kitchen"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "find_pose",
+          "params": [
+            "sitting_1"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "customer_1"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "find_pose",
+          "params": [
+            "waving_2"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "customer_2"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "Please follow me to kitchen"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "kitchen"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have guided person to kitchen"
+          ]
+        },
+        {
+          "step": 1010,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1011,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-find-person",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"person|customer_1\"))",
+            "(last-person-context \n   (target \"person\") \n   (source \"customer_1\") \n   (guest-index \"\") \n   (customer-index \"1\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"person\") \n   (source \"customer_1\"))"
+          ]
+        },
+        {
+          "rule": "process-find-person",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"person|customer_2\"))",
+            "(last-person-context \n   (target \"person\") \n   (source \"customer_2\") \n   (guest-index \"\") \n   (customer-index \"2\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"person\") \n   (source \"customer_1\"))",
+            "(visual-person-found \n   (target \"person\") \n   (source \"customer_2\"))"
+          ]
+        },
+        {
+          "rule": "process-guide",
+          "facts": [
+            "(current-state \n   (location \"kitchen\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"\"))",
+            "(last-person-context \n   (target \"person\") \n   (source \"customer_2\") \n   (guest-index \"\") \n   (customer-index \"2\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"person\") \n   (source \"customer_1\"))",
+            "(visual-person-found \n   (target \"person\") \n   (source \"customer_2\"))"
+          ]
+        },
+        {
+          "rule": "add-final-return",
+          "facts": [
+            "(current-state \n   (location \"kitchen\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(last-person-context \n   (target \"person\") \n   (source \"customer_2\") \n   (guest-index \"\") \n   (customer-index \"2\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"person\") \n   (source \"customer_1\"))",
+            "(visual-person-found \n   (target \"person\") \n   (source \"customer_2\"))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"kitchen\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(last-person-context \n   (target \"person\") \n   (source \"customer_2\") \n   (guest-index \"\") \n   (customer-index \"2\"))",
+        "(manipulation-mode \n   (enabled TRUE))",
+        "(visual-person-found \n   (target \"person\") \n   (source \"customer_1\"))",
+        "(visual-person-found \n   (target \"person\") \n   (source \"customer_2\"))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "R04_nombre_y_vestimenta",
+      "input_goals": [
+        "find(Laura, kind=person, wearing=red_shirt)"
+      ],
+      "schema_issues": [],
+      "passes_current_goal_schema": true,
+      "passes_server_output_predicate": true,
+      "adapted": [
+        {
+          "name": "find",
+          "target": "Laura",
+          "args": [
+            "Laura"
+          ],
+          "kwargs": {
+            "kind": "person",
+            "wearing": "red_shirt"
+          },
+          "kind": "person"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name find) (target \"Laura\") (kind person) (destination \"\") (relation \"wearing\") (value \"red_shirt\") (qualifier \"wearing:red_shirt\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for Laura"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "find_person",
+          "params": [
+            "anybody"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "ask_name"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "listen",
+          "params": [
+            "guest_name_last"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "acknowledge_name_last"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-find-named-person",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"Laura|guest_last\"))",
+            "(last-person-context \n   (target \"Laura\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"Laura\") \n   (source \"guest_last\"))"
+          ]
+        },
+        {
+          "rule": "add-final-return",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(last-person-context \n   (target \"Laura\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"Laura\") \n   (source \"guest_last\"))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(last-person-context \n   (target \"Laura\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+        "(manipulation-mode \n   (enabled TRUE))",
+        "(visual-person-found \n   (target \"Laura\") \n   (source \"guest_last\"))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "R05_objeto_mayuscula",
+      "input_goals": [
+        "find(Water, kind=object)"
+      ],
+      "schema_issues": [],
+      "passes_current_goal_schema": true,
+      "passes_server_output_predicate": true,
+      "adapted": [
+        {
+          "name": "find",
+          "target": "Water",
+          "args": [
+            "Water"
+          ],
+          "kwargs": {
+            "kind": "object"
+          },
+          "kind": "person"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name find) (target \"Water\") (kind person) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for Water"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "find_person",
+          "params": [
+            "anybody"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "ask_name"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "listen",
+          "params": [
+            "guest_name_last"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "acknowledge_name_last"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-find-named-person",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"Water|guest_last\"))",
+            "(last-person-context \n   (target \"Water\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"Water\") \n   (source \"guest_last\"))"
+          ]
+        },
+        {
+          "rule": "add-final-return",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(last-person-context \n   (target \"Water\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"Water\") \n   (source \"guest_last\"))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(last-person-context \n   (target \"Water\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+        "(manipulation-mode \n   (enabled TRUE))",
+        "(visual-person-found \n   (target \"Water\") \n   (source \"guest_last\"))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "R06_persona_minuscula",
+      "input_goals": [
+        "find(robin, kind=person)"
+      ],
+      "schema_issues": [],
+      "passes_current_goal_schema": true,
+      "passes_server_output_predicate": true,
+      "adapted": [
+        {
+          "name": "find",
+          "target": "robin",
+          "args": [
+            "robin"
+          ],
+          "kwargs": {
+            "kind": "person"
+          },
+          "kind": "object"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name find) (target \"robin\") (kind object) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will search for robin"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "find_object",
+          "params": [
+            "robin_1"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(manipulation-mode \n   (enabled TRUE))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "R07_varios_atributos",
+      "input_goals": [
+        "find(person, kind=person, gesture=waving, wearing=red_shirt)"
+      ],
+      "schema_issues": [],
+      "passes_current_goal_schema": true,
+      "passes_server_output_predicate": true,
+      "adapted": [
+        {
+          "name": "find",
+          "target": "person",
+          "args": [
+            "person"
+          ],
+          "kwargs": {
+            "kind": "person",
+            "gesture": "waving",
+            "wearing": "red_shirt"
+          },
+          "kind": "person"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name find) (target \"person\") (kind person) (destination \"\") (relation \"gesture\") (value \"waving\") (qualifier \"gesture:waving\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for person waving"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "find_pose",
+          "params": [
+            "waving_1"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "customer_1"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-find-person",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"person|customer_1\"))",
+            "(last-person-context \n   (target \"person\") \n   (source \"customer_1\") \n   (guest-index \"\") \n   (customer-index \"1\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"person\") \n   (source \"customer_1\"))"
+          ]
+        },
+        {
+          "rule": "add-final-return",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(last-person-context \n   (target \"person\") \n   (source \"customer_1\") \n   (guest-index \"\") \n   (customer-index \"1\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"person\") \n   (source \"customer_1\"))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(last-person-context \n   (target \"person\") \n   (source \"customer_1\") \n   (guest-index \"\") \n   (customer-index \"1\"))",
+        "(manipulation-mode \n   (enabled TRUE))",
+        "(visual-person-found \n   (target \"person\") \n   (source \"customer_1\"))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "R08_destino_at",
+      "input_goals": [
+        "go(kitchen)",
+        "take(apple)",
+        "place(apple, at=entrance)"
+      ],
+      "schema_issues": [],
+      "passes_current_goal_schema": true,
+      "passes_server_output_predicate": true,
+      "adapted": [
+        {
+          "name": "go",
+          "target": "kitchen",
+          "args": [
+            "kitchen"
+          ],
+          "kwargs": {},
+          "kind": "location"
+        },
+        {
+          "name": "take",
+          "target": "apple",
+          "args": [
+            "apple"
+          ],
+          "kwargs": {},
+          "kind": "object"
+        },
+        {
+          "name": "place",
+          "target": "apple",
+          "args": [
+            "apple"
+          ],
+          "kwargs": {
+            "at": "entrance"
+          },
+          "kind": "location"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name go) (target \"kitchen\") (kind location) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))",
+        "(gpsr-goal (step 2) (name take) (target \"apple\") (kind object) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))",
+        "(gpsr-goal (step 3) (name place) (target \"apple\") (kind location) (destination \"entrance\") (relation \"at\") (value \"entrance\") (qualifier \"\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to kitchen"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will pick up apple"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to entrance"
+          ]
+        },
+        {
+          "step": 4,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will place apple at entrance"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "kitchen"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at kitchen"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "take",
+          "params": [
+            "apple_1"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have picked up apple"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "entrance"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "find_space",
+          "params": [
+            "table"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "drop",
+          "params": [
+            "apple_1"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have placed apple"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1010,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-go",
+          "facts": [
+            "(current-state \n   (location \"kitchen\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-take-enabled",
+          "facts": [
+            "(current-state \n   (location \"kitchen\") \n   (holding \"apple\"))",
+            "(interaction-context \n   (interlocutor \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-place",
+          "facts": [
+            "(current-state \n   (location \"entrance\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "add-final-return",
+          "facts": [
+            "(current-state \n   (location \"entrance\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"entrance\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(manipulation-mode \n   (enabled TRUE))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "R09_me",
+      "input_goals": [
+        "take(apple)",
+        "deliver(apple, to=me)"
+      ],
+      "schema_issues": [],
+      "passes_current_goal_schema": true,
+      "passes_server_output_predicate": true,
+      "adapted": [
+        {
+          "name": "take",
+          "target": "apple",
+          "args": [
+            "apple"
+          ],
+          "kwargs": {},
+          "kind": "object"
+        },
+        {
+          "name": "deliver",
+          "target": "apple",
+          "args": [
+            "apple"
+          ],
+          "kwargs": {
+            "to": "me"
+          },
+          "kind": "object"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name take) (target \"apple\") (kind object) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))",
+        "(gpsr-goal (step 2) (name deliver) (target \"apple\") (kind object) (destination \"me\") (relation \"to\") (value \"me\") (qualifier \"\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will pick up apple"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will return to the instruction point"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will deliver apple to you"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "take",
+          "params": [
+            "apple_1"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have picked up apple"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "host_1"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "give",
+          "params": [
+            "apple_1"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have delivered apple"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-take-enabled",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"apple\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-deliver-to-user",
+          "facts": [
+            "(current-state \n   (location \"instruction_point\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"instruction_point\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(manipulation-mode \n   (enabled TRUE))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "R10_referencia_no_resuelta",
+      "input_goals": [
+        "find(apple, kind=object)",
+        "take(it)"
+      ],
+      "schema_issues": [],
+      "passes_current_goal_schema": true,
+      "passes_server_output_predicate": true,
+      "adapted": [
+        {
+          "name": "find",
+          "target": "apple",
+          "args": [
+            "apple"
+          ],
+          "kwargs": {
+            "kind": "object"
+          },
+          "kind": "object"
+        },
+        {
+          "name": "take",
+          "target": "it",
+          "args": [
+            "it"
+          ],
+          "kwargs": {},
+          "kind": "object"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name find) (target \"apple\") (kind object) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))",
+        "(gpsr-goal (step 2) (name take) (target \"it\") (kind object) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will search for apple"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will pick up it"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "find_object",
+          "params": [
+            "apple_1"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "take",
+          "params": [
+            "it_1"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have picked up it"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-take-enabled",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"it\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"unknown\") \n   (holding \"it\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(manipulation-mode \n   (enabled TRUE))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "A01_reparacion_go_person",
+      "input_goals": [
+        "go(person)",
+        "follow(person, to=kitchen)"
+      ],
+      "schema_issues": [],
+      "passes_current_goal_schema": true,
+      "passes_server_output_predicate": true,
+      "adapted": [
+        {
+          "name": "go",
+          "target": "kitchen",
+          "args": [
+            "kitchen"
+          ],
+          "kwargs": {},
+          "kind": "location"
+        },
+        {
+          "name": "find",
+          "target": "person",
+          "args": [
+            "person"
+          ],
+          "kwargs": {},
+          "kind": "person"
+        },
+        {
+          "name": "follow",
+          "target": "person",
+          "args": [
+            "person"
+          ],
+          "kwargs": {},
+          "kind": "person"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name go) (target \"kitchen\") (kind location) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))",
+        "(gpsr-goal (step 2) (name find) (target \"person\") (kind person) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))",
+        "(gpsr-goal (step 3) (name follow) (target \"person\") (kind person) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to kitchen"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for person"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will follow person"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "kitchen"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at kitchen"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "find_person",
+          "params": [
+            "anybody"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "guest_last"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "instruct_follow_only"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-go",
+          "facts": [
+            "(current-state \n   (location \"kitchen\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-find-person",
+          "facts": [
+            "(current-state \n   (location \"kitchen\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"person|guest_last\"))",
+            "(last-person-context \n   (target \"person\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"person\") \n   (source \"guest_last\"))"
+          ]
+        },
+        {
+          "rule": "add-final-return",
+          "facts": [
+            "(current-state \n   (location \"kitchen\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(last-person-context \n   (target \"person\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"person\") \n   (source \"guest_last\"))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"kitchen\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(last-person-context \n   (target \"person\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+        "(manipulation-mode \n   (enabled TRUE))",
+        "(visual-person-found \n   (target \"person\") \n   (source \"guest_last\"))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "A02_reparacion_go_nombre",
+      "input_goals": [
+        "go(Laura)",
+        "follow(Laura, to=kitchen)"
+      ],
+      "schema_issues": [],
+      "passes_current_goal_schema": true,
+      "passes_server_output_predicate": true,
+      "adapted": [
+        {
+          "name": "go",
+          "target": "Laura",
+          "args": [
+            "Laura"
+          ],
+          "kwargs": {},
+          "kind": "location"
+        },
+        {
+          "name": "follow",
+          "target": "Laura",
+          "args": [
+            "Laura"
+          ],
+          "kwargs": {
+            "to": "kitchen"
+          },
+          "kind": "person"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name go) (target \"Laura\") (kind location) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))",
+        "(gpsr-goal (step 2) (name follow) (target \"Laura\") (kind person) (destination \"kitchen\") (relation \"to\") (value \"kitchen\") (qualifier \"\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to Laura"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will follow Laura to kitchen"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "Laura"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at Laura"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "find_person",
+          "params": [
+            "anybody"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "ask_name"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "listen",
+          "params": [
+            "guest_name_last"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "acknowledge_name_last"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "guest_last"
+          ]
+        },
+        {
+          "step": 1010,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1011,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will follow Laura to kitchen"
+          ]
+        },
+        {
+          "step": 1012,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "instruct_follow_to_kitchen"
+          ]
+        },
+        {
+          "step": 1013,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1014,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1015,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-go",
+          "facts": [
+            "(current-state \n   (location \"Laura\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-follow",
+          "facts": [
+            "(current-state \n   (location \"Laura\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"Laura|guest_last\"))",
+            "(last-person-context \n   (target \"Laura\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"Laura\") \n   (source \"guest_last\"))"
+          ]
+        },
+        {
+          "rule": "add-final-return",
+          "facts": [
+            "(current-state \n   (location \"Laura\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(last-person-context \n   (target \"Laura\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"Laura\") \n   (source \"guest_last\"))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"Laura\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(last-person-context \n   (target \"Laura\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+        "(manipulation-mode \n   (enabled TRUE))",
+        "(visual-person-found \n   (target \"Laura\") \n   (source \"guest_last\"))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "A03_reparacion_go_atributo",
+      "input_goals": [
+        "go(person, pose=sitting)",
+        "follow(person, to=kitchen)"
+      ],
+      "schema_issues": [
+        {
+          "code": "unsupported_slots",
+          "message": "pose",
+          "goal_index": 1
+        }
+      ],
+      "passes_current_goal_schema": false,
+      "passes_server_output_predicate": false,
+      "adapted": [
+        {
+          "name": "go",
+          "target": "kitchen",
+          "args": [
+            "kitchen"
+          ],
+          "kwargs": {},
+          "kind": "location"
+        },
+        {
+          "name": "find",
+          "target": "person",
+          "args": [
+            "person"
+          ],
+          "kwargs": {
+            "pose": "sitting"
+          },
+          "kind": "person"
+        },
+        {
+          "name": "follow",
+          "target": "person",
+          "args": [
+            "person"
+          ],
+          "kwargs": {},
+          "kind": "person"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name go) (target \"kitchen\") (kind location) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))",
+        "(gpsr-goal (step 2) (name find) (target \"person\") (kind person) (destination \"\") (relation \"pose\") (value \"sitting\") (qualifier \"pose:sitting\"))",
+        "(gpsr-goal (step 3) (name follow) (target \"person\") (kind person) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to kitchen"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for person_pose:sitting"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will follow person"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "kitchen"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at kitchen"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "find_pose",
+          "params": [
+            "sitting_1"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "customer_1"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "instruct_follow_only"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-go",
+          "facts": [
+            "(current-state \n   (location \"kitchen\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-find-person",
+          "facts": [
+            "(current-state \n   (location \"kitchen\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"person|customer_1\"))",
+            "(last-person-context \n   (target \"person\") \n   (source \"customer_1\") \n   (guest-index \"\") \n   (customer-index \"1\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"person\") \n   (source \"customer_1\"))"
+          ]
+        },
+        {
+          "rule": "add-final-return",
+          "facts": [
+            "(current-state \n   (location \"kitchen\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(last-person-context \n   (target \"person\") \n   (source \"customer_1\") \n   (guest-index \"\") \n   (customer-index \"1\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"person\") \n   (source \"customer_1\"))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"kitchen\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(last-person-context \n   (target \"person\") \n   (source \"customer_1\") \n   (guest-index \"\") \n   (customer-index \"1\"))",
+        "(manipulation-mode \n   (enabled TRUE))",
+        "(visual-person-found \n   (target \"person\") \n   (source \"customer_1\"))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "A04_normalizacion_conversacion",
+      "input_goals": [
+        "talk(what is your team name)"
+      ],
+      "schema_issues": [],
+      "passes_current_goal_schema": true,
+      "passes_server_output_predicate": true,
+      "adapted": [
+        {
+          "name": "talk",
+          "target": "team_name",
+          "args": [
+            "team_name"
+          ],
+          "kwargs": {},
+          "kind": "info"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name talk) (target \"team_name\") (kind info) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will announce my team name"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "team_name"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(manipulation-mode \n   (enabled TRUE))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "A05_relaciones_multiples",
+      "input_goals": [
+        "take(apple)",
+        "place(apple, at=entrance, on=table)"
+      ],
+      "schema_issues": [],
+      "passes_current_goal_schema": true,
+      "passes_server_output_predicate": true,
+      "adapted": [
+        {
+          "name": "take",
+          "target": "apple",
+          "args": [
+            "apple"
+          ],
+          "kwargs": {},
+          "kind": "object"
+        },
+        {
+          "name": "place",
+          "target": "apple",
+          "args": [
+            "apple"
+          ],
+          "kwargs": {
+            "at": "entrance",
+            "on": "table"
+          },
+          "kind": "location"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name take) (target \"apple\") (kind object) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))",
+        "(gpsr-goal (step 2) (name place) (target \"apple\") (kind location) (destination \"entrance\") (relation \"at\") (value \"entrance\") (qualifier \"\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will pick up apple"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to entrance"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will place apple at entrance"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "take",
+          "params": [
+            "apple_1"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have picked up apple"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "entrance"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "find_space",
+          "params": [
+            "table"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "drop",
+          "params": [
+            "apple_1"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have placed apple"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-take-enabled",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"apple\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-place",
+          "facts": [
+            "(current-state \n   (location \"entrance\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "add-final-return",
+          "facts": [
+            "(current-state \n   (location \"entrance\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"entrance\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(manipulation-mode \n   (enabled TRUE))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "E01_entrega_sin_tomar",
+      "input_goals": [
+        "deliver(apple, to=me)"
+      ],
+      "schema_issues": [
+        {
+          "code": "object_not_taken",
+          "message": "deliver(apple) has no preceding take",
+          "goal_index": 1
+        }
+      ],
+      "passes_current_goal_schema": false,
+      "passes_server_output_predicate": false,
+      "adapted": [
+        {
+          "name": "deliver",
+          "target": "apple",
+          "args": [
+            "apple"
+          ],
+          "kwargs": {
+            "to": "me"
+          },
+          "kind": "object"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name deliver) (target \"apple\") (kind object) (destination \"me\") (relation \"to\") (value \"me\") (qualifier \"\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will return to the instruction point"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will deliver apple to you"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "host_1"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "give",
+          "params": [
+            "apple_1"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have delivered apple"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-deliver-to-user",
+          "facts": [
+            "(current-state \n   (location \"instruction_point\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"instruction_point\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(manipulation-mode \n   (enabled TRUE))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "E02_colocar_sin_tomar",
+      "input_goals": [
+        "place(apple, on=table)"
+      ],
+      "schema_issues": [
+        {
+          "code": "object_not_taken",
+          "message": "place(apple) has no preceding take",
+          "goal_index": 1
+        }
+      ],
+      "passes_current_goal_schema": false,
+      "passes_server_output_predicate": false,
+      "adapted": [
+        {
+          "name": "place",
+          "target": "apple",
+          "args": [
+            "apple"
+          ],
+          "kwargs": {
+            "on": "table"
+          },
+          "kind": "location"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name place) (target \"apple\") (kind location) (destination \"table\") (relation \"on\") (value \"table\") (qualifier \"\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I cannot place apple because I am not carrying it"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I cannot place apple because I am not carrying it"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(manipulation-mode \n   (enabled TRUE))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "E03_tomar_dos_objetos",
+      "input_goals": [
+        "take(apple)",
+        "take(bottle)",
+        "deliver(apple, to=me)"
+      ],
+      "schema_issues": [],
+      "passes_current_goal_schema": true,
+      "passes_server_output_predicate": true,
+      "adapted": [
+        {
+          "name": "take",
+          "target": "apple",
+          "args": [
+            "apple"
+          ],
+          "kwargs": {},
+          "kind": "object"
+        },
+        {
+          "name": "take",
+          "target": "bottle",
+          "args": [
+            "bottle"
+          ],
+          "kwargs": {},
+          "kind": "object"
+        },
+        {
+          "name": "deliver",
+          "target": "apple",
+          "args": [
+            "apple"
+          ],
+          "kwargs": {
+            "to": "me"
+          },
+          "kind": "object"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name take) (target \"apple\") (kind object) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))",
+        "(gpsr-goal (step 2) (name take) (target \"bottle\") (kind object) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))",
+        "(gpsr-goal (step 3) (name deliver) (target \"apple\") (kind object) (destination \"me\") (relation \"to\") (value \"me\") (qualifier \"\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will pick up apple"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will pick up bottle"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will return to the instruction point"
+          ]
+        },
+        {
+          "step": 4,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will deliver apple to you"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "take",
+          "params": [
+            "apple_1"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have picked up apple"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "take",
+          "params": [
+            "bottle_1"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have picked up bottle"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "host_1"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "give",
+          "params": [
+            "apple_1"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have delivered apple"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-take-enabled",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"apple\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-take-enabled",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"bottle\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-deliver-to-user",
+          "facts": [
+            "(current-state \n   (location \"instruction_point\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"instruction_point\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(manipulation-mode \n   (enabled TRUE))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "E04_ubicacion_superficie",
+      "input_goals": [
+        "go(kitchen)",
+        "take(apple)",
+        "place(apple, on=table)",
+        "find(bottle, kind=object)"
+      ],
+      "schema_issues": [],
+      "passes_current_goal_schema": true,
+      "passes_server_output_predicate": true,
+      "adapted": [
+        {
+          "name": "go",
+          "target": "kitchen",
+          "args": [
+            "kitchen"
+          ],
+          "kwargs": {},
+          "kind": "location"
+        },
+        {
+          "name": "take",
+          "target": "apple",
+          "args": [
+            "apple"
+          ],
+          "kwargs": {},
+          "kind": "object"
+        },
+        {
+          "name": "place",
+          "target": "apple",
+          "args": [
+            "apple"
+          ],
+          "kwargs": {
+            "on": "table"
+          },
+          "kind": "location"
+        },
+        {
+          "name": "find",
+          "target": "bottle",
+          "args": [
+            "bottle"
+          ],
+          "kwargs": {
+            "kind": "object"
+          },
+          "kind": "object"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name go) (target \"kitchen\") (kind location) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))",
+        "(gpsr-goal (step 2) (name take) (target \"apple\") (kind object) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))",
+        "(gpsr-goal (step 3) (name place) (target \"apple\") (kind location) (destination \"table\") (relation \"on\") (value \"table\") (qualifier \"\"))",
+        "(gpsr-goal (step 4) (name find) (target \"bottle\") (kind object) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to kitchen"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will pick up apple"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will place apple on table"
+          ]
+        },
+        {
+          "step": 4,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will search for bottle"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "kitchen"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at kitchen"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "take",
+          "params": [
+            "apple_1"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have picked up apple"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "find_space",
+          "params": [
+            "table"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "drop",
+          "params": [
+            "apple_1"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have placed apple"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "align",
+          "params": [
+            "table"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "find_object",
+          "params": [
+            "bottle_1"
+          ]
+        },
+        {
+          "step": 1010,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1011,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-go",
+          "facts": [
+            "(current-state \n   (location \"kitchen\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-take-enabled",
+          "facts": [
+            "(current-state \n   (location \"kitchen\") \n   (holding \"apple\"))",
+            "(interaction-context \n   (interlocutor \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-place",
+          "facts": [
+            "(current-state \n   (location \"table\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "add-final-return",
+          "facts": [
+            "(current-state \n   (location \"table\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"table\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(manipulation-mode \n   (enabled TRUE))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "E05_seguimiento_y_ubicacion",
+      "input_goals": [
+        "go(living_room)",
+        "find(person, kind=person)",
+        "follow(person, to=kitchen)",
+        "find(apple, kind=object)"
+      ],
+      "schema_issues": [],
+      "passes_current_goal_schema": true,
+      "passes_server_output_predicate": true,
+      "adapted": [
+        {
+          "name": "go",
+          "target": "living_room",
+          "args": [
+            "living_room"
+          ],
+          "kwargs": {},
+          "kind": "location"
+        },
+        {
+          "name": "find",
+          "target": "person",
+          "args": [
+            "person"
+          ],
+          "kwargs": {
+            "kind": "person"
+          },
+          "kind": "person"
+        },
+        {
+          "name": "follow",
+          "target": "person",
+          "args": [
+            "person"
+          ],
+          "kwargs": {
+            "to": "kitchen"
+          },
+          "kind": "person"
+        },
+        {
+          "name": "find",
+          "target": "apple",
+          "args": [
+            "apple"
+          ],
+          "kwargs": {
+            "kind": "object"
+          },
+          "kind": "object"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name go) (target \"living_room\") (kind location) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))",
+        "(gpsr-goal (step 2) (name find) (target \"person\") (kind person) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))",
+        "(gpsr-goal (step 3) (name follow) (target \"person\") (kind person) (destination \"kitchen\") (relation \"to\") (value \"kitchen\") (qualifier \"\"))",
+        "(gpsr-goal (step 4) (name find) (target \"apple\") (kind object) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to living_room"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for person"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will follow person to kitchen"
+          ]
+        },
+        {
+          "step": 4,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will search for apple"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "living_room"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at living_room"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "find_person",
+          "params": [
+            "anybody"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "guest_last"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will follow person to kitchen"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "instruct_follow_to_kitchen"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "find_object",
+          "params": [
+            "apple_1"
+          ]
+        },
+        {
+          "step": 1010,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1011,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-go",
+          "facts": [
+            "(current-state \n   (location \"living_room\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-find-person",
+          "facts": [
+            "(current-state \n   (location \"living_room\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"person|guest_last\"))",
+            "(last-person-context \n   (target \"person\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"person\") \n   (source \"guest_last\"))"
+          ]
+        },
+        {
+          "rule": "add-final-return",
+          "facts": [
+            "(current-state \n   (location \"living_room\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(last-person-context \n   (target \"person\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"person\") \n   (source \"guest_last\"))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"living_room\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(last-person-context \n   (target \"person\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+        "(manipulation-mode \n   (enabled TRUE))",
+        "(visual-person-found \n   (target \"person\") \n   (source \"guest_last\"))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "E06_tell_sin_save",
+      "input_goals": [
+        "tell(name)"
+      ],
+      "schema_issues": [],
+      "passes_current_goal_schema": true,
+      "passes_server_output_predicate": true,
+      "adapted": [
+        {
+          "name": "tell",
+          "target": "name",
+          "args": [
+            "name"
+          ],
+          "kwargs": {},
+          "kind": "info"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name tell) (target \"name\") (kind info) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will tell name"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "saved_name"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(manipulation-mode \n   (enabled TRUE))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "E07_save_tell",
+      "input_goals": [
+        "find(person, kind=person)",
+        "save(name)",
+        "tell(name)"
+      ],
+      "schema_issues": [],
+      "passes_current_goal_schema": true,
+      "passes_server_output_predicate": true,
+      "adapted": [
+        {
+          "name": "find",
+          "target": "person",
+          "args": [
+            "person"
+          ],
+          "kwargs": {
+            "kind": "person"
+          },
+          "kind": "person"
+        },
+        {
+          "name": "save",
+          "target": "name",
+          "args": [
+            "name"
+          ],
+          "kwargs": {},
+          "kind": "info"
+        },
+        {
+          "name": "tell",
+          "target": "name",
+          "args": [
+            "name"
+          ],
+          "kwargs": {},
+          "kind": "info"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name find) (target \"person\") (kind person) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))",
+        "(gpsr-goal (step 2) (name save) (target \"name\") (kind info) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))",
+        "(gpsr-goal (step 3) (name tell) (target \"name\") (kind info) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for person"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will save name"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will tell name"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "find_person",
+          "params": [
+            "anybody"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "ask_name"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "listen",
+          "params": [
+            "guest_name_last"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "acknowledge_name_last"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "saved_name"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-find-person",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"person|guest_last\"))",
+            "(last-person-context \n   (target \"person\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"person\") \n   (source \"guest_last\"))"
+          ]
+        },
+        {
+          "rule": "process-save",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"person|guest_last\"))",
+            "(last-person-context \n   (target \"person\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(saved-info \n   (value \"name\"))",
+            "(visual-person-found \n   (target \"person\") \n   (source \"guest_last\"))"
+          ]
+        },
+        {
+          "rule": "add-final-return",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(last-person-context \n   (target \"person\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(saved-info \n   (value \"name\"))",
+            "(visual-person-found \n   (target \"person\") \n   (source \"guest_last\"))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(last-person-context \n   (target \"person\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+        "(manipulation-mode \n   (enabled TRUE))",
+        "(saved-info \n   (value \"name\"))",
+        "(visual-person-found \n   (target \"person\") \n   (source \"guest_last\"))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "E08_foco_dialogo",
+      "input_goals": [
+        "find(Laura, kind=person)",
+        "save(name)",
+        "tell(name)"
+      ],
+      "schema_issues": [],
+      "passes_current_goal_schema": true,
+      "passes_server_output_predicate": true,
+      "adapted": [
+        {
+          "name": "find",
+          "target": "Laura",
+          "args": [
+            "Laura"
+          ],
+          "kwargs": {
+            "kind": "person"
+          },
+          "kind": "person"
+        },
+        {
+          "name": "save",
+          "target": "name",
+          "args": [
+            "name"
+          ],
+          "kwargs": {},
+          "kind": "info"
+        },
+        {
+          "name": "tell",
+          "target": "name",
+          "args": [
+            "name"
+          ],
+          "kwargs": {},
+          "kind": "info"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name find) (target \"Laura\") (kind person) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))",
+        "(gpsr-goal (step 2) (name save) (target \"name\") (kind info) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))",
+        "(gpsr-goal (step 3) (name tell) (target \"name\") (kind info) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for Laura"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will save name"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will tell name"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "find_person",
+          "params": [
+            "anybody"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "ask_name"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "listen",
+          "params": [
+            "guest_name_last"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "acknowledge_name_last"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "ask_name"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "listen",
+          "params": [
+            "guest_name_last"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "acknowledge_name_last"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "saved_name"
+          ]
+        },
+        {
+          "step": 1010,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1011,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1012,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-find-named-person",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"Laura|guest_last\"))",
+            "(last-person-context \n   (target \"Laura\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-person-found \n   (target \"Laura\") \n   (source \"guest_last\"))"
+          ]
+        },
+        {
+          "rule": "process-save",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"Laura|guest_last\"))",
+            "(last-person-context \n   (target \"Laura\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(saved-info \n   (value \"name\"))",
+            "(visual-person-found \n   (target \"Laura\") \n   (source \"guest_last\"))"
+          ]
+        },
+        {
+          "rule": "add-final-return",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(last-person-context \n   (target \"Laura\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(saved-info \n   (value \"name\"))",
+            "(visual-person-found \n   (target \"Laura\") \n   (source \"guest_last\"))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(last-person-context \n   (target \"Laura\") \n   (source \"guest_last\") \n   (guest-index \"last\") \n   (customer-index \"\"))",
+        "(manipulation-mode \n   (enabled TRUE))",
+        "(saved-info \n   (value \"name\"))",
+        "(visual-person-found \n   (target \"Laura\") \n   (source \"guest_last\"))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "E09_peso",
+      "input_goals": [
+        "find(fruit, kind=object, property=heaviest)"
+      ],
+      "schema_issues": [],
+      "passes_current_goal_schema": true,
+      "passes_server_output_predicate": true,
+      "adapted": [
+        {
+          "name": "find",
+          "target": "fruit",
+          "args": [
+            "fruit"
+          ],
+          "kwargs": {
+            "kind": "object",
+            "property": "heaviest"
+          },
+          "kind": "object"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name find) (target \"fruit\") (kind object) (destination \"\") (relation \"property\") (value \"heaviest\") (qualifier \"property:heaviest\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will search for the heaviest fruit"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "analyze_objects",
+          "params": [
+            "biggest_fruit"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-find-object",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))",
+            "(visual-analysis \n   (target \"fruit\") \n   (qualifier \"property:heaviest\") \n   (query \"biggest_fruit\") \n   (answer \"heaviest_category\"))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(manipulation-mode \n   (enabled TRUE))",
+        "(visual-analysis \n   (target \"fruit\") \n   (qualifier \"property:heaviest\") \n   (query \"biggest_fruit\") \n   (answer \"heaviest_category\"))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "E10_conteo_vestimenta",
+      "input_goals": [
+        "count(person, kind=person, wearing=red_shirt)"
+      ],
+      "schema_issues": [],
+      "passes_current_goal_schema": true,
+      "passes_server_output_predicate": true,
+      "adapted": [
+        {
+          "name": "count",
+          "target": "person",
+          "args": [
+            "person"
+          ],
+          "kwargs": {
+            "kind": "person",
+            "wearing": "red_shirt"
+          },
+          "kind": "person"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name count) (target \"person\") (kind person) (destination \"\") (relation \"wearing\") (value \"red_shirt\") (qualifier \"wearing:red_shirt\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will count person_wearing:red_shirt"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will return to the instruction point to report the count"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "analyze_objects",
+          "params": [
+            "count_person"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "count_category"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-count",
+          "facts": [
+            "(current-state \n   (location \"instruction_point\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"instruction_point\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(manipulation-mode \n   (enabled TRUE))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "E11_navegacion_repetida",
+      "input_goals": [
+        "go(kitchen)",
+        "go(kitchen)"
+      ],
+      "schema_issues": [
+        {
+          "code": "redundant_navigation",
+          "message": "the robot is already at kitchen",
+          "goal_index": 2
+        }
+      ],
+      "passes_current_goal_schema": false,
+      "passes_server_output_predicate": false,
+      "adapted": [
+        {
+          "name": "go",
+          "target": "kitchen",
+          "args": [
+            "kitchen"
+          ],
+          "kwargs": {},
+          "kind": "location"
+        },
+        {
+          "name": "go",
+          "target": "kitchen",
+          "args": [
+            "kitchen"
+          ],
+          "kwargs": {},
+          "kind": "location"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name go) (target \"kitchen\") (kind location) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))",
+        "(gpsr-goal (step 2) (name go) (target \"kitchen\") (kind location) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to kitchen"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "kitchen"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at kitchen"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-go",
+          "facts": [
+            "(current-state \n   (location \"kitchen\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "add-final-return",
+          "facts": [
+            "(current-state \n   (location \"kitchen\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"kitchen\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(manipulation-mode \n   (enabled TRUE))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "E12_tomar_sin_buscar",
+      "input_goals": [
+        "take(apple)"
+      ],
+      "schema_issues": [],
+      "passes_current_goal_schema": true,
+      "passes_server_output_predicate": true,
+      "adapted": [
+        {
+          "name": "take",
+          "target": "apple",
+          "args": [
+            "apple"
+          ],
+          "kwargs": {},
+          "kind": "object"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name take) (target \"apple\") (kind object) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will pick up apple"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "take",
+          "params": [
+            "apple_1"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have picked up apple"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        },
+        {
+          "rule": "process-take-enabled",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"apple\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"unknown\") \n   (holding \"apple\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(manipulation-mode \n   (enabled TRUE))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    },
+    {
+      "case_id": "E13_entidad_no_catalogada",
+      "input_goals": [
+        "find(nonexistent_object_zz, kind=object)"
+      ],
+      "schema_issues": [],
+      "passes_current_goal_schema": true,
+      "passes_server_output_predicate": true,
+      "adapted": [
+        {
+          "name": "find",
+          "target": "nonexistent_object_zz",
+          "args": [
+            "nonexistent_object_zz"
+          ],
+          "kwargs": {
+            "kind": "object"
+          },
+          "kind": "object"
+        }
+      ],
+      "clips_facts": [
+        "(gpsr-goal (step 1) (name find) (target \"nonexistent_object_zz\") (kind object) (destination \"\") (relation \"\") (value \"\") (qualifier \"\"))"
+      ],
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will search for nonexistent_object_zz"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "find_object",
+          "params": [
+            "nonexistent_object_zz_1"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "state_trace": [
+        {
+          "rule": "goals-initialize",
+          "facts": [
+            "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+            "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+            "(manipulation-mode \n   (enabled TRUE))"
+          ]
+        }
+      ],
+      "final_tracked_facts": [
+        "(current-state \n   (location \"unknown\") \n   (holding \"nothing\"))",
+        "(interaction-context \n   (interlocutor \"operator|host_1\"))",
+        "(manipulation-mode \n   (enabled TRUE))"
+      ],
+      "planning_done": true,
+      "remaining_goals": [],
+      "unsupported_goal": false
+    }
+  ]
+}

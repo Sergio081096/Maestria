@@ -1,0 +1,6 @@
+{
+  "origen": "/home/sergio/Articulo Espanol/figures/entrenamiento_comparado_es.pdf",
+  "sha256_origen": "05f2eaa45b3579a911088884cd210aad2a11129ae439edb12c4de0544d775724",
+  "cambio": "Reubicación de 7B: 5,000 y líneas indicadoras de 7B y 3B; curvas sin cambios.",
+  "salida": "entrenamiento_comparado_es.pdf"
+}

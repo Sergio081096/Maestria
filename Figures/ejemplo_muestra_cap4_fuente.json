@@ -1,0 +1,84 @@
+{
+  "scope": "Ejemplo reconstruido de dos filas reales, con plantillas y función semántica verificadas. Sin inferencia ni expansión CLIPS.",
+  "dataset": "/home/sergio/Qwen2.5-7B/data/datasets/dataset_gpsr.jsonl",
+  "dataset_sha256": "0695f400370b93abbe97fc403a2acaa9f2d6bc8241667788bd466c6ad7c1c406",
+  "examples": [
+    {
+      "line": 34962,
+      "input": "give me an apple from the sofa",
+      "goals": [
+        "go(sofa)",
+        "find(apple, kind=object)",
+        "take(apple)",
+        "deliver(apple, to=me)"
+      ],
+      "meta": {
+        "family": "bringMeObjFromPlcmt",
+        "category": "objects",
+        "surface_template_id": "bringMeObjFromPlcmt:v1",
+        "goal_signature": [
+          "go",
+          "find",
+          "take",
+          "deliver"
+        ],
+        "entity_kinds": [
+          "object"
+        ],
+        "slot_names": [
+          "kind",
+          "target",
+          "to"
+        ]
+      }
+    },
+    {
+      "line": 408,
+      "input": "take an apple from the sofa and bring it to me",
+      "goals": [
+        "go(sofa)",
+        "find(apple, kind=object)",
+        "take(apple)",
+        "deliver(apple, to=me)"
+      ],
+      "meta": {
+        "family": "bringMeObjFromPlcmt",
+        "category": "objects",
+        "surface_template_id": "bringMeObjFromPlcmt:v2",
+        "goal_signature": [
+          "go",
+          "find",
+          "take",
+          "deliver"
+        ],
+        "entity_kinds": [
+          "object"
+        ],
+        "slot_names": [
+          "kind",
+          "target",
+          "to"
+        ]
+      }
+    }
+  ],
+  "generation_fields": {
+    "obj": "apple",
+    "plcmtLoc": "sofa",
+    "art": "an",
+    "fromLocPrep": "from",
+    "bringVerb": "give",
+    "takeVerb": "take"
+  },
+  "semantic_function": "_goals_bringMeObjFromPlcmt",
+  "sources": [
+    {
+      "path": "/home/sergio/Qwen2.5-7B/qwen_gpsr/generation/command_goals.py",
+      "sha256": "100ed764c0384db0791f546f7ef4468a48166688a93c5393cf05403a932ae770"
+    },
+    {
+      "path": "/home/sergio/Qwen2.5-7B/qwen_gpsr/domain/command_constants.py",
+      "sha256": "0a0ffd7572e7e0c5a49464f3054be02973cb9b0626e5e225d5602d7f2c75eaeb"
+    }
+  ]
+}
