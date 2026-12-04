@@ -1,0 +1,35 @@
+{
+  "sources": {
+    "reports/analisis_final_20261109/resultados_semanticos_por_intento.csv": "39ee82dd0d396490f6063b768ccebca58e34d82362c4ffd54422c71adfcc6049",
+    "data/final_v1_20261108/indice_casos.jsonl": "6e74265e8cdfd84f34f6b778792e9f00f67518f624bfec9b21356b6ef6ad80ed",
+    "reports/analisis_final_20261109/metricas.json": "405ce866153236ad4456950b7cec48aa34269c8e85ca60486881bb61308179d9",
+    "reports/analisis_final_20261109/seleccion_resultados_vigentes.json": "0c49f39ab4ffc5cd38b9484bf0a698943c019a503b7fe088e79fa3154343f7d8",
+    "reports/reporte_tesis_20261112/evidencia_entrenamiento.json": "f55acd4f580fc1b3f1bfbd05d29fd0c04ff6d6123d1c0867e411ae24ad88549e",
+    "reports/analisis_final_20261109/gpt_perfil_por_respuesta.csv": "8da90994eb471de249844c6b1aa897537e11745443f0822d15c6cc1159264b8e",
+    "reports/promt 1.9/resultados.jsonl": "b22103c776dd9d924f7b54a86c952d5646889c22230d3fac0e57d84306b68925",
+    "reports/promt 1.9/manifest.json": "b878e3f54e37e9b85659e3dd38ca216c5834f7b78aa9805d023185cfda506db3",
+    "reports/revision_semantica_gpt_v19_20261126/dictamenes_vigentes.csv": "b0dd6ffa25b34029c0771feaae92860e3773c4b3f2688790e3256939c92b17de",
+    "reports/revision_semantica_gpt_v19_20261126/cierre_semantico_20261126.json": "f2041341daf26f2a6e298bd19a5e4d63d164f3b45222710300c72774f02b2b20",
+    "reports/analisis_final_20261109/diferencias_semanticas_emparejadas.csv": "a209f9548f7c12a3809a9c011bb0d5b902aea3722e7085be09028e978a615f25",
+    "reports/reporte_tesis_20261112/figuras/01_respuestas_por_bloque.pdf": "a42f66ef4168c1799ad051c0ff358927e2e27ddfe9efc80d4593277607171078",
+    "reports/reporte_tesis_20261112/figuras/06_latencia_planes.pdf": "c8b2d5ad6742d0f20c39be514e8ff8a31ceedf173ec4ed3e6b56ee3a59f65290"
+  },
+  "outputs": {
+    "Resultados_capitulo7/resumen.json": "abab5474aef992f0b87f97f9cde3e95c87b148d0c944aa63c1e16416df5f72e5",
+    "Resultados_capitulo7/cumplimiento.csv": "ea3814be2820afe5cb1c79ab24143d191a56ed092f348958acd69cf6d2955e88",
+    "Resultados_capitulo7/intervalos.csv": "928f0fbefe3616dbb919c37b23dc2774ae76399e513f494b4dd8609099ac6b1e",
+    "Resultados_capitulo7/robustez.csv": "948f99fceac1568b8d0d8a2ee1361ce92b8f50b2c9809f126dc8d8b938c39d91",
+    "Figures/cumplimiento_primer_intento_cap7.pdf": "ef62709d7608e4805705b6f0857f7bb6f2ea0dcc19532f8415810c5638f156fb",
+    "Figures/respuestas_por_bloque_cap7.pdf": "a42f66ef4168c1799ad051c0ff358927e2e27ddfe9efc80d4593277607171078",
+    "Figures/latencia_planes_cap7.pdf": "c8b2d5ad6742d0f20c39be514e8ff8a31ceedf173ec4ed3e6b56ee3a59f65290"
+  },
+  "original_sources_unchanged": true,
+  "source_hash_updates": [
+    {
+      "source": "reports/analisis_final_20261109/metricas.json",
+      "previous_sha256": "e6596602012b1b8db2fbb9ef6d0e648c31eb8945aac6b8a97322550a819bf2e4",
+      "current_sha256": "405ce866153236ad4456950b7cec48aa34269c8e85ca60486881bb61308179d9"
+    }
+  ],
+  "source_hash_updates_evidence": "Resultados_capitulo7/comprobacion_cierre.json"
+}

@@ -1,0 +1,13 @@
+{
+  "total_muestra": 24,
+  "revisadas": 24,
+  "sin_revisar": 0,
+  "coinciden": 24,
+  "discrepan": 0,
+  "no_determinables": 0,
+  "primera_valoracion_coincide": 24,
+  "alcance": "24 respuestas individuales, sin extrapolar aprobación al grupo ni a las 4500 ejecuciones. Auditoría descriptiva; no estimación representativa ni segunda revisión independiente.",
+  "estado": "Muestra revisada sin discrepancias registradas; documentar alcance en metodología",
+  "registro_sha256": "6a5ecd68dbbed7342ec087ac45a1b2cf8458e98e04b25392f3cfa98af78175d9",
+  "tratamiento_motivos": "Excluidos de la comparación y del CSV por indicación del autor; conservados sin interpretar en el registro original."
+}

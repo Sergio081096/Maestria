@@ -1,53 +1,321 @@
 \chapter{Discusión}
+\label{ch:discusion}
 
-\section{Interpretación de los resultados respecto a la hipótesis}
+Este capítulo interpreta los resultados del Capítulo~\ref{ch:resultados},
+contrasta las hipótesis y examina su alcance para robots de servicio.
+La Tabla~\ref{tab:sintesis_discusion} relaciona los hallazgos con su
+interpretación y los límites que acompañan esa lectura. La comparación
+caracteriza sistemas completos, sin aislar el efecto de sus componentes.
 
+\begin{table}[!t]
+\centering
+\small
+\caption{Síntesis de los hallazgos, su interpretación y el alcance de la evidencia.}
+\label{tab:sintesis_discusion}
+\begin{tabularx}{\textwidth}{@{}XXX@{}}
+\toprule
+\textbf{Hallazgo} & \textbf{Interpretación} & \textbf{Límite de la evidencia} \\
+\midrule
+En el principal, 7B obtiene el mayor cumplimiento; 3B queda por debajo de GPT. & La ventaja Qwen--CLIPS depende del intérprete; no respalda la hipótesis para ambas variantes. & La ventaja 7B--GPT es de 1,33 puntos; su intervalo depende del agrupamiento y de los dictámenes disponibles. \\
+\addlinespace
+GPT presenta mayor cumplimiento en composición. & Conserva más combinaciones de subtareas en los casos evaluados. & No se aísla el efecto del modelo, entrenamiento o mecanismo de planificación. \\
+\addlinespace
+En límites, planes formalmente válidos incumplen restricciones. & Aceptar el formato no garantiza satisfacer la tarea. & La resolución depende de capacidades y supuestos del contrato; no se comprueba ejecución física. \\
+\addlinespace
+GPT supera a 3B en tripletas completas, pero queda por debajo de 7B. & No se sostiene una superioridad de GPT frente a ambas variantes en robustez. & Se examinan tres formulaciones por escenario y, en Qwen, interviene el normalizador. \\
+\addlinespace
+Qwen conserva sus salidas; GPT presenta variación literal y operativa. & Estabilidad y corrección son propiedades distintas. & La proyección operativa no prueba equivalencia funcional ni corrección. \\
+\addlinespace
+Qwen presenta menores latencias y permite medir los recursos locales del modelo. & El resultado ayuda a caracterizar el despliegue. & Las fases y salidas difieren; no se dispone de telemetría interna GPT ni de costo total. \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-\section{Interpretación semántica}
+\section{Contraste de las hipótesis}
 
-\subsection{Especialización de Qwen}
+\subsection{Hipótesis principal: cumplimiento simbólico}
 
-\subsection{Capacidad de GPT}
+La hipótesis principal exige mayor cumplimiento de cada variante
+Qwen--CLIPS frente a GPT. El resultado del principal no la sostiene en
+su formulación conjunta. La ventaja de 7B frente a GPT v1.9 es de 1,33
+puntos porcentuales, con intervalo descriptivo $[0{,}22;\,2{,}89]$ por
+escenario (Tabla~\ref{tab:intervalos_cap7}). Al agrupar por intención o
+familia, el límite inferior es cero. La comparación conserva su alcance
+de sistemas completos y la incertidumbre de los dictámenes; no atribuye
+esa diferencia a un componente específico.
 
-\subsection{Efecto de la variabilidad lingüística}
+La ventaja de GPT en composición delimita además el alcance del resultado
+principal. Este diagnóstico no sustituye al bloque utilizado para contrastar
+la hipótesis; la relación con el encadenamiento de subtareas se examina
+en la sección siguiente.
 
+El cumplimiento perfecto de 7B caracteriza escenarios del dominio
+implementado, con formulaciones relacionadas y repeticiones de inferencia.
+La robustez reutiliza esas respuestas, de modo que sus cifras no añaden
+una validación independiente del 100\% principal. Interpretar ese resultado
+requiere considerar conjuntamente la cobertura de las tareas, el
+preprocesamiento y la procedencia de revisión; estar dentro del dominio
+no explica por sí solo la diferencia entre los intérpretes.
 
-\section{Planificación de acciones}
+\subsection{Hipótesis complementaria: robustez lingüística}
 
-\subsection{Expansión determinista mediante CLIPS}
+La hipótesis complementaria tampoco se sostiene como superioridad de
+GPT frente a ambas variantes. La Tabla~\ref{tab:robustez_cap7} permite
+contrastar el cumplimiento por formulación y por tripleta.
 
-\subsection{Planificación generativa mediante GPT}
+Los rechazos GPT del principal se concentran en formulaciones léxicas de
+seguimiento. El problema observado es decidir que una tarea admitida no
+está soportada, aunque otras formas de expresarla sí reciben plan.
+A esos nueve rechazos se añaden tres planes incorrectos en otras
+formulaciones. GPT conserva cumplimiento en 289 de las 300 tripletas,
+frente a 255 de 3B y 300 de 7B.
 
-\subsection{Separación entre errores de interpretación y planificación}
+En Qwen, el normalizador, el adaptador y las reglas participan en el
+resultado. El contraste de robustez caracteriza ese recorrido completo,
+no únicamente la comprensión del modelo base.
 
+\section{Interpretación y construcción del plan}
 
-\section{Comparación Qwen--CLIPS frente a GPT directo}
+\subsection{Especialización y representación intermedia}
 
-\subsection{Exactitud}
+La especialización permite a modelos locales producir objetivos que se
+integran con un recorrido simbólico común. Sin embargo, aprender el formato
+no basta para conservar todas las condiciones de una orden. La comprobación
+de 50 ejemplos de validación alcanza coincidencia exacta, mientras que la
+campaña final revela objetivos fuera del catálogo, atributos ausentes y
+secuencias inválidas. La diferencia muestra el alcance reducido de esa
+comprobación de desarrollo.
 
-\subsection{Consistencia}
+La pérdida de validación tampoco ordena por sí sola el desempeño final.
+3B presenta una pérdida mínima algo menor, pero 7B tiene mayor cobertura
+contractual en el principal. En composición, el orden puntual se invierte
+sin una diferencia concluyente entre ambos. La pérdida estima el ajuste
+a las etiquetas del corpus; el cumplimiento exige también conservar
+subtareas y dependencias en casos distintos. No son medidas intercambiables.
 
-\subsection{Latencia}
+Los objetivos intermedios facilitan examinar qué parte de la orden se
+conserva antes de expandirla. Aun así, la comparación con una referencia
+es diagnóstica: una lista distinta puede conducir a una alternativa válida,
+y una lista coincidente puede omitir junto con la referencia una restricción.
+Las coincidencias de la versión consolidada se interpretan con el alcance
+del Apéndice~\ref{app:campanas_finales}, sin convertirlas en una medida
+automática de corrección original del modelo.
 
-\subsection{Recursos y costo}
+\subsection{Adaptación, expansión y alcance del control}
 
-\subsection{Dependencia de infraestructura externa}
+La convergencia de algunas predicciones y referencias después de la
+adaptación muestra que el resultado no depende únicamente del intérprete.
+El adaptador puede normalizar una diferencia de representación o reparar
+una expresión; también puede perder un atributo o modificar una relación.
+Por eso, la aceptación de la salida adaptada no acredita que la
+interpretación original sea correcta. Evaluar solo el plan final ocultaría
+esa intervención.
 
+CLIPS ofrece reglas inspeccionables y una expansión estable bajo las
+condiciones fijadas. Sin embargo, esa expansión opera sobre los hechos
+que recibe y las capacidades representadas. No recupera necesariamente
+un requisito ausente en los objetivos ni incorpora una medición porque
+la instrucción la mencione. Los fallos de conteo filtrado, selección por
+peso y comprobación de varios atributos ilustran esa distancia entre
+expresar una restricción y disponer de operaciones para satisfacerla.
 
-\section{Generalización fuera de las plantillas GPSR}
+Los 236 controles aceptados por el contrato ayudan a distinguir problemas
+de entrada y expansión, pero no constituyen 236 soluciones semánticas
+certificadas. La menor coincidencia de planes con el control, frente al
+cumplimiento revisado, muestra que reproducir su secuencia sería un
+criterio demasiado restrictivo. A la inversa, coincidir con él no corrige
+una referencia incompleta. Su valor reside en aportar un punto de
+comparación para el diagnóstico.
 
+\subsection{Composición y decisiones de respuesta}
 
-\section{Limitaciones y amenazas a la validez}
+La diferencia en composición reúne dos pérdidas en Qwen: casos que no
+superan el contrato de objetivos y planes aceptados que omiten requisitos.
+La revisión de ambas etapas evita atribuir todo el resultado al intérprete
+o a las reglas.
 
-\subsection{Dominio de tareas}
+Los errores GPT de localización de personas y comprobación de
+propiedades muestran que la generación conjunta tampoco garantiza
+conservar precondiciones. La fluidez de la secuencia y las instrucciones
+del prompt no sustituyen la capacidad del ejecutor.
 
-\subsection{Dataset}
+Las respuestas sin plan amplían las opciones de GPT ante incertidumbre.
+Los rechazos adecuados aportan evidencia de reconocimiento de ciertos
+límites; las aclaraciones muestran una elección de respuesta distinta
+de planificar con información insuficiente. El estudio no mide si esas
+preguntas son pertinentes ni si un diálogo posterior resuelve la tarea.
+Tampoco equipara un error de contrato Qwen con una abstención razonada.
+Reconocer un límite, preguntar y completar una tarea son resultados que
+requieren criterios propios.
 
-\subsection{Modelo Qwen}
+\section{Relación con los antecedentes}
 
-\subsection{Modelo GPT}
+El trabajo retoma el antecedente de razonamiento semántico con CLIPS en
+ViRBot y Justina descrito por Savage y colaboradores
+\cite{savage2019semantic}. El aporte examinado aquí es la conexión de ese
+tipo de procesamiento simbólico con un intérprete especializado y su
+comparación con generación directa. Los resultados permiten estudiar
+cómo se conservan objetivos, restricciones y referentes a través de la
+interfaz, sin atribuir el desarrollo de toda la arquitectura de Justina
+a esta investigación.
 
-\subsection{Plataforma física}
+La separación entre traducción y procesamiento simbólico se relaciona
+con LLM+P \cite{liu2023llmp}, aunque aquí se utiliza expansión por reglas
+y no un planificador clásico sobre PDDL. No se establecen optimalidad ni
+completitud; la evaluación muestra la necesidad de comprobar la
+representación recibida. Los resultados de límites también se relacionan
+con la conexión entre lenguaje y capacidades que aborda SayCan
+\cite{ahn2022saycan}: un contrato de acciones no sustituye las funciones
+de valor asociadas a habilidades de ese enfoque ni acredita viabilidad
+física. Code as Policies \cite{liang2022codeaspolicies}, por su parte,
+expresa políticas mediante programas que pueden procesar percepción,
+mientras esta campaña examina secuencias bajo condiciones declaradas.
+Las diferencias de representación y tarea impiden comparar sus tasas
+con las presentes o extrapolar estas a comportamiento reactivo.
 
+\section{Estabilidad, rendimiento y despliegue}
 
-\section{Implicaciones para la planificación en robots de servicio}
+La estabilidad Qwen facilita reproducir salidas y depurar el recorrido,
+aunque también mantiene errores. En GPT, parte de la variación desaparece
+al retirar anuncios; las diferencias operativas restantes requieren revisar
+los requisitos antes de considerarlas errores o alternativas válidas.
+
+La separación de objetivos, adaptación, hechos y acciones facilita
+inspeccionar dónde cambia una representación. Esa trazabilidad no implica
+que toda causa quede identificada ni que se conserven todas las decisiones
+internas. En GPT, objetivos y plan son productos declarados de una misma
+respuesta, no una traza verificable de su razonamiento interno. En ambos
+sistemas, los registros permiten contrastar productos con requisitos,
+con el alcance de la evidencia disponible.
+
+La causa de la menor mediana de 7B frente a 3B permanece sin determinar.
+El análisis de latencia del Capítulo~\ref{ch:resultados} identifica las
+condiciones de medición que impiden aislarla. Este resultado caracteriza
+las fases observadas y no establece un efecto del tamaño sobre la
+velocidad. La latencia de planes completados tampoco mide el tiempo
+hasta resolver correctamente una tarea.
+
+El despliegue local permite observar y controlar recursos del modelo,
+pero requiere memoria GPU, entrenamiento y mantenimiento. El servicio
+remoto evita alojar el modelo en el equipo del robot, aunque introduce
+comunicación, disponibilidad del proveedor y cuota. En la campaña v1.9
+las 1\,500 consultas completaron sin incidencias de transporte o cuota.
+Esa observación describe la fase evaluada y no estima una tasa general
+de disponibilidad de la API.
+
+El gasto por consultas y la memoria local describen componentes distintos.
+La comparación de costo total requiere además monetizar equipo,
+electricidad, preparación y entrenamiento; la evaluación actual no permite
+ordenar los sistemas por una única medida de eficiencia.
+
+\section{Generalización y límites de la evidencia}
+
+\subsection{Relación con los datos y cobertura de tareas}
+
+El corpus procede de un generador y la validación separa registros, no
+necesariamente familias o intenciones. El análisis de solapamiento muestra
+que todas las órdenes del bloque principal comparten firmas de objetivos
+con el corpus de ajuste. Este bloque evalúa principalmente formulaciones
+e instancias de estructuras conocidas; el aprendizaje de sus regularidades
+puede contribuir al desempeño observado. Las coincidencias normalizadas
+detectadas son diferencias de presentación, no tareas nuevas.
+
+El bloque de composición amplía la diversidad estructural: la mayoría de
+sus firmas y todos sus patrones detallados difieren de los presentes en
+el corpus. Sin embargo, dos órdenes comparten patrones con el piloto,
+por lo que no se establece independencia estructural completa respecto
+de todo el desarrollo. Estas comparaciones se limitan a las referencias
+completas y al corpus conjunto de entrenamiento y validación, sin
+certificar novedad semántica irrestricta. El posible solapamiento con
+los datos de entrenamiento de GPT tampoco es conocido.
+
+Las 300 órdenes representan un dominio delimitado, con cuotas diagnósticas
+y condiciones declaradas. No constituyen una muestra de frecuencia de uso
+real en hogares. El bajo cumplimiento en límites revela carencias frente
+a esas restricciones, pero no estima qué proporción de órdenes cotidianas
+excede las capacidades de Justina. La composición de cada bloque y sus
+denominadores deben acompañar cualquier comparación.
+
+El contraste entre 3B y 7B comparte procedimiento de especialización y
+recorrido simbólico, pero no incluye múltiples entrenamientos independientes
+por tamaño. Las cinco repeticiones de inferencia no sustituyen esas
+réplicas de entrenamiento. La ventaja de cobertura de 7B en el principal
+y la diferencia puntual en composición caracterizan los adaptadores
+seleccionados, sin establecer una ley general sobre tamaño y desempeño.
+
+\subsection{Revisión y decisiones posteriores}
+
+El análisis combina marcas previas, reglas de evaluación, revisión
+asistida y condiciones confirmadas por el responsable. No dispone de
+una revisión independiente entre varias personas ni de una estimación
+de acuerdo. Esto limita especialmente la fuerza de una tasa de cumplimiento
+perfecta: la cifra describe los dictámenes disponibles, no elimina la
+posibilidad de errores de evaluación.
+
+La revisión de 24 respuestas descrita en el Capítulo~6 no
+encontró discrepancias, incluidas las 12 respuestas del principal de 7B.
+Su alcance es el de una comprobación por muestreo y no permite estimar
+el error del evaluador en el conjunto completo.
+
+Las revisiones de configuración y criterios posteriores a observar
+respuestas se conservan en el Apéndice~\ref{app:campanas_finales}.
+Permiten corregir problemas de instrumentación y explicitar supuestos,
+pero hacen que el conjunto también intervenga en el desarrollo del
+análisis. La trazabilidad permite reconstruir el proceso; no convierte
+la evaluación en una prueba prospectiva completamente inalterada.
+Una configuración fijada y evaluada sobre un nuevo conjunto externo
+permitiría examinar la estabilidad de los hallazgos.
+
+Los intervalos por escenario consideran la dependencia entre repeticiones
+y reformulaciones, pero no incorporan incertidumbre de los dictámenes,
+del prompt o de las condiciones confirmadas. La sensibilidad por intención
+o familia examina otra forma de agrupamiento, sin resolver esas fuentes
+de incertidumbre. Las diferencias se interpretan junto con la magnitud,
+el bloque y la política de intentos, no solo por incluir o excluir cero.
+
+\subsection{Distancia respecto de la ejecución física}
+
+Un plan simbólicamente adecuado puede fallar por percepción, navegación,
+manipulación o interacción. La campaña no mide esos procesos ni sus
+mecanismos de recuperación. La experiencia GPSR de la
+Sección~\ref{sec:experiencia_robocup} aporta un ejemplo cualitativo:
+de las cuatro órdenes recibidas, una se completa físicamente y las otras
+se interrumpen en herramientas, navegación o manipulación, sin fallos de
+interpretación o planificación observados. La diferencia
+resalta la necesidad de mantener catálogos, argumentos y condiciones de
+ejecución alineados. El relato no sustituye una comparación física de los
+tres sistemas ni una verificación independiente de los planes.
+
+El estado inicial simbólico es parcial. Que CLIPS parta de ubicación
+desconocida y ausencia de objeto sostenido no implica que las herramientas
+de Justina carezcan de información de navegación o manipulación. Sin
+embargo, la evaluación computacional no comprueba la sincronización entre
+estado esperado y estado real durante una tarea. Esa conexión delimita
+lo que puede afirmarse sobre ejecución y seguridad física.
+
+\section{Implicaciones para robots de servicio}
+
+Los resultados señalan tres necesidades de diseño relacionadas. La primera
+es mantener una representación que conserve los requisitos de la orden,
+incluidos los que el sistema no puede satisfacer. Perder una restricción
+para obtener una salida aceptada oculta la falta de capacidad y dificulta
+responder al usuario de manera adecuada.
+
+La segunda es asociar las acciones con precondiciones, efectos y atributos
+que realmente comprueban. Un repertorio de nombres admitidos facilita la
+integración, pero resulta insuficiente para decidir si una secuencia
+satisface una condición exigente. Los fallos de referentes y propiedades
+muestran el valor de comprobar dependencias entre percepción, memoria,
+selección y manipulación.
+
+La tercera es tratar la aclaración y el rechazo como comportamientos
+explícitos cuando falta información o capacidad. Su utilidad requiere
+criterios de adecuación y, en el caso de preguntas, evaluación del diálogo
+hasta su desenlace. El experimento muestra la necesidad de distinguirlos
+del cumplimiento y de los fallos de formato, sin evaluar todavía una
+arquitectura combinada que decida entre ambos sistemas.
+
+Estas implicaciones orientan la lectura de las aportaciones y del trabajo
+futuro del capítulo siguiente. La elección de organización depende del
+dominio, la cobertura operativa y las condiciones de despliegue que se
+necesitan, además de la capacidad lingüística del modelo.

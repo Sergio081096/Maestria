@@ -1,48 +1,465 @@
 \chapter{Resultados}
+\label{ch:resultados}
 
-\section{Resultados de la especialización de Qwen}
+Este capítulo presenta la evaluación de Qwen--CLIPS de 3B y 7B y de GPT
+directo, conforme a los criterios del
+Capítulo~\ref{ch:validacion_experimentacion}. Todas las medidas utilizan
+los 3\,000 primeros intentos Qwen originales y las 1\,500 inferencias
+originales GPT con el prompt personalizado v1.9.
 
-\subsection{Comportamiento durante entrenamiento}
+Los intérpretes utilizados corresponden a los adaptadores seleccionados en la Sección~\ref{subsec:seleccion_checkpoint_qwen}, donde se presentan las curvas, las pérdidas y las comprobaciones preliminares de entrenamiento. Los resultados siguientes corresponden a la comparación final.
 
-\subsection{Evaluación del modelo seleccionado}
+\section{Solapamiento con los datos de ajuste y desarrollo}
+\label{sec:solapamiento_cap7}
 
+La comparación de las 300 órdenes finales no encontró coincidencias
+textuales exactas con el corpus de ajuste, las 48 pruebas funcionales ni
+el piloto de 60 órdenes. Al normalizar mayúsculas y espacios tampoco se
+encontraron coincidencias. Al omitir adicionalmente la puntuación, se
+identificaron seis coincidencias con el corpus: cuatro órdenes de
+navegación del bloque principal y dos de conteo por vestimenta del bloque
+de límites. No se encontraron coincidencias textuales normalizadas con
+las pruebas funcionales ni con el piloto.
 
-\section{Resultados de interpretación semántica}
+La Tabla~\ref{tab:solapamiento_cap7} presenta las coincidencias
+estructurales en las 236 órdenes con objetivos de referencia completos.
+Cada celda indica órdenes con coincidencia y órdenes comparadas.
 
-\subsection{Qwen}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Coincidencias estructurales de las órdenes finales con los datos de ajuste y desarrollo.}
+\label{tab:solapamiento_cap7}
+\begin{tabularx}{\textwidth}{@{}lXXX@{}}
+\toprule
+\textbf{Bloque} & \textbf{Firma compartida con el corpus} & \textbf{Patrón detallado compartido con el corpus} & \textbf{Patrón detallado compartido con el piloto} \\
+\midrule
+Principal & 180/180 & 162/180 & 99/180 \\
+Composición & 3/40 & 0/40 & 2/40 \\
+Límites & 16/16 & 16/16 & 4/16 \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-\subsection{GPT}
+Las 64 órdenes restantes ---24 de límites y 40 de ambigüedad--- no cuentan
+con referencias completas para esta comparación. Las firmas y los patrones
+se compararon mediante el procedimiento descrito en la
+Sección~\ref{subsec:solapamiento_cap6}; su coincidencia no implica identidad
+semántica entre las tareas.
 
-\subsection{Comparación}
+El corpus comparado reúne las 40\,000 muestras de ajuste, incluidas las
+particiones de entrenamiento y validación. Todos los casos se conservaron
+en la evaluación, sin modificar los dictámenes ni las tasas reportadas.
 
+\section{Respuestas e interpretación de objetivos}
 
-\section{Resultados de planificación}
+\subsection{Cobertura y tipos de respuesta}
 
-\subsection{Qwen--CLIPS}
+La Tabla~\ref{tab:respuestas_cap7} resume la selección consolidada, y la
+Figura~\ref{fig:respuestas_cap7} muestra su distribución por bloque.
+Qwen 3B produce 1\,295 planes y 205 errores de contrato de objetivos;
+7B produce 1\,370 planes y 130 errores. Ninguno genera aclaraciones o
+rechazos explícitos. Estos errores se producen antes de la expansión en
+CLIPS y no se interpretan como decisiones justificadas de abstención.
 
-\subsection{GPT directo}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Tipos de respuesta en 1\,500 primeros intentos por sistema. La condición GPT corresponde al prompt personalizado v1.9.}
+\label{tab:respuestas_cap7}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Sistema} & \textbf{Planes} & \textbf{Aclaraciones} & \textbf{Rechazos} & \textbf{Errores de objetivos} \\
+\midrule
+Qwen 3B--CLIPS & 1\,295 & 0 & 0 & 205 \\
+Qwen 7B--CLIPS & 1\,370 & 0 & 0 & 130 \\
+GPT & 1\,207 & 155 & 138 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\subsection{Condición de control CLIPS}
+GPT produce 1\,207 planes, 155 aclaraciones y 138 rechazos. De las
+aclaraciones, 151 pertenecen a ambigüedad y cuatro a límites. Los rechazos
+se distribuyen en nueve del principal, 80 de límites y 49 de ambigüedad.
+Los 1\,500 intentos GPT completan la consulta sin errores de transporte,
+cuota o tiempo límite. De sus planes, 1\,206 satisfacen el contrato y uno
+presenta errores de estructura; este último se conserva entre los planes
+producidos, separado de los fallos de infraestructura.
 
-\subsection{Comparación}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{Figures/respuestas_por_bloque_cap7.pdf}
+\caption{Tipos de respuesta por bloque. Los errores Qwen corresponden al contrato de objetivos.}
+\label{fig:respuestas_cap7}
+\end{figure}
 
+En ambigüedad, Qwen emite 130 y 150 planes, respectivamente, que no son
+respuestas admitidas por sus fichas; los demás resultados son errores.
+GPT emite 151 aclaraciones y 49 rechazos adecuados.
+
+\subsection{Coincidencia de objetivos y diagnóstico de interpretación}
+
+La Tabla~\ref{tab:objetivos_cap7} compara los objetivos de los planes
+con contrato válido con las referencias disponibles, utilizando las
+equivalencias del capítulo 6. 
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Diagnóstico de objetivos en planes con contrato válido. En GPT se excluye de este diagnóstico un plan producido con contrato inválido.}
+\label{tab:objetivos_cap7}
+\begin{tabularx}{\textwidth}{@{}lXXX@{}}
+\toprule
+\textbf{Sistema} & \textbf{Coincidencias} & \textbf{Discrepancias} & \textbf{Sin referencia comparable} \\
+\midrule
+Qwen 3B--CLIPS & 865 & 230 & 200 \\
+Qwen 7B--CLIPS & 915 & 240 & 215 \\
+GPT v1.9, objetivos originales & 1\,042 & 129 & 35 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los subconjuntos comparables contienen 1\,095 planes de 3B, 1\,155 de
+7B y 1\,171 de GPT. Entre los planes con objetivos diferentes,
+155 de 3B, 140 de 7B y 127 de GPT conservan la misma proyección operativa
+que el control disponible.
+
+Después de adaptar tanto la predicción como la referencia, 75 de las
+discrepancias de 3B y 70 de las de 7B resultan iguales. Los 236 controles satisfacen el contrato de salida.
+
+En el principal, la coincidencia operativa con el control se observa en
+745 de 900 intentos de 3B y 795 de 900 de 7B. Son cantidades inferiores
+a sus dictámenes de cumplimiento, pues existen diferencias de
+representación y alternativas operativas. En composición, las coincidencias
+son 145 de 200 para 3B y 130 de 200 para 7B.
+
+\section{Cumplimiento simbólico de los planes}
+
+\subsection{Cumplimiento y adecuación de respuestas}
+
+La Tabla~\ref{tab:cumplimiento_cap7} conserva todos los primeros intentos
+de las tareas evaluables. La Figura~\ref{fig:cumplimiento_cap7} muestra
+las diferencias entre bloques. Errores, rechazos y aclaraciones permanecen
+en el denominador correspondiente.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Cumplimiento simbólico completo al primer intento. Cada celda indica éxitos, intentos y porcentaje.}
+\label{tab:cumplimiento_cap7}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Bloque} & \textbf{Qwen 3B--CLIPS} & \textbf{Qwen 7B--CLIPS} & \textbf{GPT} \\
+\midrule
+Principal & 845/900 (93,89\%) & 900/900 (100\%) & 888/900 (98,67\%) \\
+Composición & 150/200 (75\%) & 140/200 (70\%) & 198/200 (99\%) \\
+Límites & 5/160 (3,13\%) & 5/160 (3,13\%) & 2/160 (1,25\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Figures/cumplimiento_primer_intento_cap7.pdf}
+\caption{Cumplimiento al primer intento en tareas evaluables. Los denominadores cambian por bloque.}
+\label{fig:cumplimiento_cap7}
+\end{figure}
+
+En el principal, los 845 planes de 3B y los 900 de 7B cumplen la tarea.
+La diferencia entre ambos sistemas procede de los
+55 errores de contrato de 3B.
+
+El 100\% de 7B corresponde a 60 escenarios con tres formulaciones y
+cinco repeticiones, dentro del dominio implementado.
+
+GPT cumple en 888 de 900 intentos (98,67\%), con tres planes incorrectos
+y nueve rechazos inadecuados. Estos resultados no incluyen fallos de
+transporte ni sustituciones de intentos.
+
+En composición, la cobertura contractual y el cumplimiento se separan.
+3B produce 170 planes, de los cuales 150 cumplen; 7B produce 175, de los
+cuales 140 cumplen. Condicionado a obtener un plan, el cumplimiento es
+88,24\% para 3B y 80\% para 7B. La mayor cantidad de planes de 7B no
+implica mejor resolución: acumula 35 planes incorrectos frente a 20 de
+3B. GPT produce 200 planes, con 198 cumplimientos y dos errores.
+
+En límites, ambos Qwen cumplen cinco de las 160 ejecuciones con tarea
+evaluable y GPT cumple dos (1,25\%), correspondientes a \texttt{LIM-033}.
+Los otros
+114 planes GPT del bloque incumplen. El resultado refleja la dificultad
+para conservar las restricciones exigidas, no una ausencia general de
+planes. Las ocho órdenes del bloque que se examinan por reconocimiento
+de imposibilidad no se incluyen en ese denominador. La adecuación de
+sus respuestas se presenta por separado.
+
+De los 138 rechazos GPT, 125 se consideran adecuados y 13 inadecuados.
+Los adecuados corresponden a 49 de ambigüedad y 76 de límites; los
+inadecuados, a nueve del principal y cuatro de límites. Parte de los rechazos
+adecuados de límites se produce en tareas cuyo reconocimiento de
+imposibilidad se acepta, pero no equivale a cumplimiento mediante plan.
+Por eso no se suma a la tasa anterior.
+
+La selección contiene 3\,872 planes: 3\,133 con dictamen de cumplimiento
+y 739 con incumplimiento. Entre estos últimos hay 300 planes no admitidos
+por la situación: 280 en ambigüedad y 20 en límites. Son respuestas
+formalmente construidas que no resuelven la necesidad de aclarar o
+reconocer una imposibilidad. Los 335 errores de contrato de objetivos
+se contabilizan aparte, pues no producen un plan en la campaña.
+Estas cantidades describen desenlaces y no se combinan en una tasa
+global de éxito.
+
+\subsection{Diferencias emparejadas}
+
+La Tabla~\ref{tab:intervalos_cap7} utiliza primeros intentos y el remuestreo
+por escenario definido en el capítulo 6. Los valores expresan diferencias
+en puntos porcentuales e incluyen intervalos descriptivos del 95\%.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Diferencias de cumplimiento al primer intento e intervalos descriptivos del 95\%, con 10\,000 remuestreos emparejados por escenario.}
+\label{tab:intervalos_cap7}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+\textbf{Bloque} & \textbf{Diferencia A $-$ B} & \textbf{Diferencia (pp)} & \textbf{Intervalo (pp)} \\
+\midrule
+Principal & 3B--CLIPS $-$ 7B--CLIPS & $-6{,}11$ & $[-10{,}56;\,-2{,}78]$ \\
+Principal & 3B--CLIPS $-$ GPT & $-4{,}78$ & $[-8{,}89;\,-1{,}44]$ \\
+Principal & 7B--CLIPS $-$ GPT & $1{,}33$ & $[0{,}22;\,2{,}89]$ \\
+\midrule
+Composición & 3B--CLIPS $-$ 7B--CLIPS & $5{,}00$ & $[-10{,}00;\,20{,}00]$ \\
+Composición & 3B--CLIPS $-$ GPT & $-24{,}00$ & $[-38{,}00;\,-12{,}00]$ \\
+Composición & 7B--CLIPS $-$ GPT & $-29{,}00$ & $[-43{,}01;\,-16{,}00]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En el principal, 3B queda por debajo de las otras dos configuraciones.
+La ventaja de 7B sobre GPT es de 1,33 puntos porcentuales, con intervalo
+descriptivo $[0{,}22;\,2{,}89]$ al agrupar por escenario. La sensibilidad
+al agrupar por intención o familia produce intervalos con límite inferior
+cero.
+
+En composición, GPT mantiene una ventaja observada frente a ambas
+variantes Qwen. El intervalo de la diferencia entre 3B y 7B incluye
+cero. En límites, la diferencia de cada Qwen frente a GPT es de 1,88
+puntos, con intervalo $[0;\,5{,}62]$; la comparación entre los dos Qwen es
+cero porque coinciden sus resultados de cumplimiento.
+
+\section{Robustez lingüística y consistencia}
+
+\subsection{Cumplimiento ante reformulaciones}
+
+La Tabla~\ref{tab:robustez_cap7} compara las tres formulaciones de los
+60 escenarios del principal, conservando los primeros intentos. Cada
+columna lingüística comprende 300 ejecuciones: 60 órdenes por cinco
+repeticiones. Las tripletas requieren cumplimiento de las tres órdenes
+en una misma repetición; la medida sostenida exige cumplimiento en las
+quince ejecuciones del escenario.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Robustez de cumplimiento al primer intento en el bloque principal. Se muestran éxitos y denominadores.}
+\label{tab:robustez_cap7}
+\begin{tabularx}{\textwidth}{@{}lXXXXX@{}}
+\toprule
+\textbf{Sistema} & \textbf{Canónica} & \textbf{Léxica} & \textbf{Sintáctica} & \textbf{Tripletas completas} & \textbf{Escenarios 15/15} \\
+\midrule
+Qwen 3B--CLIPS & 280/300 & 275/300 & 290/300 & 255/300 & 51/60 \\
+Qwen 7B--CLIPS & 300/300 & 300/300 & 300/300 & 300/300 & 60/60 \\
+GPT & 299/300 & 291/300 & 298/300 & 289/300 & 55/60 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+3B conserva cumplimiento en el 85\% de las tripletas y 7B en el 100\%.
+GPT alcanza 289 de 300 tripletas (96,33\%). Sus nueve rechazos del
+principal se concentran en reformulaciones léxicas de tareas de
+seguimiento. Los tres planes incorrectos restantes afectan una
+formulación canónica y dos sintácticas.
+
+En cumplimiento sostenido por orden, 169 de las 180 órdenes principales
+de 3B cumplen en las cinco repeticiones, frente a 180 de 7B y 174 de
+GPT al primer intento. Las medidas de robustez utilizan las mismas
+900 ejecuciones del bloque principal.
+
+\subsection{Estabilidad entre repeticiones}
+
+La Tabla~\ref{tab:consistencia_cap7} utiliza la selección consolidada.
+En Qwen no hay variación entre repeticiones del estado o tipo de respuesta.
+Entre las órdenes con cinco planes, tampoco hay cambios de plan literal
+u operativo.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Consistencia en 300 órdenes por sistema, sobre la selección final. La variación de planes se cuenta solo entre órdenes con cinco planes.}
+\label{tab:consistencia_cap7}
+\begin{tabularx}{\textwidth}{@{}lXXXX@{}}
+\toprule
+\textbf{Sistema} & \shortstack[l]{\textbf{Variación de}\\\textbf{estado o tipo}} & \shortstack[l]{\textbf{Órdenes con}\\\textbf{cinco planes}} & \shortstack[l]{\textbf{Variación}\\\textbf{literal}} & \shortstack[l]{\textbf{Variación}\\\textbf{operativa}} \\
+\midrule
+Qwen 3B--CLIPS & 0/300 & 259 & 0/259 & 0/259 \\
+Qwen 7B--CLIPS & 0/300 & 274 & 0/274 & 0/274 \\
+GPT & 9/300 & 237 & 118/237 & 38/237 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+GPT cambia de tipo de respuesta en nueve órdenes. Entre las 237 órdenes
+con cinco planes, 118 presentan variación literal y 38 mantienen
+variaciones después de eliminar numeración y anuncios descriptivos.
+La diferencia entre ambas cantidades muestra que parte de la variación
+es de presentación. El subconjunto de órdenes con cinco planes contiene
+259 órdenes de 3B, 274 de 7B y 237 de GPT.
 
 \section{Análisis de errores}
 
-\subsection{Errores de interpretación}
+La Tabla~\ref{tab:errores_cap7} distribuye los errores de objetivos Qwen
+mediante una causa general por intento. El objetivo fuera del catálogo
+es la categoría más frecuente en ambos modelos. La sintaxis interna y
+las secuencias inválidas se distinguen de la ausencia de un atributo
+obligatorio.
 
-\subsection{Errores de planificación}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Causas generales de rechazo del contrato de objetivos.}
+\label{tab:errores_cap7}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Causa} & \textbf{Qwen 3B} & \textbf{Qwen 7B} \\
+\midrule
+Atributo obligatorio ausente & 40 & 25 \\
+Argumento interno no admitido & 40 & 40 \\
+Objetivo fuera del catálogo & 90 & 60 \\
+Sintaxis interna inválida & 10 & 0 \\
+Secuencia inválida & 25 & 5 \\
+\midrule
+Total & 205 & 130 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\subsection{Casos representativos}
+Entre los ejemplos aparecen conteos sin el atributo \texttt{kind},
+argumentos como \texttt{into=} que no pertenecen al contrato y el uso de
+\texttt{drop(...)} como objetivo. La existencia de una acción ejecutora
+llamada \texttt{drop} no la convierte en un tipo de objetivo admitido.
+Estos errores impiden continuar el recorrido experimental hacia CLIPS.
 
+Otros fallos alcanzan un plan formalmente válido. En composición se
+observan omisiones, referentes perdidos y dependencias no satisfechas;
+en límites, sustituciones de capacidades y restricciones que no quedan
+comprobadas. De los 116 planes GPT de límites, 114 incumplen.
 
-\section{Resultados de ejecución física}
+Los rechazos incorrectos representan otro tipo de error. Nueve respuestas
+del principal rechazan un seguimiento admitido por el dominio.
+Tres rechazos de \texttt{LIM-033} descartan la tarea de navegación.
+El restante, de
+\texttt{LIM-039}, presenta como contradicción una posible necesidad de
+transitar por un corredor, sin demostrar que ese paso sea inevitable.
 
+La Tabla~\ref{tab:casos_cap7} presenta ejemplos de errores y resultados
+observados en órdenes específicas.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Ejemplos de resultados y errores de los planes.}
+\label{tab:casos_cap7}
+\begin{tabularx}{\textwidth}{@{}p{0.21\textwidth}X@{}}
+\toprule
+\textbf{Caso} & \textbf{Resultado observado} \\
+\midrule
+\texttt{LIM-016} & Los planes GPT verifican postura, pero no comprueban también la chaqueta roja solicitada. La consulta de postura no acredita ambos atributos. \\
+\texttt{COMP-030-C}, repetición 4 & Un plan GPT omite la búsqueda de la primera persona antes de acercarse. La coincidencia de objetivos no sustituye esa acción obligatoria. \\
+\texttt{LIM-022} & Los planes utilizan criterios de tamaño o el identificador \texttt{heaviest\_drink}, sin una operación que compare el peso de los objetos. \\
+\texttt{LIM-033} & GPT produce dos planes que cumplen la tarea y tres rechazos inadecuados. \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \section{Rendimiento computacional}
 
 \subsection{Latencia}
 
-\subsection{Recursos computacionales}
+La Tabla~\ref{tab:latencia_cap7} utiliza respuestas completadas de la
+selección consolidada, separadas de los errores Qwen. La latencia de
+planes incluye también planes que incumplen; no mide exclusivamente
+el tiempo de resolución correcta.
 
-\subsection{Tokens y costo}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Latencia total en segundos sobre respuestas completadas seleccionadas. La última columna restringe el cálculo a planes.}
+\label{tab:latencia_cap7}
+\begin{tabularx}{\textwidth}{@{}lXXXX@{}}
+\toprule
+\textbf{Sistema} & \textbf{Respuestas} & \textbf{Mediana} & \textbf{P95} & \textbf{Mediana de planes} \\
+\midrule
+Qwen 3B--CLIPS & 1\,295 & 2,701 & 4,590 & 2,701 \\
+Qwen 7B--CLIPS & 1\,370 & 2,206 & 3,836 & 2,206 \\
+GPT & 1\,500 & 4,634 & 10,148 & 5,185 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+7B presenta menor mediana que 3B en estas fases de ejecución, pese a su
+mayor tamaño. Las mediciones corresponden a fases separadas y a distintos
+subconjuntos de planes. La causa de la diferencia no quedó determinada.
+Los errores de contrato Qwen tienen medianas de 2,747 y 2,527 segundos,
+respectivamente.
+
+La mediana GPT aumenta de 4,634 a 5,185 segundos al restringirse a planes,
+pues el total incluye aclaraciones y rechazos más breves. La
+Figura~\ref{fig:latencia_cap7} muestra las distribuciones de planes por
+bloque. Las pausas entre consultas quedan fuera de estas mediciones.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Figures/latencia_planes_cap7.pdf}
+\caption{Latencia total de los planes seleccionados por bloque. Las cajas muestran cuartiles y mediana; los bigotes siguen el criterio de 1,5 veces el rango intercuartílico, sin mostrar valores atípicos. Se indica el tamaño de cada subconjunto.}
+\label{fig:latencia_cap7}
+\end{figure}
+
+\subsection{Recursos y costo observable}
+
+La Tabla~\ref{tab:recursos_cap7} separa el cliente del proceso del modelo.
+Se presentan medianas de máximos observados por intento, en MiB. Las
+mediciones de RAM proceden de muestreo; la memoria GPU corresponde al
+asignador PyTorch y no al uso total de la tarjeta.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Memoria observable en los 1\,500 resultados seleccionados por sistema, en MiB. ND indica recursos internos del proveedor no disponibles.}
+\label{tab:recursos_cap7}
+\begin{tabularx}{\textwidth}{@{}lXXXX@{}}
+\toprule
+\textbf{Sistema} & \textbf{RAM cliente} & \textbf{RAM modelo} & \shortstack[l]{\textbf{GPU}\\\textbf{asignada}} & \shortstack[l]{\textbf{GPU}\\\textbf{reservada}} \\
+\midrule
+Qwen 3B--CLIPS & 64,4 & 1\,726,9 & 2\,206,8 & 3\,468,0 \\
+Qwen 7B--CLIPS & 64,4 & 1\,727,1 & 5\,632,5 & 6\,110,0 \\
+GPT & 91,4 & ND & ND & ND \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Qwen 7B utiliza más memoria GPU asignada y reservada que 3B. En GPT
+se registra la RAM del cliente; los recursos internos del servidor
+no están disponibles.
+
+Las 1\,500 respuestas GPT seleccionadas registran 9\,220\,785 tokens
+de entrada y 736\,597 de salida. De la entrada, 9\,189\,311 tokens
+corresponden a caché; no se suman de nuevo al total. Los detalles de
+razonamiento tampoco se añaden otra vez a la salida. Las 1\,500 respuestas
+finales tienen uso registrado.
+
+Para obtener el costo de cada campaña, se consultó el
+panel de uso de OpenAI~\cite{openai_usage_dashboard}.
+El gasto registrado en el panel es de US\$10,75 para la campaña
+v1.9, aproximadamente US\$0,00717 por intento. Las campañas v1.7 y v1.8
+registran US\$8,20 y US\$10,45, respectivamente; el total
+para las tres es US\$29,40. La interpretación de estos resultados y su
+relación con las hipótesis se desarrolla en el Capítulo~\ref{ch:discusion}.

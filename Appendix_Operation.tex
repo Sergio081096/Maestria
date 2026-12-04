@@ -1,7 +1,7 @@
-\chapter{Procedimientos de operación e integración}
+\chapter{Detalles de operación y reproducibilidad}
 \label{app:operacion}
 
-Este apéndice reúne los detalles operativos del sistema descrito en el Capítulo~\ref{ch:implementacion}. Los procedimientos corresponden a las interfaces y configuraciones documentadas; la confirmación de un servicio no acredita la ejecución física de las acciones.
+Este apéndice reúne los detalles operativos del sistema descrito en el Capítulo~\ref{ch:implementacion}, la identidad de sus recursos y la procedencia de las campañas y del análisis final. Los procedimientos corresponden a las interfaces y configuraciones documentadas; la confirmación de un servicio no acredita la ejecución física de las acciones.
 
 \section{Consulta del código y documentación}
 \label{app:codigo}
@@ -25,12 +25,168 @@ Planificador GPT directo & \href{https://github.com/Biorobotica-UNAM/qwen/tree/3
 Campañas y procesamiento simbólico & \href{https://github.com/Biorobotica-UNAM/qwen/tree/3e7fd13b55375d9e776d7a1352673ecf06e45b2a/experiments}{\texttt{experiments}} \\
 Reglas y adaptador versionados & \href{https://github.com/Biorobotica-UNAM/qwen/tree/3e7fd13b55375d9e776d7a1352673ecf06e45b2a/experiments/vendor}{\texttt{experiments/\allowbreak vendor}} \\
 Catálogos GPSR & \href{https://github.com/Biorobotica-UNAM/qwen/tree/3e7fd13b55375d9e776d7a1352673ecf06e45b2a/data/CompetitionTemplate}{\texttt{data/\allowbreak CompetitionTemplate}} \\
-Informes y registros & \href{https://github.com/Biorobotica-UNAM/qwen/tree/3e7fd13b55375d9e776d7a1352673ecf06e45b2a/reports}{\texttt{reports}} \\
+Informes publicados & \href{https://github.com/Biorobotica-UNAM/qwen/tree/3e7fd13b55375d9e776d7a1352673ecf06e45b2a/reports}{\texttt{reports}} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 Los adaptadores y checkpoints de \texttt{models/} son artefactos locales excluidos del control de versiones; su disponibilidad no se deduce del acceso al repositorio. Los modelos base se obtienen de sus fuentes originales. La integración ROS~2 reside en el espacio de trabajo de Justina, mientras que \texttt{experiments/vendor/} conserva el adaptador y las reglas utilizados por el recorrido experimental. Las dependencias, los datos y los pesos necesarios deben identificarse junto con la configuración de cada ejecución.
+
+La revisión pública citada incluye el código para ejecutar las campañas y los informes disponibles en el repositorio. Los registros completos de las campañas no forman parte de esa revisión pública. La entrega experimental congelada descrita a continuación complementa esos recursos con las fuentes necesarias para recalcular los resultados finales; descargar únicamente la revisión pública citada no sustituye ese paquete.
+
+\section{Material reproducible de entrega}
+\label{app:entrega_reproducible}
+
+La entrega experimental se identifica mediante el archivo
+\texttt{qwen-\allowbreak clips-\allowbreak tesis-\allowbreak v19-\allowbreak 20261129-\allowbreak final.tar.gz}, acompañado de su
+archivo \path{.sha256}. Contiene 478 archivos inventariados y el
+propio inventario: órdenes y referencias, los 4\,500 primeros intentos,
+las evaluaciones y los 236 controles auxiliares, el prompt personalizado
+v1.9, los contratos y reglas, los dictámenes congelados, los programas
+de análisis y los informes. La guía \path{reproducibilidad/README.md}
+explica los requisitos y comandos; \path{reproducibilidad/manifest_entrega.json}
+identifica cada archivo por tamaño y SHA-256. La huella del paquete es:
+
+{\scriptsize
+\begin{verbatim}
+283d66acccd85997d009fd78debfa5e44edd2440e750282dcb9df425acf015de
+\end{verbatim}
+}
+
+Después de comprobar la huella y extraer el archivo, desde el directorio
+\texttt{qwen-\allowbreak clips-\allowbreak tesis/} se verifican las fuentes con:
+
+{\small
+\begin{verbatim}
+python3 reproducibilidad/material.py verificar
+\end{verbatim}
+}
+
+Esta comprobación utiliza la biblioteca estándar de Python. Para
+recalcular las métricas se instalan las versiones de NumPy y Matplotlib
+indicadas en \path{reproducibilidad/requirements-analisis.txt} y se ejecuta:
+
+{\small
+\begin{verbatim}
+python3 reproducibilidad/material.py reproducir \
+  --salida reproducibilidad/salidas/analisis_01
+\end{verbatim}
+}
+
+El directorio de salida debe ser nuevo. El procedimiento verifica las
+fuentes, aplica los dictámenes conservados y recalcula cumplimiento,
+intervalos, robustez, consistencia, latencia y tokens, sin GPU ni consultas
+a modelos. Reproduce el análisis a partir de las respuestas originales;
+no realiza una nueva revisión semántica ni garantiza obtener las mismas
+respuestas al repetir la inferencia. La comprobación sobre una extracción
+separada reprodujo las métricas conservadas sin modificar sus fuentes.
+
+Los pesos de los adaptadores se distribuyen por separado mediante los
+enlaces de descarga de
+\href{https://mega.nz/file/KkQ0FZTa\#oiXJRGEYMkFXcPazJ0XPq60R9l-j4iBLms83vv_lyhw}{Qwen 3B}
+y
+\href{https://mega.nz/file/jxAHxBIB\#CskENnEcBXkA56ifCHOi_ej1x5nLOSYUJCEok6Ott6A}{Qwen 7B}.
+\path{reproducibilidad/modelos.json} conserva esos enlaces y las
+huellas de los adaptadores seleccionados, correspondientes a los
+checkpoints de los pasos 7\,000 y 5\,000. Los pesos descargados pueden
+contrastarse con \texttt{verificar --modelos}; los modelos base se
+obtienen de sus fuentes originales. La preparación comprobó los pesos
+locales, sin descargar y verificar las copias remotas. La integración
+ROS~2 y la ejecución física requieren el espacio de trabajo de Justina.
+
+Como complemento documental de la tesis se conserva
+\path{Revision_dictamenes/rapida_v19/}, con la selección y el registro
+personal de las 24 respuestas revisadas. Este registro posterior se
+entrega junto con la tesis y no se atribuye al contenido del paquete
+experimental congelado. El código público, el paquete y la revisión
+personal tienen así un alcance e identidad explícitos.
+
+\section{Procedencia de las campañas y del análisis final}
+\label{app:campanas_finales}
+
+La selección final reúne 3\,000 primeros intentos Qwen y las 1\,500
+inferencias originales GPT de la campaña final,
+con el prompt personalizado v1.9. Corresponde a 300 órdenes
+con cinco repeticiones por sistema; los 236 controles CLIPS se contabilizan
+aparte. Las campañas GPT v1.7 y v1.8 son antecedentes de desarrollo y no
+aportan consultas a los 4\,500 resultados finales.
+
+La denominación \textit{prompt personalizado v1.9} corresponde al
+identificador técnico \texttt{1.9-\allowbreak trash-\allowbreak destinations}
+conservado en el manifiesto de la campaña.
+
+Los objetivos, planes y mensajes de v1.9 se contrastaron con el texto
+original del proveedor, sin ediciones posteriores. La campaña contiene
+1\,500 primeros intentos completados, sin recuperaciones manuales ni
+fallos de transporte, cuota o tiempo límite. Un arranque previo con
+credenciales incorrectas se respaldó y retiró antes del reinicio y no
+forma parte de la campaña analizada.
+
+La campaña tiene el identificador:
+
+{\scriptsize
+\begin{verbatim}
+fb636553-a642-48cf-bb6c-f4a8b3ad62de
+\end{verbatim}
+}
+
+La huella SHA-256 del prompt conservado en su manifiesto es:
+
+{\scriptsize
+\begin{verbatim}
+bb1fe1de85498781114a2d531dae6d58bccb77d23a0940d620d09b6a241acb92
+\end{verbatim}
+}
+
+La huella SHA-256 del archivo de inferencias originales es:
+
+{\scriptsize
+\begin{verbatim}
+b22103c776dd9d924f7b54a86c952d5646889c22230d3fac0e57d84306b68925
+\end{verbatim}
+}
+
+El análisis anterior denominado v1.9 utilizaba consultas con prompt v1.8
+más ediciones de objetivos en 45 respuestas. Ese análisis y el fallo
+HTTP 429 con su recuperación pertenecen a la etapa histórica excluida.
+La campaña actual utiliza un prompt v1.9 y nuevas inferencias originales;
+no es una nueva denominación de aquellas salidas editadas.
+
+El cierre semántico conserva los dictámenes aplicables
+a salidas equivalentes y revisa de forma asistida 285 intentos distintos:
+205 planes cumplen, 20 incumplen, 56 rechazos son adecuados y cuatro
+inadecuados. No quedan dictámenes pendientes ni no verificables. Se
+mantienen la procedencia mixta, la evidencia por grupo y la ausencia de
+una segunda revisión humana independiente; no se imputan firmas humanas.
+
+La revisión personal por muestreo conserva la
+selección y las huellas de sus fuentes en
+\path{Revision_dictamenes/rapida_v19/muestra.json}, y el registro
+original y la comparación por ejecución en
+\path{Revision_dictamenes/rapida_v19/revision_autor_20261129/}.
+El archivo original identifica al
+revisor como \textit{Tesista}. Sus 24 decisiones coinciden con los
+dictámenes consolidados. Por indicación del autor, las notas breves
+se conservan únicamente en el original y se excluyen de la comparación;
+no se les atribuye una justificación técnica. La comprobación no altera
+inferencias, dictámenes fuente ni métricas.
+
+El evaluador incorpora \texttt{align} al contrato de acciones después de
+observar salidas 3B que ya contienen esa operación, presente en las reglas
+y en el ejecutor. Los planes guardados se reevalúan sin nueva inferencia;
+la aceptación corregida del contrato no constituye aprobación semántica.
+También se conservan las equivalencias de entidades, las correcciones de
+referencias y las condiciones del escenario confirmadas durante la revisión.
+Fijar el prompt antes de la fase final GPT no convierte el conjunto en una
+prueba independiente de esas decisiones de desarrollo.
+
+Los manifiestos, las fuentes y sus huellas vinculan cada resultado con
+su configuración. El reporte final de tesis
+reúne el texto y las figuras; los archivos derivados locales permiten
+recalcular cumplimiento, intervalos y robustez sin consultar modelos ni
+alterar inferencias o dictámenes. La distribución de las fuentes finales
+se describe en la Sección~\ref{app:entrega_reproducible}; los enlaces a la
+revisión pública conservan el alcance de la Sección~\ref{app:codigo}.
 
 \section{Comunicación ROS 2 y operación del sistema}
 
@@ -54,8 +210,9 @@ las interfaces corresponden a:
 /planning/clips/results
 \end{verbatim}
 
-La conversión utiliza \texttt{clips\_\allowbreak interfaces/\allowbreak srv/\allowbreak String}:
-recibe el JSON en \texttt{request.data} y devuelve un mensaje de
+El servicio de conversión utiliza el tipo \texttt{String} del paquete
+\texttt{clips\_\allowbreak interfaces}, bajo \texttt{srv}.
+Recibe el JSON en \texttt{request.data} y devuelve un mensaje de
 estado en \texttt{response.data}. La inserción por lote utiliza el
 tipo \texttt{StringArray}, del mismo paquete. El inicio de
 planificación utiliza \texttt{std\_\allowbreak srvs/\allowbreak srv/\allowbreak Trigger}.
@@ -92,6 +249,40 @@ instrucción por línea. La obtención del plan se verifica sobre esa
 publicación y su contenido, por separado del estado devuelto por los
 servicios. El tópico publicado tiene el nombre relativo
 \texttt{clips/results}.
+
+\subsection{Parámetros del lanzamiento integrado}
+\label{app:lanzamiento_integrado}
+
+El nodo declara el parámetro \texttt{plan\_name}, cuyo valor
+predeterminado es \texttt{default}, y lo entrega al cargador de reglas.
+El archivo \texttt{planning.\allowbreak launch.\allowbreak xml}, del paquete
+\texttt{planning\_\allowbreak tools}, agrupa los lanzamientos de CLIPS y del
+parser semántico bajo el espacio de nombres \texttt{/planning}.
+El lanzamiento superior selecciona \texttt{plan\_\allowbreak name=goals} por
+defecto y propaga ese argumento al lanzamiento de CLIPS.
+
+El lanzamiento mantiene los siguientes valores:
+
+{\small
+\begin{verbatim}
+qwen_response_format=goals
+use_goals_to_clips=true
+use_entity_extractor=true
+\end{verbatim}
+}
+
+También propaga al parser un tiempo de espera Qwen de 5.0 segundos.
+Este valor sustituye los
+15 segundos predeterminados del lanzamiento semántico incluido.
+
+Los argumentos \texttt{qwen\_url} y \texttt{qwen\_api\_key}
+llegan vacíos en la invocación utilizada. El nodo resuelve cada valor
+consultando primero el parámetro ROS; si está vacío, utiliza
+\texttt{QWEN\_\allowbreak SERVER\_\allowbreak URL} o \texttt{QWEN\_API\_KEY},
+respectivamente. Si la variable de URL no existe, utiliza
+\texttt{http:/\allowbreak /\allowbreak 127.\allowbreak 0.\allowbreak 0.\allowbreak 1:8008}; si no existe la variable de clave,
+emplea una cadena vacía. En el despliegue se utilizan las variables
+de entorno configuradas en la sesión de terminal del usuario.
 
 \subsection{Recepción del plan y entrega de instrucciones}
 
@@ -153,6 +344,71 @@ El cliente de generación termina en el plan y no llama a los controladores.
 
 
 
+\subsection{Extracción de entidades durante la interacción}
+
+\texttt{entity\_\allowbreak extractor\_\allowbreak node} interpreta respuestas habladas cuando
+una acción \texttt{listen} necesita un nombre, una confirmación u otro
+dato. No es una etapa obligatoria entre Qwen y CLIPS y no consulta un
+modelo de lenguaje. El ejecutor llama a \texttt{Planning::\allowbreak extract\allowbreak Entity}
+y al servicio \texttt{/\allowbreak planning/\allowbreak semantic\_\allowbreak parser/\allowbreak extract\_\allowbreak entity}.
+
+La interfaz \texttt{ExtractEntity} recibe \texttt{sentence} y
+\texttt{category}; devuelve \texttt{value} y \texttt{values}.
+Los catálogos YAML del paquete \texttt{knowledge\_\allowbreak bank} se cargan al
+iniciar el nodo. La búsqueda ordinaria utiliza expresiones regulares,
+palabras completas y prioridad de patrones largos, sin inferir entidades
+ausentes. Las ubicaciones y las confirmaciones tienen tratamientos
+específicos; una confirmación contradictoria no se toma automáticamente
+como afirmativa. El resultado puede utilizarse para actualizar atributos
+de una persona en el modo completo del ejecutor, sin convertir esa
+capacidad de interfaz en evidencia de ejecución física en la comparación.
+
+\subsection{Registros de sesión e incidencias del entorno}
+\label{app:registros_operativos}
+
+Las reglas de cierre \texttt{add-\allowbreak final-\allowbreak return},
+\texttt{organize-\allowbreak interaction-\allowbreak focus},
+\texttt{serialize-\allowbreak action-\allowbreak step} y
+\texttt{goals-finish} tienen prioridades 20, 7, 5 y 1, respectivamente.
+Estas prioridades ordenan el cierre, la organización del diálogo y la
+serialización descritos en el Capítulo~\ref{ch:implementacion}.
+
+En ROS, \texttt{PlanLogger} añade planes a \texttt{plan\_\allowbreak execution.\allowbreak log}
+y vacía el archivo al iniciar el nodo. Ese registro de sesión no contiene
+por sí solo la orden, el identificador de solicitud ni los tiempos de
+cada etapa. Es distinto del diario persistente de campañas. El registro
+experimental conserva los fallos y las transformaciones anteriores a
+la evaluación para permitir revisar dónde se produjo una discrepancia.
+
+Durante algunas comprobaciones CLIPS emitió \texttt{ENVRNMNT8},
+relativo a memoria no liberada por completo al cerrar entornos. La
+incidencia se conserva sin afirmar ausencia de crecimiento de memoria
+en campañas prolongadas.
+
+\subsection{Alcance de las comprobaciones de implementación}
+\label{app:comprobaciones_impl}
+
+La auditoría de catálogos detectó nombres de objeto repetidos
+(\texttt{bowl}, \texttt{cup} y \texttt{plate}), la capitalización de
+\texttt{Water} y diferencias entre los nombres de personas de
+CompetitionTemplate y Justina. Estas advertencias no bloquearon la
+validación; las listas de ambas fuentes no tienen que ser idénticas.
+
+Las 48 órdenes de pruebas funcionales y el piloto de 60 órdenes
+corresponden a sus configuraciones de desarrollo, sin atribuir sus
+resultados a adaptadores, prompts o reglas posteriores. La revisión
+documental incluyó comprobaciones de componentes
+y de equivalencia simbólica; no incluyó una ejecución completa de ROS
+con servidor Qwen y robot. La equivalencia observada en 57 secuencias
+se limita a las entradas examinadas y al procesamiento simbólico.
+
+La experiencia de RoboCup se documenta mediante las observaciones del
+autor. El registro no incluye el texto exacto de las órdenes ni trazas
+para reconstruir los argumentos de cada plan. Su descripción de las
+interrupciones no constituye un diagnóstico exhaustivo de los módulos
+de ejecución.
+
+
 \section{Inicio del servidor Qwen}
 
 La inferencia puede ejecutarse en el equipo del robot o en una computadora
@@ -184,6 +440,16 @@ El servidor carga el adaptador indicado, sin comparar checkpoints al arrancar.
 
 \section{Identidad de modelos, datos y recursos}
 \label{app:identidad}
+
+Las huellas SHA-256 permiten comprobar la identidad de los archivos
+utilizados. El servidor Qwen calcula un inventario de modelos,
+adaptadores, tokenizador, normalizador, catálogos, fuentes y parámetros.
+El campo \texttt{effective\_\allowbreak config\_\allowbreak sha256} vincula ese
+inventario con las respuestas. El cliente experimental contrasta la
+configuración del servidor antes de consultar y comprueba la huella
+devuelta. El manifiesto registra la configuración; no modifica por sí
+mismo un servidor ya iniciado. En GPT, la huella del prompt se registra
+en cada solicitud para identificar su contenido.
 
 Los modelos base son \texttt{Qwen/\allowbreak Qwen2.\allowbreak 5-\allowbreak 3B} y
 \texttt{Qwen/\allowbreak Qwen2.\allowbreak 5-\allowbreak 7B}. Los metadatos conservados de inferencia
@@ -225,7 +491,40 @@ se complementa con huellas y copias de recursos; el prompt vigente no
 se atribuye a todas las campañas históricas. El manifiesto de cada campaña identifica el modelo
 y los parámetros efectivos utilizados.
 
+El identificador solicitado fue \texttt{gpt-5.6-\allowbreak terra}.
+La documentación reunida no permite establecer si corresponde a un
+alias del servicio ni identificar una revisión inmutable del modelo
+subyacente. Los resultados se atribuyen a la configuración registrada
+en cada campaña.
 
+En el cliente individual, el límite de salida puede modificarse mediante
+\texttt{-{}-max-\allowbreak output-\allowbreak tokens}. La solicitud utiliza \texttt{store=False}
+y el programa conserva su propio registro local. No envía temperatura,
+\texttt{top\_p} ni esfuerzo de razonamiento. Sus valores predeterminados
+de 60 segundos y 8\,192 tokens se distinguen de los parámetros efectivos
+conservados en cada campaña.
+
+
+
+\subsection{Argumentos de selección del checkpoint}
+\label{app:seleccion_checkpoint}
+
+La selección utiliza la menor pérdida de validación. Ambos scripts
+activan la restauración del mejor modelo al terminar y configuran la
+pérdida como criterio de comparación:
+
+{\small
+\begin{verbatim}
+load_best_model_at_end=True
+metric_for_best_model="eval_loss"
+greater_is_better=False
+\end{verbatim}
+}
+
+\texttt{Trainer} restaura el checkpoint seleccionado y el script
+exporta el adaptador y el tokenizador. Las huellas de los pesos permiten
+contrastar el producto exportado con el checkpoint, según la
+Sección~\ref{subsec:seleccion_checkpoint_qwen}.
 
 \section{Inventario de software}
 

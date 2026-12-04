@@ -1,6 +1,7 @@
 \chapter{Antecedentes y estado del arte}
 
-Este capítulo revisa los enfoques relacionados con la transformación de instrucciones en lenguaje natural a planes para robots de servicio. Se consideran los sistemas basados en reglas, CLIPS, los modelos de lenguaje y las arquitecturas que combinan interpretación neuronal con razonamiento simbólico. La revisión distingue las herramientas utilizadas de los trabajos que muestran diferentes formas de conectar el lenguaje con las capacidades de un robot.
+Este capítulo analiza los métodos para traducir instrucciones en lenguaje natural a planes de acción para robots de servicio. Para ello, se examinan sistemas basados en reglas (como CLIPS), modelos de lenguaje y arquitecturas híbridas que integran interpretación neuronal con razonamiento simbólico. Asimismo, se identifican las herramientas empleadas en estudios previos para vincular el lenguaje con las capacidades robóticas.
+
 
 \section{Sistemas basados en reglas}
 
@@ -8,7 +9,7 @@ Los sistemas basados en reglas (\textit{Rule-Based Systems}, RBS) representan co
 
 En robótica, esta representación permite organizar decisiones y secuencias de operaciones a partir de información simbólica sobre el entorno y la tarea. El interés reside en que puede identificarse qué condiciones provocaron una decisión y qué conocimiento se utilizó. Sin embargo, la corrección de las decisiones depende de la base de reglas, de los hechos disponibles y de los supuestos del dominio.
 
-La cobertura de estos sistemas requiere definir los casos y relaciones que pueden procesarse. Si también se utilizan reglas para interpretar lenguaje, las variaciones lingüísticas deben quedar contempladas por ese mecanismo. En cambio, un sistema simbólico que recibe objetivos estructurados puede concentrarse en transformarlos en acciones, dejando la interpretación de la orden a otro componente. Esta distinción permite combinar reglas con modelos de lenguaje sin suponer que el componente neuronal amplía automáticamente las capacidades operativas del robot.
+La cobertura de estos sistemas requiere definir los casos y relaciones que pueden procesarse. Cuando se utilizan reglas para interpretar lenguaje, las variaciones lingüísticas deben quedar contempladas por ese mecanismo. Un sistema simbólico que recibe objetivos estructurados puede concentrarse en transformarlos en acciones, dejando la interpretación de la orden a un modelo de lenguaje.
 
 \section{CLIPS como sistema de producción}
 
@@ -31,7 +32,7 @@ Para la planificación basada en reglas resultan relevantes las siguientes propi
     \item \textbf{Integración:} su implementación en C permite incorporarlo a otros sistemas de software; también existen interfaces para utilizarlo desde otros lenguajes.
 \end{itemize}
 
-La reproducibilidad del comportamiento exige conservar las reglas, los hechos iniciales, la estrategia de resolución de conflictos y las operaciones externas que intervienen. La presencia de reglas explícitas facilita el análisis, pero no constituye por sí misma una verificación formal ni una garantía de seguridad física.
+La reproducibilidad del comportamiento exige conservar las reglas, los hechos iniciales, la estrategia de resolución de conflictos y las operaciones externas que intervienen.
 
 CLIPS proporciona un motor de reglas, no una definición completa del problema de planificación. La representación de objetivos, el conocimiento para expandirlos y las condiciones de terminación deben diseñarse para cada aplicación. Por ello, conviene distinguir el funcionamiento del motor de la corrección de las reglas construidas sobre él.
 
@@ -48,20 +49,20 @@ Qwen es una familia de modelos de lenguaje desarrollada por el equipo Qwen de Al
 
 Los modelos GPT constituyen otra familia de modelos generativos. En esta investigación se accede al modelo seleccionado mediante una API externa. Para reproducir una evaluación es necesario identificar el modelo utilizado y su configuración.
 
-La diferencia de despliegue también influye en la comparación: con un modelo alojado en infraestructura propia pueden observarse recursos locales, mientras que un servicio externo introduce comunicación, disponibilidad y facturación por uso. Estas condiciones deben documentarse junto con la calidad de las respuestas. Los motivos de selección y las configuraciones concretas corresponden a la metodología y la implementación.
+La diferencia de despliegue también influye en la comparación: con un modelo alojado en infraestructura propia pueden observarse recursos locales, mientras que un servicio externo introduce comunicación, disponibilidad y facturación por uso. Estas condiciones se documentan junto con la calidad de las respuestas. Los motivos de selección y las configuraciones concretas corresponden a la metodología y la implementación.
 
 \subsection{Adaptación eficiente: LoRA y QLoRA}
 
 El ajuste completo de un modelo requiere actualizar todos sus parámetros y mantener información adicional durante el entrenamiento. Los métodos de adaptación eficiente en parámetros reducen el número de pesos entrenables y mantienen congelado gran parte del modelo original \cite{houlsby2019parameter}.
 
-LoRA (\textit{Low-Rank Adaptation}) introduce matrices entrenables de bajo rango en determinadas capas, sin actualizar los pesos base \cite{hu2022lora}. QLoRA combina estos adaptadores con la cuantización del modelo base para reducir la memoria necesaria durante el ajuste \cite{dettmers2023qlora}. Estas técnicas permiten especializar un modelo en una tarea, aunque su uso no demuestra por sí mismo que la interpretación resultante sea correcta ni que generalice fuera de los datos utilizados.
+LoRA (\textit{Low-Rank Adaptation}) introduce matrices entrenables de bajo rango en determinadas capas, sin actualizar los pesos base \cite{hu2022lora}. QLoRA combina estos adaptadores con la cuantización del modelo base para reducir la memoria necesaria durante el ajuste \cite{dettmers2023qlora}. Estas técnicas permiten especializar un modelo en una tarea con menos parámetros entrenables.
 
 \subsection{Salidas estructuradas y validación}
 \label{subsec:salidas-validacion}
 
 Una representación legible por máquina facilita conectar la salida de un modelo con otros programas. JSON (\textit{JavaScript Object Notation}) organiza la información en campos y valores; JSON Schema permite especificar tipos, campos obligatorios y restricciones de estructura \cite{jsonSchemaSpecification}.
 
-El cumplimiento de ese formato no demuestra que la respuesta resuelva la tarea. Una salida puede ajustarse al esquema y omitir un destino, confundir al destinatario o utilizar un argumento incompatible con una acción. Por ello, las comprobaciones de sintaxis y esquema deben distinguirse de las comprobaciones sobre entidades y acciones, y de la evaluación del significado de la orden. Los criterios conceptuales utilizados en esta tesis se desarrollan en la Sección~\ref{sec:criterios_validez}.
+La validación puede comprobar la sintaxis, el esquema y los valores de entidades y acciones. La evaluación del significado de la orden requiere criterios adicionales, desarrollados en la Sección~\ref{sec:criterios_validez}.
 
 \subsection{Limitaciones para la planificación robótica}
 
@@ -114,7 +115,7 @@ La Tabla~\ref{tab:antecedentes_planificacion} resume las diferencias relevantes 
 \toprule
 \textbf{Enfoque} & \textbf{Función del modelo} & \textbf{Conexión operativa} & \textbf{Aspecto relevante} \\
 \midrule
-SayCan \cite{ahn2022saycan} & Valorar la pertinencia de habilidades. & Habilidades preentrenadas y funciones de valor. & Diferenciar pertinencia lingüística y viabilidad. \\
+SayCan \cite{ahn2022saycan} & Evaluar la relevancia de las habilidades. & Habilidades preentrenadas y funciones de valor. & Distinguir entre relevancia lingüística y viabilidad \\
 \addlinespace
 Code as Policies \cite{liang2022codeaspolicies} & Generar código de políticas. & Interfaces de percepción y control. & Expresar comportamiento mediante programas. \\
 \addlinespace
@@ -125,15 +126,13 @@ LLM+P \cite{liu2023llmp} & Traducir el problema a PDDL y verbalizar la solución
 
 Los antecedentes muestran distintas formas de distribuir la interpretación, la selección de operaciones y la planificación. De ellos se desprende la necesidad de comprobar tanto la correspondencia con la orden como la compatibilidad con las capacidades del sistema. Una representación formal facilita el procesamiento, pero su utilidad depende de conservar la tarea original.
 
-\section{Síntesis y conexión con la propuesta}
-
-\subsection{Brecha de investigación}
+\section{Síntesis y brecha de investigación}
 \label{subsec:brecha_investigacion}
 
-ViRBot aporta el antecedente de razonamiento con CLIPS en Justina; los otros enfoques revisados ilustran alternativas para conectar lenguaje y capacidades operativas. La pregunta de esta tesis es cómo se comportan la interpretación especializada con expansión por reglas y la generación conjunta de objetivos y acciones bajo un mismo contrato.
+ViRBot aporta el antecedente de razonamiento con CLIPS en Justina; los otros enfoques revisados ilustran alternativas para conectar lenguaje y capacidades operativas. La pregunta de esta tesis es cómo se comporta la interpretación especializada con expansión por reglas y la generación conjunta de objetivos y acciones bajo un mismo contrato.
 
 La revisión identifica una oportunidad de evaluación aplicada: los trabajos examinados emplean tareas y condiciones diferentes y no proporcionan una comparación directamente trasladable al dominio de Justina. Esta observación se limita a los antecedentes analizados; no establece la ausencia de comparaciones similares en toda la literatura.
 
-Esta tesis estudia esa pregunta mediante la comparación de Qwen--CLIPS y GPT directo en el dominio implementado para Justina. La comparación caracteriza los sistemas completos y no permite atribuir las diferencias exclusivamente al uso de reglas, al tamaño del modelo o al ajuste fino. El aporte es evidencia empírica sobre el comportamiento de cada organización bajo condiciones comunes, junto con un análisis de las discrepancias entre objetivos y planes y, en Qwen--CLIPS, de los errores de interpretación, adaptación y expansión simbólica.
+Esta tesis estudia esa pregunta mediante la comparación de Qwen--CLIPS y GPT directo en el dominio implementado para Justina. El aporte es evidencia empírica sobre el comportamiento de cada arquitectura bajo condiciones comunes, junto con un análisis de las discrepancias entre objetivos y planes, errores de interpretación, adaptación y expansión simbólica.
 
 El capítulo siguiente define el dominio, las representaciones de órdenes, objetivos y planes, y los criterios conceptuales de corrección. La metodología desarrolla después la construcción de datos y las decisiones de diseño de las arquitecturas.

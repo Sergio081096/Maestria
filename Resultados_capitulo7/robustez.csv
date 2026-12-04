@@ -1,0 +1,4 @@
+policy,model,canonical,lexical,syntactic,per_form_denominator,complete_triplets,triplets,sustained_scenarios,scenarios,sustained_orders,orders
+primer_intento,qwen3b_clips,280,275,290,300,255,300,51,60,169,180
+primer_intento,qwen7b_clips,300,300,300,300,300,300,60,60,180,180
+primer_intento,gpt_direct,299,291,298,300,289,300,55,60,174,180

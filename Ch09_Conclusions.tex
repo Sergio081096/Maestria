@@ -1,19 +1,172 @@
 \chapter{Conclusiones y trabajo futuro}
+\label{ch:conclusiones}
+
+Esta tesis desarrolla y evalúa una arquitectura Qwen--CLIPS para transformar
+órdenes en objetivos y planes de acciones del dominio de Justina. La
+comparación con GPT directo permite caracterizar dos formas de distribuir
+la interpretación y la planificación, utilizando un contrato operativo
+común. Este capítulo recoge las conclusiones, el alcance de los objetivos
+y las líneas de continuación que se desprenden de la evidencia.
 
 \section{Conclusiones principales}
 
-\section{Cumplimiento de los objetivos}
+La respuesta a la pregunta de investigación depende del tipo de tarea y
+de la configuración. En el bloque principal, Qwen 7B--CLIPS alcanza el
+mayor cumplimiento observado; Qwen 3B--CLIPS pierde cobertura por errores
+del contrato de objetivos. En composición, GPT obtiene mayor cumplimiento
+que ambas variantes Qwen. Los tres sistemas presentan dificultades para
+satisfacer las restricciones del bloque de límites. Por tanto, la evaluación
+no establece una configuración superior en todas las condiciones examinadas.
 
-\section{Evaluación de la hipótesis}
+El 100\% de 7B en el principal corresponde a 60 escenarios del dominio
+implementado, cada uno con tres formulaciones y cinco repeticiones. La
+medida de robustez utiliza esas mismas respuestas; ambos resultados
+describen el cumplimiento dentro de esa cobertura y no son validaciones
+independientes de generalización.
 
-\section{Contribuciones de la investigación}
+La comparación tiene independencia limitada respecto del desarrollo:
+después de observar respuestas se revisaron configuraciones, referencias
+y criterios, según la procedencia documentada. En consecuencia, las
+tasas y diferencias caracterizan la evaluación consolidada y deben
+confirmarse en un conjunto externo con condiciones fijadas previamente.
 
-\subsection{Representación canónica de órdenes}
+La hipótesis principal no se sostiene para ambas variantes Qwen--CLIPS:
+3B queda por debajo de GPT en el principal y la ventaja de 7B es de
+1,33 puntos porcentuales. Su intervalo por escenario excluye cero,
+mientras que el límite inferior llega a cero al agrupar por intención
+o familia. La hipótesis
+complementaria tampoco obtiene respaldo como superioridad de GPT frente
+a las dos variantes en robustez lingüística. GPT supera a 3B en las
+tripletas examinadas, pero queda por debajo de 7B. El contraste detallado
+se presenta en el Capítulo~\ref{ch:discusion}; estas conclusiones conservan
+las hipótesis originales y el alcance de los dictámenes disponibles.
 
-\subsection{Arquitectura Qwen--CLIPS}
+El resultado central es la separación entre producir una representación
+aceptada y satisfacer una tarea. Una lista de objetivos puede perder una
+restricción, un adaptador puede alterar su significado y un plan admitido
+por el contrato puede omitir una dependencia. La combinación de interpretación
+neuronal y reglas facilita inspeccionar esas transformaciones, pero no
+garantiza corrección. La generación conjunta de GPT ofrece flexibilidad
+ante composición y respuestas sin plan, aunque también produce secuencias
+incorrectas y rechazos injustificados.
 
-\subsection{Comparación con planificación directa mediante GPT}
+La consistencia y el rendimiento complementan esa lectura. Qwen conserva
+salidas estables entre repeticiones y presenta menores latencias en las
+condiciones medidas, con recursos locales observables. La estabilidad
+incluye errores y no constituye una prueba de corrección. GPT introduce
+variación de presentación y de acciones, además de dependencias de servicio.
+La causa de la menor latencia observada de 7B frente a 3B no quedó
+determinada; esa diferencia no permite inferir un efecto del tamaño
+del modelo sobre la velocidad.
+La comparación no permite determinar menor costo total ni eficiencia
+energética, pues la facturación por consultas y el uso local de recursos
+no representan los mismos componentes de costo.
 
-\subsection{Metodología para separar errores de interpretación y planificación}
+Las conclusiones corresponden a planificación computacional. La aceptación
+del contrato, la coincidencia con una referencia y el cumplimiento simbólico
+no acreditan por sí mismos percepción, navegación, manipulación o interacción
+correctas en el entorno físico.
+
+\section{Alcance de los objetivos}
+
+El objetivo general se atiende mediante el desarrollo del recorrido
+Qwen--CLIPS, su integración de software con Justina y la comparación de
+tres configuraciones. Los capítulos 3 y 4 establecen el dominio, los
+objetivos canónicos, el contrato de acciones y la construcción de datos.
+El corpus de 40\,000 pares orden--objetivos permite especializar las
+variantes base de 3B y 7B con un procedimiento común de QLoRA; los
+adaptadores seleccionados y sus condiciones se documentan en el capítulo 5.
+
+La implementación conecta interpretación, validación, adaptación y
+expansión con CLIPS, y describe las interfaces ROS~2 de Justina. También
+incorpora GPT directo con salida estructurada y validación determinista.
+La equivalencia del procesamiento simbólico comprobada en 57 secuencias
+respalda el vínculo entre el instrumento experimental y los componentes
+de Justina dentro de ese alcance; no certifica cualquier entrada ni el
+funcionamiento físico completo.
+
+La comparación aporta 300 órdenes por sistema con cinco repeticiones,
+controles auxiliares y registros que permiten estudiar cumplimiento,
+objetivos, robustez, consistencia, latencia y costo observable. El objetivo
+de independencia respecto del desarrollo se cumple parcialmente, por las
+revisiones posteriores señaladas en las conclusiones principales.
+La procedencia de los dictámenes y de los objetivos comparados se detalla
+en los capítulos 6 y 8 y en el
+Apéndice~\ref{app:campanas_finales}.
+
+La experiencia de uso de Qwen--CLIPS en Justina durante RoboCup 2026 se
+documenta en la Sección~\ref{sec:experiencia_robocup}, separada de la campaña
+computacional. El relato describe cuatro órdenes recibidas, una ejecución
+completa y tres interrupciones en componentes ejecutores. Su alcance es
+cualitativo: sin reconstrucción de
+los comandos exactos ni comparación física controlada. La experiencia
+aporta aprendizajes de integración, sin extender a ella las tasas de
+cumplimiento del experimento.
+
+\section{Aportaciones de la investigación}
+
+Las aportaciones se apoyan en ViRBot, CLIPS y el generador GPSR, y se
+concretan en los siguientes productos:
+
+\begin{enumerate}
+    \item \textbf{Datos y representación para la interpretación.}
+    La adaptación del generador produce pares orden--objetivos con metadatos
+    y validación, vinculados con el vocabulario semántico y el contrato del
+    ejecutor. Esta relación permite examinar qué condiciones se representan
+    y cuáles requieren capacidades adicionales.
+
+    \item \textbf{Recorrido Qwen--CLIPS e integración.}
+    Los intérpretes especializados de 3B y 7B se conectan mediante validación
+    y adaptación con las reglas de expansión y las interfaces ROS~2 de
+    Justina. La descripción distingue los componentes desarrollados de la
+    infraestructura y el razonamiento simbólico que sirven de antecedente.
+
+    \item \textbf{Configuración de comparación GPT directo.}
+    La generación conjunta de objetivos y acciones se condiciona por el
+    dominio operativo y se acompaña de validación determinista. Constituye
+    una alternativa implementada para contrastar sistemas completos, sin
+    aislar el efecto del tamaño, las reglas o la especialización.
+
+    \item \textbf{Instrumento y evidencia de evaluación.}
+    Las campañas, referencias y productos intermedios permiten diferenciar
+    errores de contrato, discrepancias de objetivos, incumplimientos de plan
+    y decisiones de respuesta. La comparación documenta fortalezas y límites
+    por bloque, con métricas y procedencia que permiten revisar los resultados.
+\end{enumerate}
+
+La aportación empírica reside en esa caracterización bajo requisitos
+comunes. El estudio no establece una garantía general de planificación ni
+una ventaja universal de la arquitectura híbrida; identifica condiciones
+en las que cada configuración conserva o pierde los requisitos de la orden.
 
 \section{Trabajo futuro}
+
+La prioridad experimental es fijar configuraciones, referencias y supuestos
+para una nueva evaluación externa, con revisión semántica independiente y
+registro de discrepancias entre revisiones. La separación por familias o
+intenciones permite estudiar generalización más allá de variaciones del
+generador. Las repeticiones de entrenamiento y los contrastes que modifican
+un componente por vez pueden examinar cuánto aportan la especialización,
+el normalizador, el adaptador y las reglas.
+
+En el sistema, la continuación se centra en preservar restricciones y
+comprobar que las acciones disponibles pueden satisfacerlas. Esto incluye
+mantener varios atributos de una entidad, resolver referentes entre
+subtareas y verificar precondiciones y efectos. La ampliación de la
+representación debe acompañarse de módulos capaces de medir o realizar
+lo solicitado; añadir un símbolo no incorpora por sí mismo una capacidad.
+
+Otra línea es incorporar aclaración y rechazo explícitos al recorrido
+Qwen--CLIPS y evaluar el diálogo completo. El criterio debe abarcar
+pertinencia de la pregunta, información recuperada, cumplimiento posterior,
+número de turnos y costo adicional. Una eventual combinación de ambos
+sistemas requiere una política de selección evaluada y no se considera
+un resultado demostrado por la comparación actual.
+
+La validación física requiere ejecutar tareas equivalentes con las
+configuraciones comparadas y registrar estado real, acciones, fallos y
+recuperaciones. La sincronización entre el estado simbólico esperado y
+las herramientas de Justina permite estudiar dependencias que la campaña
+computacional no comprueba. Las mediciones de energía, tiempo de
+preparación, entrenamiento y operación pueden complementar esa evaluación
+para caracterizar el costo de despliegue.

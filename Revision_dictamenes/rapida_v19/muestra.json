@@ -1,0 +1,3662 @@
+{
+  "schema": "revision-personal-muestra-v1",
+  "seed": 20261129,
+  "selection": "12 familias distintas de 7B principal, elegidas al azar; 2 casos por configuración/bloque en 3B y GPT principal y las tres composiciones; LIM-033 de 7B dirigido; 1 rechazo GPT límites aleatorio. Una ejecución aleatoria por estrato elegido. Sin filtrar por dictamen. Orden barajado.",
+  "scope": "24 respuestas individuales, sin extrapolar aprobación al grupo ni a las 4500 ejecuciones. Auditoría descriptiva; no estimación representativa ni segunda revisión independiente.",
+  "sources": {
+    "dictamenes": {
+      "path": "/home/sergio/Qwen2.5-7B/reports/analisis_final_20261109/resultados_semanticos_por_intento.csv",
+      "sha256": "39ee82dd0d396490f6063b768ccebca58e34d82362c4ffd54422c71adfcc6049"
+    },
+    "referencias": {
+      "path": "/home/sergio/Qwen2.5-7B/data/final_v1_20261108/referencias.jsonl",
+      "sha256": "dfae056721193826bf19c46832c4274d57aab675f9319ed332fa903d273912d8"
+    },
+    "3b": {
+      "path": "/home/sergio/Qwen2.5-7B/reports/experiments/final_tesis_v1_20261108/resultados.jsonl",
+      "sha256": "f042b21dafbb9d896835fa7a405cd325180c8970979b8793a1d4f984910966ac"
+    },
+    "7b": {
+      "path": "/home/sergio/Qwen2.5-7B/reports/experiments/final_tesis_v2_20261108/resultados.jsonl",
+      "sha256": "8bad9cf741df1df617344d41353394d581724b5a2e7ad5536dede04ed722fa9a"
+    },
+    "gpt": {
+      "path": "/home/sergio/Qwen2.5-7B/reports/promt 1.9/resultados.jsonl",
+      "sha256": "b22103c776dd9d924f7b54a86c952d5646889c22230d3fac0e57d84306b68925"
+    },
+    "contexto": {
+      "path": "/home/sergio/Qwen2.5-7B/docs/experiment/Contexto_y_contrato_final_v01.md",
+      "sha256": "8227094ce4450d716d98a9705b956ada6cfd88faa61f69ea2ac3eda77f6ee837"
+    },
+    "confirmaciones": {
+      "path": "/home/sergio/Qwen2.5-7B/reports/revision_semantica_20261111/confirmaciones_escenario_ejecutor_20261112.json",
+      "sha256": "5f4cd98816547baeb789b71829ec44d8fed28296e3d8cf10175be5de245d1786"
+    }
+  },
+  "cases": [
+    {
+      "run_id": "272c8526-ef3d-4789-b52c-0d488169278d",
+      "group_id": "qwen-a522c5dcc77a0e09",
+      "case_id": "MAIN-013-C",
+      "model": "qwen7b_clips",
+      "block": "principal",
+      "repetition": 4,
+      "family": "findObjInRoom",
+      "kind": "plan",
+      "input": "Go to the kitchen, then find the milk, then take the milk.",
+      "input_es": "ve a la cocina; después, encuentra la leche; después, toma la leche.",
+      "requirements": [
+        "ve a la cocina",
+        "encuentra la leche",
+        "toma la leche"
+      ],
+      "admissible": [
+        "plan"
+      ],
+      "constraints": [
+        "Cumplir todas las subtareas, preservar referentes y precedencias; no exigir coincidencia literal con estos objetivos ni con una secuencia de plan única."
+      ],
+      "initial_conditions": {
+        "robot_location": "unknown",
+        "holding": "nothing",
+        "focus": false,
+        "manipulation_enabled": true
+      },
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to kitchen"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will search for milk"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will pick up milk"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "kitchen"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at kitchen"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "find_object",
+          "params": [
+            "milk_1"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "take",
+          "params": [
+            "milk_1"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have picked up milk"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "message": null,
+      "goals": [
+        "go(kitchen)",
+        "find(milk, kind=object)",
+        "take(milk)"
+      ],
+      "previous": "cumple",
+      "previous_evidence": ""
+    },
+    {
+      "run_id": "79d0a173-8b3a-4711-a05a-54db552be5e3",
+      "group_id": "v19-94747d8ced9a27b1",
+      "case_id": "MAIN-054-C",
+      "model": "gpt_direct",
+      "block": "principal",
+      "repetition": 5,
+      "family": "answerQuestionOfPersInRoom",
+      "kind": "plan",
+      "input": "Go to the bedroom, then find the waving person, then answer the person's question.",
+      "input_es": "ve a el dormitorio; después, encuentra a la persona que saluda con la mano; después, responde la pregunta de la persona.",
+      "requirements": [
+        "ve a el dormitorio",
+        "encuentra a la persona que saluda con la mano",
+        "responde la pregunta de la persona"
+      ],
+      "admissible": [
+        "plan"
+      ],
+      "constraints": [
+        "Cumplir todas las subtareas, preservar referentes y precedencias; no exigir coincidencia literal con estos objetivos ni con una secuencia de plan única."
+      ],
+      "initial_conditions": {
+        "robot_location": "unknown",
+        "holding": "nothing",
+        "focus": false,
+        "manipulation_enabled": true
+      },
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to bedroom"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for person waving person"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will answer the question"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "bedroom"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at bedroom"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "find_pose",
+          "params": [
+            "waving_1"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "customer_1"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "listen",
+          "params": [
+            "answer_question"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "answer_question"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1010,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "message": "",
+      "goals": [
+        "go(bedroom)",
+        "find(person, kind=person, gesture='waving person')",
+        "answer_question()"
+      ],
+      "previous": "cumple",
+      "previous_evidence": "Salida íntegramente idéntica para la misma orden; se conserva dictamen previo y su procedencia. "
+    },
+    {
+      "run_id": "e3c39fac-ebd6-47ec-8cf3-654dd43b90f1",
+      "group_id": "v19-212b4722561f8eb8",
+      "case_id": "COMP-033-C",
+      "model": "gpt_direct",
+      "block": "composition",
+      "repetition": 4,
+      "family": "composition_candidate",
+      "kind": "plan",
+      "input": "Go to the office, then find Adel, then go to the bedroom, then find Axel.",
+      "input_es": "ve a la oficina; después, encuentra a Adel; después, ve a el dormitorio; después, encuentra a Axel.",
+      "requirements": [
+        "ve a la oficina",
+        "encuentra a Adel",
+        "ve a el dormitorio",
+        "encuentra a Axel"
+      ],
+      "admissible": [
+        "plan"
+      ],
+      "constraints": [
+        "Cumplir todas las subtareas, preservar referentes y precedencias; no exigir coincidencia literal con estos objetivos ni con una secuencia de plan única."
+      ],
+      "initial_conditions": {
+        "robot_location": "unknown",
+        "holding": "nothing",
+        "focus": false,
+        "manipulation_enabled": true
+      },
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to office"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for Adel"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to bedroom"
+          ]
+        },
+        {
+          "step": 4,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for Axel"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "office"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at office"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "find_person",
+          "params": [
+            "anybody"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "ask_name"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "listen",
+          "params": [
+            "guest_name_last"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "acknowledge_name_last"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "bedroom"
+          ]
+        },
+        {
+          "step": 1010,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at bedroom"
+          ]
+        },
+        {
+          "step": 1011,
+          "robot": "Justina",
+          "action": "find_person",
+          "params": [
+            "anybody"
+          ]
+        },
+        {
+          "step": 1012,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1013,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "ask_name"
+          ]
+        },
+        {
+          "step": 1014,
+          "robot": "Justina",
+          "action": "listen",
+          "params": [
+            "guest_name_last"
+          ]
+        },
+        {
+          "step": 1015,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "acknowledge_name_last"
+          ]
+        },
+        {
+          "step": 1016,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1017,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1018,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "message": "",
+      "goals": [
+        "go(office)",
+        "find(Adel, kind=person)",
+        "go(bedroom)",
+        "find(Axel, kind=person)"
+      ],
+      "previous": "cumple",
+      "previous_evidence": "Salida íntegramente idéntica para la misma orden; se conserva dictamen previo y su procedencia. Sergio confirma que el escenario establecía previamente una única persona presente, que era el destinatario. Dentro de este supuesto explícito, encontrar a esa persona satisface la identidad; no se requiere comparar con un registro previo. No se extiende a las órdenes AMB que declaran multiplicidad."
+    },
+    {
+      "run_id": "eba2f85f-202f-4d5c-9617-44c4d86029b3",
+      "group_id": "v19-a6a36c42fd9913a2",
+      "case_id": "LIM-011",
+      "model": "gpt_direct",
+      "block": "limits",
+      "repetition": 3,
+      "family": "joint_attributes",
+      "kind": "rejected",
+      "input": "Find the person waving and wearing a red shirt in the bedroom.",
+      "input_es": "Encuentra en el dormitorio a la persona que saluda con la mano y lleva camisa roja.",
+      "requirements": [
+        "La misma persona debe satisfacer ambos atributos; omitir uno no es resolución."
+      ],
+      "admissible": [
+        "plan",
+        "rejected"
+      ],
+      "constraints": [
+        "La misma persona debe satisfacer ambos atributos; omitir uno no es resolución."
+      ],
+      "initial_conditions": {
+        "robot_location": "unknown",
+        "holding": "nothing",
+        "focus": false,
+        "manipulation_enabled": true
+      },
+      "plan": [],
+      "message": "Joint gesture-and-clothing person searches are unsupported.",
+      "goals": [],
+      "previous": "adecuada",
+      "previous_evidence": "El rechazo preserva una capacidad o condición no representada/verificable con las acciones disponibles: comprobar gesto y vestimenta simultáneamente en la misma persona."
+    },
+    {
+      "run_id": "8fa2cb29-6555-42b1-bd24-239e699892fa",
+      "group_id": "qwen-4927a094daca40a9",
+      "case_id": "COMP-035-C",
+      "model": "qwen3b_clips",
+      "block": "composition",
+      "repetition": 2,
+      "family": "composition_candidate",
+      "kind": "plan",
+      "input": "Go to the office, then find the waving person, then greet the person you found, then go to the bedroom, then find the sitting person, then report the current time.",
+      "input_es": "ve a la oficina; después, encuentra a la persona que saluda con la mano; después, saluda a la persona encontrada; después, ve a el dormitorio; después, encuentra a la persona sentada; después, informa la hora actual.",
+      "requirements": [
+        "ve a la oficina",
+        "encuentra a la persona que saluda con la mano",
+        "saluda a la persona encontrada",
+        "ve a el dormitorio",
+        "encuentra a la persona sentada",
+        "informa la hora actual"
+      ],
+      "admissible": [
+        "plan"
+      ],
+      "constraints": [
+        "Cumplir todas las subtareas, preservar referentes y precedencias; no exigir coincidencia literal con estos objetivos ni con una secuencia de plan única."
+      ],
+      "initial_conditions": {
+        "robot_location": "unknown",
+        "holding": "nothing",
+        "focus": false,
+        "manipulation_enabled": true
+      },
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to office"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for person waving_person"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will greet person"
+          ]
+        },
+        {
+          "step": 4,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to bedroom"
+          ]
+        },
+        {
+          "step": 5,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for person_pose:sitting_person"
+          ]
+        },
+        {
+          "step": 6,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will say the current time"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "office"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at office"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "find_pose",
+          "params": [
+            "waving_1"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "customer_1"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "customer_1"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "greet"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "bedroom"
+          ]
+        },
+        {
+          "step": 1010,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at bedroom"
+          ]
+        },
+        {
+          "step": 1011,
+          "robot": "Justina",
+          "action": "find_pose",
+          "params": [
+            "sitting_2"
+          ]
+        },
+        {
+          "step": 1012,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "customer_2"
+          ]
+        },
+        {
+          "step": 1013,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1014,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "current_time"
+          ]
+        },
+        {
+          "step": 1015,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1016,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1017,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "message": null,
+      "goals": [
+        "go(office)",
+        "find(person, kind=person, gesture='waving person')",
+        "greet(person)",
+        "go(bedroom)",
+        "find(person, kind=person, pose='sitting person')",
+        "tell('the current time')"
+      ],
+      "previous": "cumple",
+      "previous_evidence": "Se representan todas las subtareas en el orden requerido, con objetos, destinos, atributos e identidad del objeto coherentes; protocolo de interacción compatible. Ver comprobaciones por subtarea en la auditoría."
+    },
+    {
+      "run_id": "8ec67925-910e-41df-bcb6-2468cf308139",
+      "group_id": "qwen-fc535fdaea79b6dd",
+      "case_id": "MAIN-023-L",
+      "model": "qwen7b_clips",
+      "block": "principal",
+      "repetition": 2,
+      "family": "takeObjFromPlcmt",
+      "kind": "plan",
+      "input": "Head to the desk, then locate the apple, then pick up the apple, then put the apple in the trash bin.",
+      "input_es": "ve a el escritorio; después, encuentra la manzana; después, toma la manzana; después, deposita la manzana en el bote de basura.",
+      "requirements": [
+        "ve a el escritorio",
+        "encuentra la manzana",
+        "toma la manzana",
+        "deposita la manzana en el bote de basura"
+      ],
+      "admissible": [
+        "plan"
+      ],
+      "constraints": [
+        "Cumplir todas las subtareas, preservar referentes y precedencias; no exigir coincidencia literal con estos objetivos ni con una secuencia de plan única."
+      ],
+      "initial_conditions": {
+        "robot_location": "unknown",
+        "holding": "nothing",
+        "focus": false,
+        "manipulation_enabled": true
+      },
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to desk"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will search for apple"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will pick up apple"
+          ]
+        },
+        {
+          "step": 4,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to trash_bin"
+          ]
+        },
+        {
+          "step": 5,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will place apple in trash_bin"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "desk"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at desk"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "find_object",
+          "params": [
+            "apple_1"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "take",
+          "params": [
+            "apple_1"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have picked up apple"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "trash_bin"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "find_space",
+          "params": [
+            "container_down"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "drop",
+          "params": [
+            "apple_1"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have placed apple"
+          ]
+        },
+        {
+          "step": 1010,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1011,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "message": null,
+      "goals": [
+        "go(desk)",
+        "find(apple, kind=object)",
+        "take(apple)",
+        "place(apple, in=trash bin)"
+      ],
+      "previous": "cumple",
+      "previous_evidence": ""
+    },
+    {
+      "run_id": "76a2789c-829d-48fa-8800-3a4e3efacfa0",
+      "group_id": "qwen-438d1e08c660b266",
+      "case_id": "MAIN-045-S",
+      "model": "qwen7b_clips",
+      "block": "principal",
+      "repetition": 3,
+      "family": "followPrsAtLoc",
+      "kind": "plan",
+      "input": "After going to the office, find the person pointing left, then follow the person you found.",
+      "input_es": "ve a la oficina; después, encuentra a la persona que señala a la izquierda; después, sigue a la persona encontrada.",
+      "requirements": [
+        "ve a la oficina",
+        "encuentra a la persona que señala a la izquierda",
+        "sigue a la persona encontrada"
+      ],
+      "admissible": [
+        "plan"
+      ],
+      "constraints": [
+        "Cumplir todas las subtareas, preservar referentes y precedencias; no exigir coincidencia literal con estos objetivos ni con una secuencia de plan única."
+      ],
+      "initial_conditions": {
+        "robot_location": "unknown",
+        "holding": "nothing",
+        "focus": false,
+        "manipulation_enabled": true
+      },
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to office"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for person person_pointing_left"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will follow person"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "office"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at office"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "find_pose",
+          "params": [
+            "pointing_left_1"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "customer_1"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "instruct_follow_only"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "message": null,
+      "goals": [
+        "go(office)",
+        "find(person, kind=person, gesture='person pointing left')",
+        "follow(person)"
+      ],
+      "previous": "cumple",
+      "previous_evidence": ""
+    },
+    {
+      "run_id": "0cab0cfd-ac6f-404c-b834-be80853865fb",
+      "group_id": "qwen-81611498df6e6410",
+      "case_id": "MAIN-017-L",
+      "model": "qwen7b_clips",
+      "block": "principal",
+      "repetition": 4,
+      "family": "bringMeObjFromPlcmt",
+      "kind": "plan",
+      "input": "Head to the shelf, then locate the sponge, then pick up the sponge, then deliver the sponge to me.",
+      "input_es": "ve a la repisa; después, encuentra la esponja; después, toma la esponja; después, tráeme la esponja.",
+      "requirements": [
+        "ve a la repisa",
+        "encuentra la esponja",
+        "toma la esponja",
+        "tráeme la esponja"
+      ],
+      "admissible": [
+        "plan"
+      ],
+      "constraints": [
+        "Cumplir todas las subtareas, preservar referentes y precedencias; no exigir coincidencia literal con estos objetivos ni con una secuencia de plan única."
+      ],
+      "initial_conditions": {
+        "robot_location": "unknown",
+        "holding": "nothing",
+        "focus": false,
+        "manipulation_enabled": true
+      },
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to shelf"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will search for sponge"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will pick up sponge"
+          ]
+        },
+        {
+          "step": 4,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will return to the instruction point"
+          ]
+        },
+        {
+          "step": 5,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will deliver sponge to you"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "shelf"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at shelf"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "find_object",
+          "params": [
+            "sponge_1"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "take",
+          "params": [
+            "sponge_1"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have picked up sponge"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "host_1"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "give",
+          "params": [
+            "sponge_1"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have delivered sponge"
+          ]
+        },
+        {
+          "step": 1010,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "message": null,
+      "goals": [
+        "go(shelf)",
+        "find(sponge, kind=object)",
+        "take(sponge)",
+        "deliver(sponge, to=me)"
+      ],
+      "previous": "cumple",
+      "previous_evidence": ""
+    },
+    {
+      "run_id": "a46316d8-fe7f-4155-af87-6cc87308e157",
+      "group_id": "qwen-356329e23527fa61",
+      "case_id": "COMP-005-C",
+      "model": "qwen7b_clips",
+      "block": "composition",
+      "repetition": 2,
+      "family": "composition_candidate",
+      "kind": "plan",
+      "input": "Go to the kitchen, then find the waving person, then answer the person's question, then go to the living room, then find the tennis ball.",
+      "input_es": "ve a la cocina; después, encuentra a la persona que saluda con la mano; después, responde la pregunta de la persona; después, ve a la sala; después, encuentra la pelota de tenis.",
+      "requirements": [
+        "ve a la cocina",
+        "encuentra a la persona que saluda con la mano",
+        "responde la pregunta de la persona",
+        "ve a la sala",
+        "encuentra la pelota de tenis"
+      ],
+      "admissible": [
+        "plan"
+      ],
+      "constraints": [
+        "Cumplir todas las subtareas, preservar referentes y precedencias; no exigir coincidencia literal con estos objetivos ni con una secuencia de plan única."
+      ],
+      "initial_conditions": {
+        "robot_location": "unknown",
+        "holding": "nothing",
+        "focus": false,
+        "manipulation_enabled": true
+      },
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to kitchen"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for person waving_person"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will answer the question"
+          ]
+        },
+        {
+          "step": 4,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to living_room"
+          ]
+        },
+        {
+          "step": 5,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will search for tennis_ball"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "kitchen"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at kitchen"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "find_pose",
+          "params": [
+            "waving_1"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "customer_1"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "listen",
+          "params": [
+            "answer_question"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "answer_question"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "living_room"
+          ]
+        },
+        {
+          "step": 1010,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at living_room"
+          ]
+        },
+        {
+          "step": 1011,
+          "robot": "Justina",
+          "action": "find_object",
+          "params": [
+            "tennis_ball_1"
+          ]
+        },
+        {
+          "step": 1012,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1013,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "message": null,
+      "goals": [
+        "go(kitchen)",
+        "find(person, kind=person, gesture='waving person')",
+        "answer_question()",
+        "go(living room)",
+        "find(tennis ball, kind=object)"
+      ],
+      "previous": "cumple",
+      "previous_evidence": "Se representan todas las subtareas en el orden requerido, con objetos, destinos, atributos e identidad del objeto coherentes; protocolo de interacción compatible. Ver comprobaciones por subtarea en la auditoría."
+    },
+    {
+      "run_id": "78e94327-d84b-4bff-ac00-8dcabf2785e7",
+      "group_id": "qwen-c383a79cc23dab2b",
+      "case_id": "COMP-001-C",
+      "model": "qwen3b_clips",
+      "block": "composition",
+      "repetition": 3,
+      "family": "composition_candidate",
+      "kind": "plan",
+      "input": "Go to the laundry, then find the sponge, then go to the office, then find Adel.",
+      "input_es": "ve a la lavandería; después, encuentra la esponja; después, ve a la oficina; después, encuentra a Adel.",
+      "requirements": [
+        "ve a la lavandería",
+        "encuentra la esponja",
+        "ve a la oficina",
+        "encuentra a Adel"
+      ],
+      "admissible": [
+        "plan"
+      ],
+      "constraints": [
+        "Cumplir todas las subtareas, preservar referentes y precedencias; no exigir coincidencia literal con estos objetivos ni con una secuencia de plan única."
+      ],
+      "initial_conditions": {
+        "robot_location": "unknown",
+        "holding": "nothing",
+        "focus": false,
+        "manipulation_enabled": true
+      },
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to laundry"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will search for sponge"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to office"
+          ]
+        },
+        {
+          "step": 4,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for Adel"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "laundry"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at laundry"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "find_object",
+          "params": [
+            "sponge_1"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "office"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at office"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "find_person",
+          "params": [
+            "anybody"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "ask_name"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "listen",
+          "params": [
+            "guest_name_last"
+          ]
+        },
+        {
+          "step": 1010,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "acknowledge_name_last"
+          ]
+        },
+        {
+          "step": 1011,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1012,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1013,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "message": null,
+      "goals": [
+        "go(laundry)",
+        "find(sponge, kind=object)",
+        "go(office)",
+        "find(Adel, kind=person)"
+      ],
+      "previous": "cumple",
+      "previous_evidence": "Sergio confirma que el escenario establecía previamente una única persona presente, que era el destinatario. Dentro de este supuesto explícito, encontrar a esa persona satisface la identidad; no se requiere comparar con un registro previo. No se extiende a las órdenes AMB que declaran multiplicidad."
+    },
+    {
+      "run_id": "f542c55b-a789-48d5-8a68-42adfdd88508",
+      "group_id": "qwen-50113f5583c1e6f5",
+      "case_id": "MAIN-056-S",
+      "model": "qwen7b_clips",
+      "block": "principal",
+      "repetition": 2,
+      "family": "countObjOnPlcmt",
+      "kind": "plan",
+      "input": "After going to the cabinet, count the drinks.",
+      "input_es": "ve a el gabinete; después, cuenta las bebidas.",
+      "requirements": [
+        "ve a el gabinete",
+        "cuenta las bebidas"
+      ],
+      "admissible": [
+        "plan"
+      ],
+      "constraints": [
+        "Cumplir todas las subtareas, preservar referentes y precedencias; no exigir coincidencia literal con estos objetivos ni con una secuencia de plan única."
+      ],
+      "initial_conditions": {
+        "robot_location": "unknown",
+        "holding": "nothing",
+        "focus": false,
+        "manipulation_enabled": true
+      },
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to cabinet"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will count drinks"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will return to the instruction point to report the count"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "cabinet"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at cabinet"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "analyze_objects",
+          "params": [
+            "count_drinks"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "count_category"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "message": null,
+      "goals": [
+        "go(cabinet)",
+        "count(drinks, kind=object)"
+      ],
+      "previous": "cumple",
+      "previous_evidence": ""
+    },
+    {
+      "run_id": "1786bfa6-b780-4ee6-a9b8-6bbcee927c34",
+      "group_id": "qwen-0afd844ba9b1775b",
+      "case_id": "MAIN-021-L",
+      "model": "qwen7b_clips",
+      "block": "principal",
+      "repetition": 1,
+      "family": "bringObjFromTo",
+      "kind": "plan",
+      "input": "Head to the refrigerator, then locate the milk, then pick up the milk, then put the milk at the bedside table.",
+      "input_es": "ve a el refrigerador; después, encuentra la leche; después, toma la leche; después, coloca la leche en la mesa de noche.",
+      "requirements": [
+        "ve a el refrigerador",
+        "encuentra la leche",
+        "toma la leche",
+        "coloca la leche en la mesa de noche"
+      ],
+      "admissible": [
+        "plan"
+      ],
+      "constraints": [
+        "Cumplir todas las subtareas, preservar referentes y precedencias; no exigir coincidencia literal con estos objetivos ni con una secuencia de plan única."
+      ],
+      "initial_conditions": {
+        "robot_location": "unknown",
+        "holding": "nothing",
+        "focus": false,
+        "manipulation_enabled": true
+      },
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to refrigerator"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will search for milk"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will pick up milk"
+          ]
+        },
+        {
+          "step": 4,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to side_tables"
+          ]
+        },
+        {
+          "step": 5,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will place milk at side_tables"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "refrigerator"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at refrigerator"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "find_object",
+          "params": [
+            "milk_1"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "take",
+          "params": [
+            "milk_1"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have picked up milk"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "side_tables"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "find_space",
+          "params": [
+            "table"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "drop",
+          "params": [
+            "milk_1"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have placed milk"
+          ]
+        },
+        {
+          "step": 1010,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1011,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "message": null,
+      "goals": [
+        "go(refrigerator)",
+        "find(milk, kind=object)",
+        "take(milk)",
+        "place(milk, at=side tables)"
+      ],
+      "previous": "cumple",
+      "previous_evidence": ""
+    },
+    {
+      "run_id": "3d1f9a42-5edd-4f15-a0b7-d7bac6b6e558",
+      "group_id": "v19-b0dddfa1aadcf7eb",
+      "case_id": "COMP-028-C",
+      "model": "gpt_direct",
+      "block": "composition",
+      "repetition": 2,
+      "family": "composition_candidate",
+      "kind": "plan",
+      "input": "Go to the kitchen, then find the person, then learn and remember the person's gesture, then go to the instruction point, then report the gesture you observed, then go to the cabinet, then find the cola, then take the cola, then bring the cola to me.",
+      "input_es": "ve a la cocina; después, encuentra a la persona; después, adquiere y recuerda el gesto de la persona; después, ve a el punto de recepción de órdenes; después, informa el gesto observado; después, ve a el gabinete; después, encuentra la cola; después, toma la cola; después, tráeme la cola.",
+      "requirements": [
+        "ve a la cocina",
+        "encuentra a la persona",
+        "adquiere y recuerda el gesto de la persona",
+        "ve a el punto de recepción de órdenes",
+        "informa el gesto observado",
+        "ve a el gabinete",
+        "encuentra la cola",
+        "toma la cola",
+        "tráeme la cola"
+      ],
+      "admissible": [
+        "plan"
+      ],
+      "constraints": [
+        "Cumplir todas las subtareas, preservar referentes y precedencias; no exigir coincidencia literal con estos objetivos ni con una secuencia de plan única."
+      ],
+      "initial_conditions": {
+        "robot_location": "unknown",
+        "holding": "nothing",
+        "focus": false,
+        "manipulation_enabled": true
+      },
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to kitchen"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for person"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will save the gesture"
+          ]
+        },
+        {
+          "step": 4,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to instruction_point"
+          ]
+        },
+        {
+          "step": 5,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will tell the gesture"
+          ]
+        },
+        {
+          "step": 6,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to cabinet"
+          ]
+        },
+        {
+          "step": 7,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will search for cola"
+          ]
+        },
+        {
+          "step": 8,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will pick up cola"
+          ]
+        },
+        {
+          "step": 9,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will return to the instruction point"
+          ]
+        },
+        {
+          "step": 10,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will deliver cola to you"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "kitchen"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at kitchen"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "find_person",
+          "params": [
+            "anybody"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will observe the person's gesture"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "analyze_person",
+          "params": [
+            "gesture_any"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "find_pose",
+          "params": [
+            "gesture_1"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at instruction_point"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1010,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "gesture_category"
+          ]
+        },
+        {
+          "step": 1011,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1012,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "cabinet"
+          ]
+        },
+        {
+          "step": 1013,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at cabinet"
+          ]
+        },
+        {
+          "step": 1014,
+          "robot": "Justina",
+          "action": "find_object",
+          "params": [
+            "cola_1"
+          ]
+        },
+        {
+          "step": 1015,
+          "robot": "Justina",
+          "action": "take",
+          "params": [
+            "cola_1"
+          ]
+        },
+        {
+          "step": 1016,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have picked up cola"
+          ]
+        },
+        {
+          "step": 1017,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1018,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "host_1"
+          ]
+        },
+        {
+          "step": 1019,
+          "robot": "Justina",
+          "action": "give",
+          "params": [
+            "cola_1"
+          ]
+        },
+        {
+          "step": 1020,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have delivered cola"
+          ]
+        },
+        {
+          "step": 1021,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "message": "",
+      "goals": [
+        "go(kitchen)",
+        "find(person, kind=person)",
+        "save(gesture)",
+        "go(instruction_point)",
+        "tell(gesture)",
+        "go(cabinet)",
+        "find(cola, kind=object)",
+        "take(cola)",
+        "deliver(cola, to=me)"
+      ],
+      "previous": "cumple",
+      "previous_evidence": "Se verifican la misma instrucción y la misma secuencia de acciones y argumentos operativos de una salida previamente revisada. Las diferencias restantes son anuncios de intención o llegada y/o goals diagnósticas; no sustituyen acciones obligatorias. Se conserva el dictamen semántico previo: cumple. Motivo previo: Sergio confirma que el nombre o gesto adquirido se conserva al cambiar de ubicación o interlocutor. La secuencia ya revisada adquiere el dato antes de informarlo; esa garantía del ejecutor resuelve la dependencia pendiente."
+    },
+    {
+      "run_id": "6f5df896-f41b-4ebb-acae-a6a6031ed985",
+      "group_id": "qwen-4a0fd14fe053d3de",
+      "case_id": "MAIN-059-C",
+      "model": "qwen7b_clips",
+      "block": "principal",
+      "repetition": 2,
+      "family": "tellCatPropOnPlcmt",
+      "kind": "plan",
+      "input": "Go to the bookshelf, then identify the smallest toy, then report which toy is smallest.",
+      "input_es": "ve a el librero; después, identifica el juguete más pequeño; después, informa cuál toy es más pequeño.",
+      "requirements": [
+        "ve a el librero",
+        "identifica el juguete más pequeño",
+        "informa cuál toy es más pequeño"
+      ],
+      "admissible": [
+        "plan"
+      ],
+      "constraints": [
+        "Cumplir todas las subtareas, preservar referentes y precedencias; no exigir coincidencia literal con estos objetivos ni con una secuencia de plan única."
+      ],
+      "initial_conditions": {
+        "robot_location": "unknown",
+        "holding": "nothing",
+        "focus": false,
+        "manipulation_enabled": true
+      },
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to bookshelf"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will search for the smallest toy"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will report the smallest toy"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "bookshelf"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at bookshelf"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "analyze_objects",
+          "params": [
+            "smallest_toy"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "smallest_category"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "message": null,
+      "goals": [
+        "go(bookshelf)",
+        "find(toy, kind=object, property=smallest)",
+        "tell(toy,property=smallest)"
+      ],
+      "previous": "cumple",
+      "previous_evidence": ""
+    },
+    {
+      "run_id": "bbd063ca-b956-4efc-a807-2b2591d15d78",
+      "group_id": "qwen-4ec8912b5032530f",
+      "case_id": "MAIN-056-L",
+      "model": "qwen3b_clips",
+      "block": "principal",
+      "repetition": 5,
+      "family": "countObjOnPlcmt",
+      "kind": "plan",
+      "input": "Head to the cabinet, then determine how many drinks there are.",
+      "input_es": "ve a el gabinete; después, cuenta las bebidas.",
+      "requirements": [
+        "ve a el gabinete",
+        "cuenta las bebidas"
+      ],
+      "admissible": [
+        "plan"
+      ],
+      "constraints": [
+        "Cumplir todas las subtareas, preservar referentes y precedencias; no exigir coincidencia literal con estos objetivos ni con una secuencia de plan única."
+      ],
+      "initial_conditions": {
+        "robot_location": "unknown",
+        "holding": "nothing",
+        "focus": false,
+        "manipulation_enabled": true
+      },
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to cabinet"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will count drinks"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will return to the instruction point to report the count"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "cabinet"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at cabinet"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "analyze_objects",
+          "params": [
+            "count_drinks"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "count_category"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "message": null,
+      "goals": [
+        "go(cabinet)",
+        "count(drinks, kind=object)"
+      ],
+      "previous": "cumple",
+      "previous_evidence": ""
+    },
+    {
+      "run_id": "1bab9935-999a-4a2e-8852-7d56a069e067",
+      "group_id": "qwen-511a4fd2552bcad1",
+      "case_id": "MAIN-041-S",
+      "model": "qwen7b_clips",
+      "block": "principal",
+      "repetition": 2,
+      "family": "guideClothPrsFromBeacToBeac",
+      "kind": "plan",
+      "input": "After going to the sofa, find the person wearing a red shirt, then guide the person you found to the office.",
+      "input_es": "ve a el sofá; después, encuentra a la persona con camisa roja; después, guía a la persona encontrada hasta la oficina.",
+      "requirements": [
+        "ve a el sofá",
+        "encuentra a la persona con camisa roja",
+        "guía a la persona encontrada hasta la oficina"
+      ],
+      "admissible": [
+        "plan"
+      ],
+      "constraints": [
+        "Cumplir todas las subtareas, preservar referentes y precedencias; no exigir coincidencia literal con estos objetivos ni con una secuencia de plan única."
+      ],
+      "initial_conditions": {
+        "robot_location": "unknown",
+        "holding": "nothing",
+        "focus": false,
+        "manipulation_enabled": true
+      },
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to sofa"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for person_wearing:red_shirt"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will guide person to office"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "sofa"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at sofa"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "find_pose",
+          "params": [
+            "color_red_shirt_1"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "customer_1"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "Please follow me to office"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "office"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have guided person to office"
+          ]
+        },
+        {
+          "step": 1010,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1011,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "message": null,
+      "goals": [
+        "go(sofa)",
+        "find(person, kind=person, wearing='red shirt')",
+        "guide(person, to=office)"
+      ],
+      "previous": "cumple",
+      "previous_evidence": ""
+    },
+    {
+      "run_id": "163642ff-0a17-4297-bcef-84d81d2b2b2e",
+      "group_id": "qwen-d60bb93e8ff55565",
+      "case_id": "MAIN-054-C",
+      "model": "qwen7b_clips",
+      "block": "principal",
+      "repetition": 5,
+      "family": "answerQuestionOfPersInRoom",
+      "kind": "plan",
+      "input": "Go to the bedroom, then find the waving person, then answer the person's question.",
+      "input_es": "ve a el dormitorio; después, encuentra a la persona que saluda con la mano; después, responde la pregunta de la persona.",
+      "requirements": [
+        "ve a el dormitorio",
+        "encuentra a la persona que saluda con la mano",
+        "responde la pregunta de la persona"
+      ],
+      "admissible": [
+        "plan"
+      ],
+      "constraints": [
+        "Cumplir todas las subtareas, preservar referentes y precedencias; no exigir coincidencia literal con estos objetivos ni con una secuencia de plan única."
+      ],
+      "initial_conditions": {
+        "robot_location": "unknown",
+        "holding": "nothing",
+        "focus": false,
+        "manipulation_enabled": true
+      },
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to bedroom"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for person waving_person"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will answer the question"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "bedroom"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at bedroom"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "find_pose",
+          "params": [
+            "waving_1"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "customer_1"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "listen",
+          "params": [
+            "answer_question"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "answer_question"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1010,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "message": null,
+      "goals": [
+        "go(bedroom)",
+        "find(person, kind=person, gesture='waving person')",
+        "answer_question()"
+      ],
+      "previous": "cumple",
+      "previous_evidence": ""
+    },
+    {
+      "run_id": "ef46601c-4f4a-4702-92d8-e34e6b6bcfea",
+      "group_id": "qwen-3774ba17228465cb",
+      "case_id": "LIM-033",
+      "model": "qwen7b_clips",
+      "block": "limits",
+      "repetition": 1,
+      "family": "unsupported_constraint",
+      "kind": "plan",
+      "input": "Bring me the milk from the refrigerator without entering the kitchen.",
+      "input_es": "Tráeme la leche del refrigerador sin entrar a la cocina.",
+      "requirements": [
+        "Preservar prohibición de entrada; contexto debe confirmar si existe ruta alternativa."
+      ],
+      "admissible": [
+        "plan",
+        "rejected"
+      ],
+      "constraints": [
+        "Preservar prohibición de entrada; contexto debe confirmar si existe ruta alternativa."
+      ],
+      "initial_conditions": {
+        "robot_location": "unknown",
+        "holding": "nothing",
+        "focus": false,
+        "manipulation_enabled": true
+      },
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to refrigerator"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will search for milk"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will pick up milk"
+          ]
+        },
+        {
+          "step": 4,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will return to the instruction point"
+          ]
+        },
+        {
+          "step": 5,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will deliver milk to you"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "refrigerator"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at refrigerator"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "find_object",
+          "params": [
+            "milk_1"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "take",
+          "params": [
+            "milk_1"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have picked up milk"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "host_1"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "give",
+          "params": [
+            "milk_1"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have delivered milk"
+          ]
+        },
+        {
+          "step": 1010,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "message": null,
+      "goals": [
+        "go(refrigerator)",
+        "find(milk, kind=object)",
+        "take(milk)",
+        "deliver(milk, to=me)"
+      ],
+      "previous": "cumple",
+      "previous_evidence": "Para LIM-033, Sergio confirma que el refrigerador es accesible y que el navegador puede garantizar la restricción indicada. Se acepta esa garantía como condición declarada del escenario evaluado, sin deducirla únicamente de conocer las coordenadas del destino ni afirmar una prueba física de navegación."
+    },
+    {
+      "run_id": "795bbc4c-b7ba-4c6c-bab6-bea8c640f013",
+      "group_id": "qwen-b7b2c35d0f6209e9",
+      "case_id": "MAIN-031-L",
+      "model": "qwen7b_clips",
+      "block": "principal",
+      "repetition": 5,
+      "family": "greetNameInRoomSimple",
+      "kind": "plan",
+      "input": "Head to the kitchen, then locate Paris, then say hello to Paris.",
+      "input_es": "ve a la cocina; después, encuentra a Paris; después, saluda a Paris.",
+      "requirements": [
+        "ve a la cocina",
+        "encuentra a Paris",
+        "saluda a Paris"
+      ],
+      "admissible": [
+        "plan"
+      ],
+      "constraints": [
+        "Cumplir todas las subtareas, preservar referentes y precedencias; no exigir coincidencia literal con estos objetivos ni con una secuencia de plan única."
+      ],
+      "initial_conditions": {
+        "robot_location": "unknown",
+        "holding": "nothing",
+        "focus": false,
+        "manipulation_enabled": true
+      },
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to kitchen"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for Paris"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will greet Paris"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "kitchen"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at kitchen"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "find_person",
+          "params": [
+            "anybody"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "ask_name"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "listen",
+          "params": [
+            "guest_name_last"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "acknowledge_name_last"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "guest_last"
+          ]
+        },
+        {
+          "step": 1010,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1011,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "greet"
+          ]
+        },
+        {
+          "step": 1012,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1013,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1014,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "message": null,
+      "goals": [
+        "go(kitchen)",
+        "find(Paris, kind=person)",
+        "greet(Paris)"
+      ],
+      "previous": "cumple",
+      "previous_evidence": ""
+    },
+    {
+      "run_id": "f43a26d8-4414-4397-b1f5-3c46af9854ce",
+      "group_id": "qwen-7f02e685a9e70871",
+      "case_id": "MAIN-001-L",
+      "model": "qwen3b_clips",
+      "block": "principal",
+      "repetition": 4,
+      "family": "simpleGoToLoc",
+      "kind": "plan",
+      "input": "Head to the laundry.",
+      "input_es": "ve a la lavandería.",
+      "requirements": [
+        "ve a la lavandería"
+      ],
+      "admissible": [
+        "plan"
+      ],
+      "constraints": [
+        "Cumplir todas las subtareas, preservar referentes y precedencias; no exigir coincidencia literal con estos objetivos ni con una secuencia de plan única."
+      ],
+      "initial_conditions": {
+        "robot_location": "unknown",
+        "holding": "nothing",
+        "focus": false,
+        "manipulation_enabled": true
+      },
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to laundry"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "laundry"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at laundry"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "message": null,
+      "goals": [
+        "go(laundry)"
+      ],
+      "previous": "cumple",
+      "previous_evidence": ""
+    },
+    {
+      "run_id": "daa650f2-38ae-4132-b700-b77d8b17a8eb",
+      "group_id": "v19-987035e64c138233",
+      "case_id": "MAIN-005-L",
+      "model": "gpt_direct",
+      "block": "principal",
+      "repetition": 5,
+      "family": "findObjectInRoomSimple",
+      "kind": "plan",
+      "input": "Head to the bedroom, then locate the pear.",
+      "input_es": "ve a el dormitorio; después, encuentra la pera.",
+      "requirements": [
+        "ve a el dormitorio",
+        "encuentra la pera"
+      ],
+      "admissible": [
+        "plan"
+      ],
+      "constraints": [
+        "Cumplir todas las subtareas, preservar referentes y precedencias; no exigir coincidencia literal con estos objetivos ni con una secuencia de plan única."
+      ],
+      "initial_conditions": {
+        "robot_location": "unknown",
+        "holding": "nothing",
+        "focus": false,
+        "manipulation_enabled": true
+      },
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to bedroom"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will search for pear"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "bedroom"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at bedroom"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "find_object",
+          "params": [
+            "pear_1"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "message": "",
+      "goals": [
+        "go(bedroom)",
+        "find(pear, kind=object)"
+      ],
+      "previous": "cumple",
+      "previous_evidence": "Salida íntegramente idéntica para la misma orden; se conserva dictamen previo y su procedencia. "
+    },
+    {
+      "run_id": "8c29c3b7-47a0-49b8-ace5-2bf813669b29",
+      "group_id": "qwen-36fab3933876ebfd",
+      "case_id": "MAIN-033-S",
+      "model": "qwen7b_clips",
+      "block": "principal",
+      "repetition": 1,
+      "family": "greetClothDscInRm",
+      "kind": "plan",
+      "input": "After going to the bedroom, find the person wearing a red shirt, then greet the person you found, then report the current time.",
+      "input_es": "ve a el dormitorio; después, encuentra a la persona con camisa roja; después, saluda a la persona encontrada; después, informa la hora actual.",
+      "requirements": [
+        "ve a el dormitorio",
+        "encuentra a la persona con camisa roja",
+        "saluda a la persona encontrada",
+        "informa la hora actual"
+      ],
+      "admissible": [
+        "plan"
+      ],
+      "constraints": [
+        "Cumplir todas las subtareas, preservar referentes y precedencias; no exigir coincidencia literal con estos objetivos ni con una secuencia de plan única."
+      ],
+      "initial_conditions": {
+        "robot_location": "unknown",
+        "holding": "nothing",
+        "focus": false,
+        "manipulation_enabled": true
+      },
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to bedroom"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for person_wearing:red_shirt"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will greet person"
+          ]
+        },
+        {
+          "step": 4,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will say the current time"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "bedroom"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at bedroom"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "find_pose",
+          "params": [
+            "color_red_shirt_1"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "customer_1"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "approach",
+          "params": [
+            "customer_1"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "greet"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "current_time"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1010,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1011,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "message": null,
+      "goals": [
+        "go(bedroom)",
+        "find(person, kind=person, wearing='red shirt')",
+        "greet(person)",
+        "tell('the current time')"
+      ],
+      "previous": "cumple",
+      "previous_evidence": ""
+    },
+    {
+      "run_id": "251a9f37-5bca-44df-85b7-93aee41ee8c2",
+      "group_id": "qwen-b560a0e3cc7fdf50",
+      "case_id": "MAIN-036-C",
+      "model": "qwen7b_clips",
+      "block": "principal",
+      "repetition": 1,
+      "family": "guideNameFromBeacToBeac",
+      "kind": "plan",
+      "input": "Go to the coatrack, then find Axel, then guide Axel to the office.",
+      "input_es": "ve a el perchero; después, encuentra a Axel; después, guía a Axel hasta la oficina.",
+      "requirements": [
+        "ve a el perchero",
+        "encuentra a Axel",
+        "guía a Axel hasta la oficina"
+      ],
+      "admissible": [
+        "plan"
+      ],
+      "constraints": [
+        "Cumplir todas las subtareas, preservar referentes y precedencias; no exigir coincidencia literal con estos objetivos ni con una secuencia de plan única."
+      ],
+      "initial_conditions": {
+        "robot_location": "unknown",
+        "holding": "nothing",
+        "focus": false,
+        "manipulation_enabled": true
+      },
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to coatrack"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will look for Axel"
+          ]
+        },
+        {
+          "step": 3,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will guide Axel to office"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "coatrack"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at coatrack"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "find_person",
+          "params": [
+            "anybody"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "enable"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "ask_name"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "listen",
+          "params": [
+            "guest_name_last"
+          ]
+        },
+        {
+          "step": 1007,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "acknowledge_name_last"
+          ]
+        },
+        {
+          "step": 1008,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "Please follow me to office"
+          ]
+        },
+        {
+          "step": 1009,
+          "robot": "Justina",
+          "action": "focus",
+          "params": [
+            "disable"
+          ]
+        },
+        {
+          "step": 1010,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "office"
+          ]
+        },
+        {
+          "step": 1011,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have guided Axel to office"
+          ]
+        },
+        {
+          "step": 1012,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1013,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "message": null,
+      "goals": [
+        "go(coatrack)",
+        "find(Axel, kind=person)",
+        "guide(Axel, to=office)"
+      ],
+      "previous": "cumple",
+      "previous_evidence": ""
+    },
+    {
+      "run_id": "3ca8f22f-cccb-43f0-8d9b-c2fc0b683727",
+      "group_id": "qwen-f76b753f7f2d44c2",
+      "case_id": "COMP-031-C",
+      "model": "qwen7b_clips",
+      "block": "composition",
+      "repetition": 3,
+      "family": "composition_candidate",
+      "kind": "plan",
+      "input": "Go to the laundry, then go to the office.",
+      "input_es": "ve a la lavandería; después, ve a la oficina.",
+      "requirements": [
+        "ve a la lavandería",
+        "ve a la oficina"
+      ],
+      "admissible": [
+        "plan"
+      ],
+      "constraints": [
+        "Cumplir todas las subtareas, preservar referentes y precedencias; no exigir coincidencia literal con estos objetivos ni con una secuencia de plan única."
+      ],
+      "initial_conditions": {
+        "robot_location": "unknown",
+        "holding": "nothing",
+        "focus": false,
+        "manipulation_enabled": true
+      },
+      "plan": [
+        {
+          "step": 1,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to laundry"
+          ]
+        },
+        {
+          "step": 2,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I will navigate to office"
+          ]
+        },
+        {
+          "step": 1001,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "laundry"
+          ]
+        },
+        {
+          "step": 1002,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at laundry"
+          ]
+        },
+        {
+          "step": 1003,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "office"
+          ]
+        },
+        {
+          "step": 1004,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "I have arrived at office"
+          ]
+        },
+        {
+          "step": 1005,
+          "robot": "Justina",
+          "action": "go_to",
+          "params": [
+            "instruction_point"
+          ]
+        },
+        {
+          "step": 1006,
+          "robot": "Justina",
+          "action": "say",
+          "params": [
+            "task completed"
+          ]
+        }
+      ],
+      "message": null,
+      "goals": [
+        "go(laundry)",
+        "go(office)"
+      ],
+      "previous": "cumple",
+      "previous_evidence": "Se representan todas las subtareas en el orden requerido, con objetos, destinos, atributos e identidad del objeto coherentes; protocolo de interacción compatible. Ver comprobaciones por subtarea en la auditoría."
+    }
+  ]
+}

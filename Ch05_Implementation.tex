@@ -1,4 +1,4 @@
-% Implementación contrastada con los repositorios Qwen y Justina, noviembre de 2026.
+% Implementación contrastada con los repositorios Qwen y Justina.
 \chapter{Implementación}
 \label{ch:implementacion}
 
@@ -39,15 +39,14 @@ La implementación se integra en la arquitectura ViRBot de Justina,
 descrita en la Sección~\ref{subsec:integracion_virbot}. El sistema de
 planificación representa solicitudes de navegación, percepción,
 manipulación e interacción mediante el repertorio de acciones del robot.
-Su salida especifica las acciones que deberían solicitarse a esos
-componentes. Las comprobaciones descritas se limitan a la generación
-del plan y no incluyen la ejecución física de estas capacidades.
+Su salida especifica las acciones que se solicitarán a esos componentes.
 
 La arquitectura Qwen--CLIPS se utilizó integrada en Justina durante
 la RoboCup 2026. Esa experiencia corresponde a la operación del
 sistema en el robot y se documenta separadamente de la comparación
 experimental de planes, en la que no se ejecutan físicamente las
-salidas de ambas arquitecturas.
+salidas de ambas arquitecturas. La Sección~\ref{sec:experiencia_robocup}
+describe esa aplicación y las incidencias observadas.
 
 La comunicación con la plataforma se realiza mediante ROS 2. El
 planificador produce identificadores de acciones y parámetros simbólicos,
@@ -66,7 +65,7 @@ catálogo. La diferencia se conserva al normalizar los parámetros del plan.
 La plataforma de cómputo utilizada para el trabajo con Qwen2.5-7B cuenta
 con una GPU NVIDIA GeForce RTX 4070 SUPER, un procesador Intel Core i7
 de undécima generación y 32 GB de memoria RAM. La GPU dispone de 12 GB
-nominales de memoria; la consulta del dispositivo reporta 12\,282 MiB.
+nominales de memoria.
 Estos recursos condicionaron la selección del modelo y la configuración
 de adaptación, descritas en la Sección~\ref{sec:implementacion_qwen}.
 
@@ -78,10 +77,9 @@ interfaces se describen en la Sección~\ref{subsec:despliegue_qwen}.
 
 Los componentes de generación, validación e interpretación se
 desarrollaron en Python; la biblioteca de integración y el gestor de
-instrucciones incluyen componentes C++. La integración del robot utiliza
-ROS 2 Jazzy. El inventario de software conservado se presenta en la
-Sección~\ref{sec:reproducibilidad_impl}; se distingue de los entornos
-adicionales que pueden prepararse para servir los modelos.
+instrucciones incluyen componentes de C++. La integración del robot utiliza
+ROS 2 Jazzy. Las versiones del entorno se reúnen en la
+Tabla~\ref{tab:entorno_registrado_impl} del apéndice.
 El entrenamiento se implementó mediante
 \texttt{Trainer}, de Transformers, con PyTorch para el cálculo de
 tensores, PEFT para los adaptadores LoRA, bitsandbytes para la
@@ -103,12 +101,9 @@ se reúnen en la Sección~\ref{sec:reproducibilidad_impl}.
 
 \subsection{Generador de órdenes}
 
-El generador local parte de RoboCupAtHome/CommandGenerator
-\cite{robocup_command_generator}, adaptado para ampliar las plantillas y
-las formulaciones de las órdenes, como base del desarrollo local. La implementación descrita corresponde a esa versión local.
-No se recuperó el commit externo utilizado originalmente, por lo que
-no se atribuyen sus modificaciones a una revisión exacta del repositorio
-de origen.
+El generador se desarrolló a partir de RoboCupAtHome/CommandGenerator
+\cite{robocup_command_generator}, con adaptaciones para ampliar las
+plantillas y las formulaciones de las órdenes.
 
 El código se organiza en los paquetes \texttt{qwen\_\allowbreak gpsr/\allowbreak generation},
 \texttt{domain}, \texttt{training}, \texttt{runtime} y
@@ -180,18 +175,16 @@ La localización del espacio de trabajo del robot puede configurarse con
 repositorio utilizado en el despliegue sin incorporar rutas personales
 al contrato de generación.
 
-La auditoría de catálogos detectó nombres de objeto repetidos
-(\texttt{bowl}, \texttt{cup} y \texttt{plate}), la capitalización de
-\texttt{Water} y diferencias entre los nombres de personas de
-CompetitionTemplate y Justina. Estas advertencias no bloquearon la
-validación del catálogo, pero deben considerarse en la normalización y
-clasificación de entidades. La comparación entre fuentes no exige que
-sus listas sean idénticas.
+La comprobación de catálogos identifica nombres repetidos, diferencias
+de capitalización y discrepancias entre CompetitionTemplate y Justina.
+Estas diferencias se registran para revisar la normalización y la
+clasificación de entidades; sus detalles se presentan en el
+Apéndice~\ref{app:comprobaciones_impl}.
 
 \subsection{Validadores}
 
 La validación de etiquetas se implementó en \texttt{goal\_\allowbreak schema.\allowbreak py}.
-La función \texttt{parse\_goal} separa el nombre del objetivo, sus
+La función \texttt{parse\_\allowbreak goal} separa el nombre del objetivo, sus
 argumentos posicionales y los campos nombrados, y almacena el resultado
 en una estructura \texttt{ParsedGoal}. La función
 \texttt{validate\_\allowbreak goals} comprueba sintaxis, argumentos obligatorios,
@@ -217,9 +210,8 @@ no soportado. La conversión utilizada en esta auditoría se distingue
 de las heurísticas del adaptador ROS 2 descritas en la
 Sección~\ref{subsec:adaptador_objetivos_impl}.
 
-La auditoría del 4 de noviembre de 2026 recorrió las 40\,000 filas
-del archivo final. Esta comprobación posterior no reconstruye el
-registro original de validación previo a los entrenamientos. Todas las
+Se realizó una auditoría que recorrió las 40\,000 filas
+del archivo final. Todas las
 etiquetas examinadas fueron aceptadas por las comprobaciones del esquema y no se
 registraron incidencias de validación. Para CLIPS se estableció un
 límite de 200 secuencias: se examinaron las primeras 200 etiquetas
@@ -260,17 +252,14 @@ con la propiedad \texttt{goals} como respuesta esperada. El cargador
 conserva temporalmente la familia y la categoría como columnas
 auxiliares y las elimina al construir las entradas tokenizadas.
 
-Ambos ajustes utilizaron el mismo archivo, sin cambios entre corridas. La huella del
-corpus actual coincide con la conservada en la auditoría de procedencia.
+Ambos modelos se entrenaron con el mismo corpus, sin modificaciones
+entre entrenamientos.
 Los scripts y los registros documentan una partición que utiliza \texttt{train\_\allowbreak test\_\allowbreak split}, una proporción de
 validación de 0.1 y semilla 42, con 36\,000 muestras de entrenamiento
 y 4\,000 de validación. La división se realiza aleatoriamente por filas, sin
 agrupar ni estratificar por familia o plantilla. Por ello, la pérdida
 de validación caracteriza ejemplos de la distribución del generador
 y no acredita por sí sola generalización a familias excluidas del ajuste.
-
-La identidad del archivo auditado se conserva mediante su huella
-SHA-256, incluida en la Sección~\ref{sec:reproducibilidad_impl}.
 
 \section{Entrenamiento e inferencia Qwen}
 \label{sec:implementacion_qwen}
@@ -319,7 +308,7 @@ reducir la memoria de los parámetros de cuantización. Sus pesos permanecen con
 realiza sobre adaptadores LoRA insertados en las proyecciones de atención
 y del bloque de transformación del modelo.
 
-Los módulos seleccionados son \texttt{q\_proj}, \texttt{k\_proj},
+Se seleccionan los módulos \texttt{q\_proj}, \texttt{k\_proj},
 \texttt{v\_proj}, \texttt{o\_proj}, \texttt{gate\_proj},
 \texttt{up\_proj} y \texttt{down\_proj}. Se utiliza rango 32, factor
 de escala 64 y una probabilidad de descarte de 0.05. Esta configuración
@@ -387,12 +376,10 @@ control de aleatoriedad del entrenamiento. El lote efectivo y las dos
 \label{subsec:seleccion_checkpoint_qwen}
 
 La selección utiliza la menor pérdida sobre las 4\,000 muestras de
-validación. En ambas corridas se configuraron
-\texttt{load\_\allowbreak best\_\allowbreak model\_\allowbreak at\_\allowbreak end=True},
-\texttt{metric\_\allowbreak for\_\allowbreak best\_\allowbreak model="eval\_\allowbreak loss"} y
-\texttt{greater\_\allowbreak is\_\allowbreak better=False}. Al concluir el entrenamiento,
-\texttt{Trainer} restaura ese checkpoint y el script guarda el adaptador
-y el tokenizador en el directorio de salida.
+validación. Al concluir el entrenamiento, \texttt{Trainer} restaura
+el checkpoint elegido y el script guarda el adaptador y el tokenizador.
+Los argumentos que controlan esa selección se detallan en el
+Apéndice~\ref{app:seleccion_checkpoint}.
 
 \begin{table}[htbp]
 \centering
@@ -414,11 +401,11 @@ Tiempo de entrenamiento & 10\,042.3 s & 27\,772.8 s \\
 
 Los adaptadores de inferencia se conservan en
 \texttt{models/\allowbreak nl2cd\_\allowbreak qwen3b} y \texttt{models/\allowbreak nl2cd\_\allowbreak qwen7b}.
-La igualdad SHA-256 entre los pesos de cada directorio raíz y los de su
-checkpoint seleccionado confirma qué adaptador quedó exportado.
-El checkpoint del paso 9\,000 conserva el estado final y no sustituye
-esa selección. La pérdida y el tiempo de entrenamiento describen el
-ajuste; no determinan por sí solos qué configuración produce mejores planes.
+El checkpoint del paso 9\,000 conserva el estado al terminar el ajuste;
+el adaptador exportado corresponde al seleccionado por la menor pérdida
+de validación. La calidad de los planes se analiza por separado en el
+Capítulo~\ref{ch:resultados}. Los tiempos de la tabla corresponden al
+entrenamiento registrado por \texttt{Trainer}.
 
 La Figura~\ref{fig:curva_perdida_qwen} compara ambas corridas: la vista
 completa muestra la estabilización inicial y el detalle de validación
@@ -428,12 +415,10 @@ conserva sus valores exactos.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{Figures/entrenamiento_comparado_es.pdf}
-    \caption{Entrenamiento de Qwen2.5-3B y Qwen2.5-7B mediante QLoRA.
+    \caption[Entrenamiento y selección de checkpoints Qwen mediante QLoRA.]{Entrenamiento de Qwen2.5-3B y Qwen2.5-7B mediante QLoRA.
     (a) Pérdidas durante las 9\,000 actualizaciones.
     (b) Detalle de validación desde el paso 1\,000; las estrellas señalan
-    los checkpoints seleccionados: 7\,000 para 3B y 5\,000 para 7B.
-    Las curvas describen el ajuste y no equivalen al cumplimiento de
-    tareas de planificación. Elaboración propia.}
+    los checkpoints seleccionados: 7\,000 para 3B y 5\,000 para 7B.}
     \label{fig:curva_perdida_qwen}
 \end{figure}
 
@@ -456,7 +441,7 @@ con doble cuantización e incorpora los pesos del adaptador mediante
 directorio del adaptador y coloca el modelo en modo de evaluación.
 Así, seleccionar el adaptador de 3B carga su propia base, en lugar de
 aplicar sus pesos al modelo de 7B. El dispositivo predeterminado es
-\texttt{cuda:0}; las opciones de
+\texttt{CUDA}; las opciones de
 ejecución permiten modificar la distribución y los límites de memoria.
 
 Antes de tokenizar la orden se aplica \texttt{Command\allowbreak Normalizer}.
@@ -531,8 +516,8 @@ El servidor mantiene residentes el modelo, el tokenizador y el normalizador. Pue
 \end{table}
 
 Una petición como \texttt{\{"command": "go to the kitchen"\}} recibe
-\texttt{ok}, \texttt{elapsed\_ms}, la huella
-\texttt{effective\_\allowbreak config\_\allowbreak sha256} y un objeto \texttt{result}.
+\texttt{ok}, \texttt{elapsed\_ms}, información sobre la configuración
+del servidor y un objeto \texttt{result}.
 Este contiene \texttt{normalized\_\allowbreak input}, \texttt{prediction} y
 mediciones de recursos. El cliente ROS retira la envoltura y devuelve
 un JSON con \texttt{input} y \texttt{goals}. La predicción inválida,
@@ -778,9 +763,9 @@ materializa el objetivo semántico \texttt{place}. La búsqueda de espacio
 selecciona una clase de soporte, como mesa, estante o contenedor, y la
 liberación utiliza el identificador del objeto.
 
-Tras la colocación, la regla \texttt{process-place} asigna a
-\texttt{location} el valor de \texttt{destination}, incluso cuando
-este representa un soporte genérico y no se generó navegación.
+Después de colocar el objeto, \texttt{process-\allowbreak place} actualiza
+\texttt{location} con el valor de \texttt{destination}. Esto ocurre incluso
+cuando el destino representa un soporte genérico y no se genera navegación.
 Por ello, el estado resultante puede mezclar referencias a ubicaciones
 y a soportes; esta limitación debe considerarse al interpretar las
 acciones posteriores, sin asumir que hubo un desplazamiento físico.
@@ -857,14 +842,15 @@ incluso si proceden de objetivos distintos. El cambio de interlocutor,
 una acción no dialogada o un anuncio general cierra ese ciclo.
 Los anuncios de navegación, manipulación y finalización no activan foco.
 Las anotaciones de interlocutor son internas y no se publican como
-argumentos adicionales del ejecutor. La pasada final concentra esta
-decisión; no se utiliza el mecanismo anterior de \texttt{focus-active}.
+argumentos adicionales del ejecutor. La pasada final concentra la
+organización del foco de interacción.
 
 Los pasos organizados se guardan como \texttt{finalized-\allowbreak step}, con
 anuncios desde 1 y operaciones renumeradas desde 1001.
 \texttt{serialize-\allowbreak action-\allowbreak step} los convierte a \texttt{ros-message};
 \texttt{goals-finish} emite \texttt{GPSR\_DONE} cuando tampoco quedan
-pasos por serializar. Las cuatro reglas tienen prioridades 20, 7, 5 y 1.
+pasos por serializar. Las prioridades de las reglas aseguran ese orden
+de construcción.
 
 \texttt{PlanExtractor} ordena los mensajes y coloca las notas de inicio
 y cierre. El nodo publica el texto si encuentra mensajes y una salida
@@ -892,7 +878,7 @@ entregar sus instrucciones al gestor.
     \caption{Despliegue e interfaces del recorrido Qwen--CLIPS en Justina.
     El cliente coordina interpretación y conversión; CLIPS publica el
     plan para sus consumidores. El gestor se inicia por separado y
-    requiere los remapeos descritos en el texto. Elaboración propia.}
+    requiere los remapeos descritos en el texto.}
     \label{fig:despliegue_integracion_cap5}
 \end{figure}
 
@@ -902,28 +888,11 @@ registro en \texttt{ClipsEngine}, \texttt{RuleLoader},
 Los callbacks encolan las solicitudes y responden antes de completarlas;
 un trabajador único procesa secuencialmente las operaciones simbólicas.
 
-El nodo declara el parámetro \texttt{plan\_name}, cuyo valor
-predeterminado es \texttt{default}, y lo entrega al cargador de reglas.
-El archivo \texttt{planning.\allowbreak launch.\allowbreak xml}, del paquete
-\texttt{planning\_\allowbreak tools}, agrupa los lanzamientos de CLIPS y del
-parser semántico bajo el espacio de nombres \texttt{/planning}.
-El lanzamiento superior selecciona \texttt{plan\_\allowbreak name=goals} por
-defecto y propaga ese argumento al lanzamiento de CLIPS.
-
-El lanzamiento mantiene \texttt{qwen\_\allowbreak response\_\allowbreak format=goals},
-\texttt{use\_\allowbreak goals\_\allowbreak to\_\allowbreak clips=true} y
-\texttt{use\_\allowbreak entity\_\allowbreak extractor=true}. También propaga al parser
-un tiempo de espera Qwen de 5.0 segundos. Este valor sustituye los
-15 segundos predeterminados del lanzamiento semántico incluido.
-
-Los argumentos \texttt{qwen\_url} y \texttt{qwen\_api\_key}
-llegan vacíos en la invocación utilizada. El nodo resuelve cada valor
-consultando primero el parámetro ROS; si está vacío, utiliza
-\texttt{QWEN\_\allowbreak SERVER\_\allowbreak URL} o \texttt{QWEN\_API\_KEY},
-respectivamente. Si la variable de URL no existe, utiliza
-\texttt{http:/\allowbreak /\allowbreak 127.\allowbreak 0.\allowbreak 0.\allowbreak 1:8008}; si no existe la variable de clave,
-emplea una cadena vacía. En el despliegue se utilizan las variables
-de entorno configuradas en la sesión de terminal del usuario.
+El lanzamiento integrado agrupa CLIPS y el parser semántico bajo
+\texttt{/planning}, con el repertorio de reglas de objetivos. La URL
+y la autenticación del servidor se resuelven mediante parámetros y
+variables de entorno. Los valores de lanzamiento y su precedencia se
+recogen en el Apéndice~\ref{app:lanzamiento_integrado}.
 
 El nodo semántico proporciona el servicio mediante el tipo
 \texttt{Parser} y delega la solicitud HTTP en
@@ -943,42 +912,26 @@ El coordinador recibe los objetivos del servicio semántico, solicita su convers
 
 El cliente se suscribe antes de enviar la orden y utiliza una solicitud a la vez, pues el tópico no vincula el plan con un identificador de petición. El gestor entrega instrucciones sucesivas sin confirmar su ejecución física. El Apéndice~\ref{app:operacion} documenta interfaces, tiempos de espera, comandos y remapeos.
 
-\subsection{Extracción de entidades durante la interacción}
-
-\texttt{entity\_\allowbreak extractor\_\allowbreak node} interpreta respuestas habladas cuando
-una acción \texttt{listen} necesita un nombre, una confirmación u otro
-dato. No es una etapa obligatoria entre Qwen y CLIPS y no consulta un
-modelo de lenguaje. El ejecutor llama a \texttt{Planning::\allowbreak extract\allowbreak Entity}
-y al servicio \texttt{/\allowbreak planning/\allowbreak semantic\_\allowbreak parser/\allowbreak extract\_\allowbreak entity}.
-
-La interfaz \texttt{ExtractEntity} recibe \texttt{sentence} y
-\texttt{category}; devuelve \texttt{value} y \texttt{values}.
-Los catálogos YAML del paquete \texttt{knowledge\_\allowbreak bank} se cargan al
-iniciar el nodo. La búsqueda ordinaria utiliza expresiones regulares,
-palabras completas y prioridad de patrones largos, sin inferir entidades
-ausentes. Las ubicaciones y las confirmaciones tienen tratamientos
-específicos; una confirmación contradictoria no se toma automáticamente
-como afirmativa. El resultado puede utilizarse para actualizar atributos
-de una persona en el modo completo del ejecutor, sin convertir esa
-capacidad de interfaz en evidencia de ejecución física en la comparación.
+Durante la ejecución, las acciones de escucha utilizan los servicios de
+interacción de Justina para obtener los datos solicitados al usuario.
 
 \subsection{Alcance de las comprobaciones de integración}
 
-Se conservaron 48 órdenes de pruebas funcionales y, por separado,
-un piloto de 60 órdenes para desarrollar la evaluación. No se atribuyen
-resultados históricos a un adaptador, prompt o conjunto de reglas
-posterior. Las pruebas locales de extracción y errores simulados,
-y los ejemplos expandidos con CLIPS, comprueban componentes concretos.
-La revisión documental de noviembre de 2026 no incluyó una ejecución
-completa de ROS con servidor Qwen y robot.
+Las comprobaciones de componentes incluyen pruebas locales de extracción,
+tratamiento de errores simulados y expansión de ejemplos con CLIPS.
+También se conservaron 48 órdenes de pruebas funcionales y un piloto
+de 60 órdenes para desarrollar la evaluación. Sus configuraciones y el
+alcance de los registros se detallan en el
+Apéndice~\ref{app:comprobaciones_impl}.
 
 Para contrastar el recorrido experimental con Justina se ejecutó
 \texttt{experiments.\allowbreak verify\_\allowbreak justina}. La comprobación comparó
-la estructura de las clases del adaptador, la huella de las reglas,
+la estructura de las clases del adaptador, las reglas utilizadas,
 los hechos adaptados y el texto del plan extraído mediante las clases de
-Justina. Se verificaron 57 secuencias, sin discrepancias. Esta evidencia
-respalda la equivalencia comprobada del procesamiento simbólico; no
-generaliza el resultado a cualquier entrada ni certifica operación física.
+Justina. Las 57 secuencias examinadas produjeron los mismos hechos y
+planes en ambos recorridos. Esta comprobación evalúa el procesamiento
+simbólico; la experiencia de operación del robot se describe en la
+Sección~\ref{sec:experiencia_robocup}.
 
 \section{Ejemplo de funcionamiento Qwen--CLIPS}
 \label{sec:ejemplo_integrado_qwen_clips}
@@ -988,9 +941,8 @@ Esta sección reúne los componentes anteriores mediante una orden de
 búsqueda, adquisición y entrega. Las figuras muestran las transformaciones
 de la instrucción y la expansión por reglas, mientras que la lista final
 permite consultar las acciones y los mensajes exactos del plan.
-Se considera una predicción que interpreta correctamente la orden, con
-la manipulación habilitada. El ejemplo es ilustrativo y no constituye
-una medición de precisión de Qwen ni una prueba de ejecución física.
+El ejemplo es ilustrativo: parte de una predicción que interpreta
+correctamente la orden y utiliza la manipulación habilitada.
 
 \subsection{De la instrucción a los hechos simbólicos}
 
@@ -1008,7 +960,7 @@ ejemplo, \(G_{\mathrm{pred}}^{\mathrm{Qwen}}\).
     \caption{Transformaciones de la instrucción del ejemplo: orden,
     objetivos predichos y campos de los hechos \texttt{gpsr-goal}.
     La predicción de Qwen es ilustrativa. Cada fila de la tabla
-    representa un hecho construido por el adaptador. Elaboración propia.}
+    representa un hecho construido por el adaptador.}
     \label{fig:ejemplo_representaciones}
 \end{figure}
 
@@ -1020,7 +972,7 @@ reparación de navegaciones dirigidas a personas. El destino y la relación
 de entrega permiten seleccionar posteriormente la regla dirigida al
 operador.
 
-El adaptador conserva el orden mediante el campo \texttt{step}; CLIPS utiliza ese campo para seleccionar la siguiente subtarea.
+CLIPS utiliza el campo \texttt{step} para seleccionar la siguiente subtarea.
 
 \subsection{Aplicación de reglas y evolución del estado}
 
@@ -1039,7 +991,7 @@ el estado resultante.
     simbólico. Se muestran las acciones operativas principales; los
     anuncios y las frases asociadas se conservan en el plan completo.
     Los cambios de estado representan efectos previstos durante la
-    planificación. Elaboración propia.}
+    planificación.}
     \label{fig:ejemplo_expansion_estados}
 \end{figure}
 
@@ -1058,17 +1010,17 @@ identificador operativo \texttt{chocolate\_\allowbreak jello\_\allowbreak 1}. En
 Estos detalles operativos se incorporan mediante las reglas y no estaban
 expresados como objetivos independientes en la predicción.
 
-\subsection{Finalización y construcción de la salida}
-
-Tras la entrega, la ubicación esperada es \texttt{instruction\_point}; el cierre añade \texttt{task completed} sin otro retorno. La organización del foco no añade operaciones porque el ejemplo no contiene diálogo dirigido. La serialización convierte los pasos finales en mensajes, ordena anuncios y operaciones y emite \texttt{GPSR\_DONE}, según la Sección~\ref{subsec:finalizacion_clips_impl}.
-
 \subsection{Plan resultante}
+
+Tras la entrega, la ubicación esperada es \texttt{instruction\_point}; el cierre añade \texttt{task completed} sin otro retorno. La organización del foco no añade operaciones porque el ejemplo no contiene diálogo dirigido. Las etapas finales de construcción y extracción del plan organizan los pasos, los convierten en mensajes, emiten \texttt{GPSR\_DONE} y ordenan la salida, según la Sección~\ref{subsec:finalizacion_clips_impl}.
 
 La expansión de estos objetivos, suministrados directamente al adaptador
 y a las reglas vigentes, produjo los siguientes pasos. La comprobación
 no consultó Qwen ni utilizó servicios ROS:
+\\
 
-{\scriptsize
+\noindent\begin{minipage}{\linewidth}
+\footnotesize
 \begin{verbatim}
 ==Justina GPSR_START==
 Paso 1: Justina say I will navigate to bed
@@ -1088,7 +1040,8 @@ Paso 1009: Justina say I have delivered chocolate_jello
 Paso 1010: Justina say task completed
 ==Justina GPSR_DONE==
 \end{verbatim}
-}
+\end{minipage}
+\\
 
 Los cuatro objetivos generan quince pasos: cinco anuncios iniciales y
 diez instrucciones posteriores. Estas últimas comprenden seis acciones
@@ -1100,94 +1053,6 @@ Las frases de llegada, adquisición y entrega forman parte de las
 instrucciones generadas; no representan observaciones recibidas durante
 la planificación. La verificación de que el robot realizó físicamente
 cada operación corresponde a la etapa de ejecución.
-
-\section{Instrumento de campañas experimentales}
-\label{sec:instrumento_experimental_impl}
-
-El paquete \texttt{experiments} permite preparar, ejecutar, reanudar y
-evaluar campañas sin ROS ni ejecución física. Distingue las condiciones
-\texttt{qwen3b\_clips}, \texttt{qwen7b\_clips} y
-\texttt{gpt\_direct}; \texttt{reference\_\allowbreak clips} constituye un control
-auxiliar, no una cuarta configuración competidora.
-
-\subsection{Preparación y conservación de la configuración}
-
-La operación \texttt{init} conserva entradas, referencias y recursos
-junto con un manifiesto. Este identifica condiciones, repeticiones,
-semilla de orden, límites de tiempo, modelos, parámetros y huellas.
-Las campañas copian el prompt, el esquema y las reglas de la campaña.
-Para Qwen se captura \texttt{/metadata}; antes de ejecutar se contrasta
-la configuración efectiva del servidor con la esperada. Cambiar una
-etiqueta de condición no cambia el modelo cargado: debe seleccionarse
-el adaptador de 3B o 7B en el servidor correspondiente.
-
-Las operaciones \texttt{run}, \texttt{check}, \texttt{evaluate},
-\texttt{summary} y \texttt{view} separan ejecución, integridad,
-evaluación y consulta. El visor permite inspeccionar respuestas históricas
-sin consultar modelos; esa lectura no certifica reproducibilidad.
-Una campaña anterior no se reanuda con fuentes modificadas como si
-constituyeran la misma configuración.
-
-\subsection{Recorrido Qwen--CLIPS y control auxiliar}
-
-\texttt{experiments.\allowbreak backends} solicita la interpretación por HTTP,
-conserva el cuerpo recibido y extrae los objetivos antes de adaptarlos.
-\texttt{experiments.\allowbreak symbolic} utiliza las clases versionadas del
-adaptador y las reglas de \texttt{experiments/\allowbreak vendor} para construir
-hechos y expandir el plan. Su equivalencia con las fuentes de Justina
-se comprueba por separado, como se describió en la integración.
-Este recorrido difiere del validador del corpus, que no reproduce todas
-las heurísticas del adaptador de producción.
-
-El entorno CLIPS se reinicia para cada ejecución con ubicación desconocida
-y ausencia de objeto sostenido, según la representación descrita en la
-Sección~\ref{subsec:estado_simbolico_impl}. El instrumento de campañas
-utiliza ese estado inicial fijo. Los supuestos adicionales del
-escenario delimitan el dictamen y no se convierten automáticamente en
-hechos nuevos del motor.
-
-El control auxiliar introduce objetivos de referencia aprobados y
-aplicables por el mismo adaptador y reglas. Si no existe una referencia
-utilizable, se registra como control no realizado. Su plan se evalúa
-contra la tarea: una referencia aprobada no garantiza que la expansión
-sea correcta. Los criterios de cobertura y los denominadores siguen el
-Capítulo~\ref{ch:metodologia}.
-
-\subsection{Productos y tratamiento de incidencias}
-
-Cada ejecución identifica campaña, configuración, caso, repetición e
-intento. La Tabla~\ref{tab:productos_campana_impl} reúne los productos
-que permiten localizar discrepancias entre etapas. El cuerpo HTTP de
-Qwen contiene los objetivos extraídos y no la generación neuronal completa.
-GPT conserva el texto de salida y la respuesta del proveedor disponible.
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Productos registrados y su función en la revisión de campañas.}
-\label{tab:productos_campana_impl}
-\begin{tabularx}{\textwidth}{@{}p{0.18\textwidth}XX@{}}
-\toprule
-\textbf{Etapa} & \textbf{Producto} & \textbf{Finalidad} \\
-\midrule
-Configuración & Manifiesto, identificadores, copias y huellas. & Identificar las condiciones de cada ejecución. \\
-Interpretación & Orden original, cuerpo de respuesta y objetivos recibidos; entrada normalizada en Qwen. & Examinar la interpretación antes de la adaptación. \\
-Adaptación Qwen & Objetos adaptados, transformaciones y hechos CLIPS. & Distinguir normalización y reparaciones de la predicción original. \\
-Planificación & Plan; en CLIPS, notas de cierre, número de reglas disparadas y metas restantes. & Revisar expansión y terminación. \\
-Validación & Comprobaciones del contrato e incidencias. & Separar aceptación técnica y dictamen semántico. \\
-Ejecución experimental & Tiempos, recursos observables, estado técnico y errores. & Conservar fallos y delimitar las mediciones. \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-Se separan el estado técnico de ejecución, el tipo de respuesta y el
-dictamen semántico. Un proceso completado puede devolver un plan incorrecto;
-una aclaración bien formada no acredita que aclarar fuera lo adecuado.
-El instrumento registra fallos y timeouts y conserva los intentos
-anteriores al reanudar. Los reintentos manuales constituyen intentos
-nuevos y no sobrescriben el primero. La disponibilidad del servidor tras
-un timeout y los límites de recuperación se tratan en el recorrido
-experimental, sin atribuir ese mecanismo al cliente ROS.
 
 \section{Implementación del planificador GPT}
 \label{sec:implementacion_gpt}
@@ -1212,9 +1077,12 @@ sistema con las instrucciones del planificador y un mensaje de
 usuario con la orden. Cada invocación realiza una solicitud
 independiente y no conserva una conversación de varios turnos.
 
-Las campañas de desarrollo conservaron el identificador solicitado
-\texttt{gpt-5.6-terra}. Este identificador documenta las campañas registradas y no acredita
-por sí solo un snapshot inmutable del proveedor. El programa recibe su identificador mediante
+Las campañas registran el identificador solicitado
+\texttt{gpt-5.6-\allowbreak terra}. En esta tesis, \textit{GPT directo}
+designa el sistema consultado con ese identificador y la configuración
+registrada en cada campaña. El Apéndice~\ref{app:identidad} precisa
+el alcance de esta identificación.
+El programa recibe su identificador mediante
 \texttt{--model} o la variable \texttt{OPENAI\_MODEL}, sin fijar un
 modelo predeterminado en el código. El registro distingue el
 identificador solicitado del modelo informado en la respuesta,
@@ -1225,18 +1093,18 @@ individuales. Las solicitudes repetidas, la reanudación y el registro
 común de condiciones se implementan en el instrumento de campañas de la
 Sección~\ref{sec:instrumento_experimental_impl}.
 
-El cliente configura un tiempo de espera de 60 segundos y desactiva
-los reintentos automáticos. El límite predeterminado de salida es
-8\,192 tokens y puede modificarse mediante
-\texttt{-\allowbreak -\allowbreak max-\allowbreak output-\allowbreak tokens}. La petición utiliza
-\texttt{store=False}; el programa conserva su propio registro local.
-No especifica temperatura, \texttt{top\_p} ni un parámetro de esfuerzo
-de razonamiento en la solicitud.
+El cliente individual configura un tiempo de espera de 60 segundos,
+desactiva los reintentos automáticos y establece un límite predeterminado
+de 8\,192 tokens de salida. Los detalles de la solicitud y su registro
+se presentan en el Apéndice~\ref{app:identidad}; las campañas conservan
+sus propios parámetros efectivos.
 
 \subsection{Instrucciones del sistema}
 
-El prompt estático vigente, identificado como versión 1.6, se elaboró en
-inglés. Define los catálogos de entidades, las formas canónicas de
+El prompt estático se elaboró en inglés. Las consultas que sustentan los
+resultados actuales utilizaron el prompt personalizado v1.9,
+fijado antes de las consultas de la campaña final.
+El prompt define los catálogos de entidades, las formas canónicas de
 los doce objetivos semánticos, la resolución de referencias y las
 convenciones de normalización. También establece las dependencias
 entre búsqueda, adquisición, transporte e interacción.
@@ -1248,15 +1116,14 @@ entre anuncios y operaciones, la numeración de pasos y las condiciones
 de cierre. Los cambios de estado pertenecen a la construcción del plan
 y no representan observaciones del robot.
 
-La versión vigente incluye la selección de superficies por coincidencias
+La especificación incluye la selección de superficies por coincidencias
 ordenadas y la organización global del foco entre operaciones de diálogo,
-con un único \texttt{task completed} al final. El historial de versiones
-y las huellas permiten distinguir estos cambios de las campañas anteriores;
-las pruebas locales del protocolo no demuestran que el modelo remoto
-cumpla todas las instrucciones.
+con un único \texttt{task completed} al final. El cumplimiento de estas
+instrucciones se examina mediante los controles locales y la evaluación
+de los planes generados.
 
-El prompt se conserva separado de la orden y su huella SHA-256 se
-registra en cada solicitud para identificar el contenido utilizado.
+El prompt se conserva separado de la orden y cada solicitud registra
+la versión utilizada.
 
 \subsection{JSON Schema y Structured Outputs}
 
@@ -1313,16 +1180,15 @@ el contrato local y se distinguen de las respuestas observadas en
 solicitudes reales al modelo.
 
 Las respuestas reales de desarrollo se conservan en sus campañas, junto
-con las versiones del prompt y del esquema utilizados. Se consultan como
-evidencia histórica; no se presentan como salidas de la versión vigente
-sin comprobar sus huellas.
+con las versiones del prompt y del esquema utilizados. Cada respuesta
+se vincula con la configuración que la produjo.
 
 \subsection{Tratamiento de aclaraciones y rechazos}
 
-El estado \texttt{clarification} representa una pregunta para resolver
-información faltante o ambigua. El estado \texttt{rejected} representa
-una tarea fuera del dominio o de las capacidades admitidas. En ambos
-casos se exige un mensaje no vacío y objetivos, plan y marcas de
+Los tipos de respuesta definidos en la
+Sección~\ref{subsubsec:tipos_respuesta_gpt} se implementan mediante el
+campo \texttt{status}. Para los estados \texttt{clarification} y
+\texttt{rejected}, se exige un mensaje no vacío y objetivos, plan y marcas de
 inicio y cierre vacíos. El programa conserva e imprime esa respuesta;
 no implementa automáticamente un diálogo posterior.
 
@@ -1336,8 +1202,8 @@ procesamiento, conservando la respuesta recibida cuando está disponible.
 
 El cliente individual y el backend de campañas realizan comprobaciones
 locales, con diferencias en su implementación y en la forma de registrar
-el resultado. En el cliente individual, \texttt{validate\_\allowbreak result}
-aplica el esquema mediante \texttt{Draft202012Validator}. Para una
+el resultado. El cliente individual valida la estructura de la respuesta
+mediante JSON Schema. Para una
 respuesta ejecutable exige objetivos y plan no vacíos, mensaje vacío y
 las marcas \texttt{GPSR\_START} y \texttt{GPSR\_DONE}. Las expresiones
 de objetivos se revisan con el validador compartido.
@@ -1371,37 +1237,125 @@ numeración, parámetros, cierre, objetivos y registro de errores.
 Las comprobaciones de interfaz utilizan respuestas simuladas, sin
 solicitudes al servicio.
 
+\section{Instrumento de campañas experimentales}
+\label{sec:instrumento_experimental_impl}
+
+El paquete \texttt{experiments} permite preparar, ejecutar, reanudar y
+evaluar campañas sin ROS ni ejecución física. Distingue las condiciones
+\texttt{qwen3b\_clips}, \texttt{qwen7b\_clips} y
+\texttt{gpt\_direct}; \texttt{reference\_\allowbreak clips} constituye un control
+auxiliar, no una cuarta configuración competidora.
+
+\subsection{Preparación y conservación de la configuración}
+
+La operación \texttt{init} conserva entradas, referencias y recursos
+junto con un manifiesto. Este identifica condiciones, repeticiones,
+semilla de orden, límites de tiempo, modelos y parámetros.
+Las campañas copian el prompt, el esquema y las reglas de la campaña.
+Para Qwen se captura \texttt{/metadata}; antes de ejecutar se contrasta
+la configuración efectiva del servidor con la esperada. Cambiar una
+etiqueta de condición no cambia el modelo cargado: debe seleccionarse
+el adaptador de 3B o 7B en el servidor correspondiente.
+
+Las operaciones \texttt{run}, \texttt{check}, \texttt{evaluate},
+\texttt{summary} y \texttt{view} separan ejecución, integridad,
+evaluación y consulta. El visor permite consultar respuestas y
+configuraciones conservadas sin volver a ejecutar los modelos.
+La reanudación mantiene la configuración de la campaña; los cambios
+en sus fuentes corresponden a una configuración distinta.
+
+\subsection{Recorrido Qwen--CLIPS y control auxiliar}
+
+\texttt{experiments.\allowbreak backends} solicita la interpretación por HTTP,
+conserva el cuerpo recibido y extrae los objetivos antes de adaptarlos.
+\texttt{experiments.\allowbreak symbolic} utiliza las clases versionadas del
+adaptador y las reglas de \texttt{experiments/\allowbreak vendor} para construir
+hechos y expandir el plan. Su equivalencia con las fuentes de Justina
+se comprueba por separado, como se describió en la integración.
+Este recorrido difiere del validador del corpus, que no reproduce todas
+las heurísticas del adaptador de producción.
+
+El entorno CLIPS se reinicia para cada ejecución con ubicación desconocida
+y ausencia de objeto sostenido, según la representación descrita en la
+Sección~\ref{subsec:estado_simbolico_impl}. El instrumento de campañas
+utiliza ese estado inicial fijo. Los supuestos adicionales del
+escenario delimitan el dictamen y no se convierten automáticamente en
+hechos nuevos del motor.
+
+El control auxiliar introduce objetivos de referencia aprobados y
+aplicables por el mismo adaptador y reglas. Si no existe una referencia
+utilizable, se registra como control no realizado. Su plan se evalúa
+contra la tarea: una referencia aprobada no garantiza que la expansión
+sea correcta. Los criterios de cobertura y los denominadores siguen el
+Capítulo~\ref{ch:metodologia}.
+
+\subsection{Productos y tratamiento de incidencias}
+
+Cada ejecución identifica campaña, configuración, caso, repetición e
+intento. La Tabla~\ref{tab:productos_campana_impl} reúne los productos
+que permiten localizar discrepancias entre etapas. El cuerpo HTTP de
+Qwen contiene los objetivos extraídos y no la generación neuronal completa.
+GPT conserva el texto de salida y la respuesta del proveedor disponible.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Productos registrados y su función en la revisión de campañas.}
+\label{tab:productos_campana_impl}
+\begin{tabularx}{\textwidth}{@{}p{0.18\textwidth}XX@{}}
+\toprule
+\textbf{Etapa} & \textbf{Producto} & \textbf{Finalidad} \\
+\midrule
+Configuración & Manifiesto, identificadores y copias de los recursos. & Identificar las condiciones de cada ejecución. \\
+Interpretación & Orden original, cuerpo de respuesta y objetivos recibidos; entrada normalizada en Qwen. & Examinar la interpretación antes de la adaptación. \\
+Adaptación Qwen & Objetos adaptados, transformaciones y hechos CLIPS. & Distinguir normalización y reparaciones de la predicción original. \\
+Planificación & Plan; en CLIPS, notas de cierre, número de reglas disparadas y metas restantes. & Revisar expansión y terminación. \\
+Validación & Comprobaciones del contrato e incidencias. & Separar aceptación técnica y dictamen semántico. \\
+Ejecución experimental & Tiempos, recursos observables, estado técnico y errores. & Conservar fallos y delimitar las mediciones. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Se separan el estado técnico de ejecución, el tipo de respuesta y el
+dictamen semántico. Un proceso completado puede devolver un plan incorrecto;
+una aclaración bien formada no acredita que aclarar fuera lo adecuado.
+El instrumento registra fallos y timeouts y conserva los intentos
+anteriores al reanudar. Los reintentos manuales constituyen intentos
+nuevos y no sobrescriben el primero. La disponibilidad del servidor tras
+un timeout y los límites de recuperación se tratan en el recorrido
+experimental, sin atribuir ese mecanismo al cliente ROS.
+
 \section{Reproducibilidad y alcance de los registros}
 \label{sec:reproducibilidad_impl}
 
-\subsection{Disponibilidad del código}
+\subsection{Identificación del código y configuración efectiva}
 
-La revisión pública consultada para documentar el código es \href{https://github.com/Biorobotica-UNAM/qwen/tree/3e7fd13b55375d9e776d7a1352673ecf06e45b2a}{\texttt{3e7fd13b5537}}~\cite{repositorio_qwen_tesis}. Este enlace fija una versión de consulta, aunque la rama principal cambie. Las versiones utilizadas en cada experimento se identifican mediante sus manifiestos, copias y huellas; la revisión citada no se atribuye automáticamente a las campañas históricas.
+El Apéndice~\ref{app:codigo} identifica la revisión pública del código
+utilizada para documentar la implementación y su disponibilidad.
+Los manifiestos y las copias de recursos registran la configuración
+de cada experimento.
 
-\subsection{Identidad de modelos, datos y recursos}
+Los modelos, adaptadores, corpus, prompt y esquema se identifican
+mediante sus versiones y archivos asociados. En GPT se registran por separado
+el modelo solicitado y el informado por el proveedor.
+El Apéndice~\ref{app:identidad} reúne los identificadores completos
+y documenta su procedencia.
 
-Se conservaron identificadores de modelos, adaptadores, corpus, prompt y esquema mediante versiones, copias y huellas. En Qwen, las revisiones observadas durante inferencia no acreditan por sí solas una revisión fijada durante el entrenamiento. La huella del corpus identifica el archivo conservado y auditado. En GPT se distinguen modelo solicitado e informado por el proveedor. El Apéndice~\ref{app:identidad} reúne los identificadores completos y los límites de su procedencia.
+El entorno de software comprende Ubuntu 24.04.5 LTS, Python 3.12.3 y ROS~2 Jazzy. El inventario de bibliotecas se conserva en la Tabla~\ref{tab:entorno_registrado_impl}, en el apéndice, y se distingue de los metadatos capturados por ejecución.
 
-\subsection{Entornos y configuración efectiva}
-
-El entorno documentado utiliza Ubuntu 24.04.5 LTS, Python 3.12.3 y ROS~2 Jazzy. El inventario de bibliotecas se conserva en la Tabla~\ref{tab:entorno_registrado_impl}, en el apéndice, y se distingue de los metadatos capturados por ejecución.
-
-El servidor actual calcula un inventario al cargar el modelo. Su
+El servidor registra la configuración al cargar el modelo. Su
 \texttt{/metadata} identifica la base, revisión observada, pesos del
 adaptador, tokenizador, normalizador, catálogos, fuentes y parámetros.
-\texttt{effective\_\allowbreak config\_\allowbreak sha256} vincula ese inventario con las
-respuestas. El cliente experimental verifica la identidad antes de
-consultar y contrasta la huella recibida. El manifiesto registra la
-configuración; no reconfigura por sí mismo un servidor ya iniciado.
+El cliente experimental comprueba que esa configuración corresponde a
+la prevista para la campaña. La verificación utiliza huellas digitales
+de los archivos, cuyo procedimiento y valores se reúnen en el
+Apéndice~\ref{app:identidad}.
 
-La inferencia Qwen compartida utiliza generación sin muestreo, hasta
-128 tokens nuevos y penalización de repetición de 1.05. El cliente GPT
-individual configura 60 segundos, hasta 8\,192 tokens y ausencia de
-reintentos automáticos; no envía temperatura, \texttt{top\_p} ni
-esfuerzo de razonamiento. Las campañas conservan sus propios parámetros
-y tiempos, que no deben deducirse únicamente de esos valores
-predeterminados. Los valores informados por el proveedor se distinguen
-de los enviados explícitamente.
+Cada campaña conserva los parámetros y tiempos efectivos de ejecución.
+En las solicitudes GPT se distinguen los parámetros enviados de los
+valores informados por el proveedor. Esto permite identificar la
+configuración experimental además de los valores predeterminados de
+los clientes descritos anteriormente.
 
 \subsection{Tiempos, recursos y conservación de evidencia}
 
@@ -1419,20 +1373,75 @@ estimado se documenta por campaña y no se deduce solo de la latencia.
 La definición de ventanas temporales, denominadores y política de
 reintentos corresponde al protocolo experimental del capítulo siguiente.
 
-En ROS, \texttt{PlanLogger} añade planes a \texttt{plan\_\allowbreak execution.\allowbreak log}
-y vacía el archivo al iniciar el nodo. Ese registro de sesión no contiene
-por sí solo la orden, el identificador de solicitud ni los tiempos de
-cada etapa. Es distinto del diario persistente de campañas. El registro
-experimental conserva los fallos y las transformaciones anteriores a
-la evaluación para permitir revisar dónde se produjo una discrepancia.
-
-Durante algunas comprobaciones CLIPS emitió \texttt{ENVRNMNT8},
-relativo a memoria no liberada por completo al cerrar entornos. La
-incidencia se conserva sin afirmar ausencia de crecimiento de memoria
-en campañas prolongadas. La revisión local de equivalencia y el ejemplo
-simbólico descritos en este capítulo no consultaron modelos remotos.
+Los detalles del registro de sesión ROS y las incidencias de cierre del entorno CLIPS se recogen en el Apéndice~\ref{app:registros_operativos}.
 
 Las campañas de desarrollo documentaron 60 órdenes, cinco repeticiones y tres
 condiciones, con 900 primeros intentos. Se conservan sus versiones y dictámenes
-como evidencia de comprobación del instrumento. La evaluación independiente
+como evidencia de comprobación del instrumento. La comparación final
 y sus resultados se tratan en los capítulos experimentales.
+
+\section{Experiencia de aplicación en RoboCup 2026}
+\label{sec:experiencia_robocup}
+
+En esta sección se relata la experiencia de aplicación de Qwen--CLIPS en
+Justina durante tres jornadas de la prueba GPSR de RoboCup 2026,
+celebrada en Incheon, República de Corea, en la categoría
+RoboCup@Home~\cite{robocup2026evento}. El relato se basa en la observación
+directa del funcionamiento del sistema durante las pruebas y se presenta por separado
+de la comparación computacional de los capítulos 6 y 7.
+
+Para este despliegue se utilizaron Qwen 7B y CLIPS. El modelo se ejecutó
+en un equipo ubicado en México, mientras que el robot y el resto del sistema
+operaron en Corea. La comunicación entre ambos entornos se realizó mediante Tailscale,
+una herramienta que permite conectar equipos mediante una red privada
+virtual a través de Internet. Justina recibió las órdenes por voz y
+utilizó Whisper, en su variante medium, un modelo de reconocimiento de
+voz que convierte el audio en texto antes de su interpretación y
+planificación. Después del inicio de cada prueba, la interacción se
+limitó al operador situado en el punto de instrucciones.
+
+Cada jornada contempló hasta tres órdenes. Justina recibió una en la
+primera jornada, una en la segunda y dos en la tercera: cuatro órdenes
+en total. Las interrupciones de ejecución impidieron recibir las restantes.
+En los cuatro casos se consideraron adecuadas la interpretación y la
+generación de planes, sin fallos observados en esas etapas.
+La Tabla~\ref{tab:experiencia_robocup} resume los desenlaces observados
+durante la ejecución física.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Órdenes recibidas y ejecución física observada durante tres jornadas de GPSR.}
+\label{tab:experiencia_robocup}
+\begin{tabularx}{\textwidth}{@{}p{0.16\textwidth}p{0.18\textwidth}X@{}}
+\toprule
+\textbf{Jornada} & \textbf{Órdenes recibidas} & \textbf{Ejecución física} \\
+\midrule
+Primera & 1 & Una herramienta no completó un paso y el intento terminó; no se recibieron más órdenes. \\
+\addlinespace
+Segunda & 1 & El destino no estaba contemplado en el módulo de navegación; el intento se interrumpió antes de completar la orden. \\
+\addlinespace
+Tercera & 2 & La primera orden se completó con todas sus subtareas. La segunda se interrumpió por un fallo de ejecución en manipulación. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los cuatro casos se presentan como una experiencia descriptiva basada
+en la observación directa, sin una revisión independiente de los planes.
+Por ello, no se utilizaron para calcular una tasa de precisión ni se
+incorporaron a la campaña final. La orden completada mostró una ejecución
+satisfactoria en esa ocasión; las interrupciones observadas estuvieron
+relacionadas con herramientas, disponibilidad de destinos y manipulación.
+El alcance del registro se precisa en el
+Apéndice~\ref{app:comprobaciones_impl}.
+
+Esta experiencia permitió reconocer la importancia de mantener la
+correspondencia entre las acciones del plan y los argumentos y condiciones
+de las herramientas que las ejecutan. Un destino reconocible por el
+planificador puede no estar disponible en navegación, y una operación
+de manipulación admitida puede fallar por el estado del hardware.
+A partir de lo observado, se considera necesario validar las interfaces y
+los catálogos y dar seguimiento a cada paso cuando cambian los módulos.
+También se identificaron como líneas de continuación la mejora de los
+manipuladores y las herramientas de ejecución, junto con el registro de
+su funcionamiento.

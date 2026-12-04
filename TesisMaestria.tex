@@ -7,7 +7,7 @@
     bottom=3cm]{geometry}
     
 \usepackage{fancyhdr}
-\setlength{\headheight}{15pt}
+\setlength{\headheight}{16pt}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[LE,RO]{\thepage}
@@ -21,6 +21,8 @@
 \selectlanguage{spanish}
 \usepackage[spanish,onelanguage,ruled,vlined,linesnumbered,noresetcount]{algorithm2e}
 \usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
 \usepackage{CJKutf8}
 \usepackage{xcolor}
 \usepackage{graphicx}
@@ -50,26 +52,71 @@
 
 
 \begin{document}
+% No aislar una línea ni la continuación de una palabra entre páginas.
+\clubpenalty=10000
+\widowpenalty=10000
+\brokenpenalty=10000
 %\includepdf{PortadaTesis.pdf}
-\title{Planeación de acciones para robots de servicio mediante modelos de lenguaje y sistemas basados en reglas \\ Planeación de acciones para robots de servicio a partir de instrucciones en lenguaje natural mediante Qwen, CLIPS y modelos GPT \\  Planeación de acciones para robots de servicio a partir de instrucciones en lenguaje natural: comparación de una arquitectura neuro-simbólica y un modelo de lenguaje generativo \\ Planeación de acciones para robots de servicio mediante modelos de lenguaje y reglas de producción}
+\title{Planeación de acciones para robots de servicio mediante modelos de lenguaje grande y sistemas basados en reglas}
 \author{Luis Sergio Cano Olguin}
 \date{Tutor: Dr. Jesús Savage Carmona}
 
 \setstretch{1.25}
 
 \frontmatter
+\fancyhead[LO]{} % Los preliminares no tienen numeración de sección.
 \renewcommand{\tablename}{Tabla}
  \maketitle
-\chapter*{Agradecimientos}
+\IfFileExists{Agradecimientos.tex}{%
+    \chapter*{Agradecimientos}
+    \input{Agradecimientos.tex}
+}{}
 
 \chapter*{Resumen}
+\addcontentsline{toc}{chapter}{Resumen}
+
+Esta tesis estudia la planeación de acciones para el robot de servicio
+Justina a partir de órdenes en lenguaje natural. Compara dos arquitecturas:
+Qwen--CLIPS, que utiliza un modelo especializado para interpretar la orden
+y reglas para expandir objetivos en acciones, y GPT directo, que genera
+objetivos y plan en una misma respuesta. Se construye un corpus de
+40\,000 pares orden--objetivos, se adaptan los modelos base Qwen2.5 de
+3B y 7B mediante QLoRA y se implementan validación, registro experimental
+e integración con ROS~2.
+
+La evaluación comprende 300 órdenes, cinco repeticiones por configuración
+y cuatro bloques: principal, composición, límites y ambigüedad. El
+cumplimiento simbólico se distingue de la coincidencia de objetivos,
+la validez de formato y la ejecución física. Según los dictámenes
+consolidados, el cumplimiento al primer intento en el principal es de
+93,89\% para Qwen 3B--CLIPS, 100\% para Qwen 7B--CLIPS y 98,67\% para
+GPT. En composición, GPT alcanza 99\%, frente a 75\% y 70\% de las
+variantes Qwen. Los tres sistemas presentan dificultades ante restricciones
+que exceden sus capacidades representadas. Qwen conserva salidas estables
+y menores latencias en las condiciones medidas, mientras GPT incorpora
+aclaraciones y rechazos explícitos.
+
+La evidencia no respalda una superioridad general de ambas variantes
+Qwen--CLIPS ni de GPT en robustez. Los resultados caracterizan sistemas
+completos y están sujetos a la procedencia mixta de revisión y a los
+ajustes documentados durante la evaluación. La experiencia de aplicación
+en RoboCup 2026 se describe por separado. La aportación es una comparación
+que permite examinar discrepancias entre interpretación, adaptación y
+planificación, sin equiparar cumplimiento simbólico con éxito físico.
+
+\noindent\textbf{Palabras clave:} robots de servicio, modelos de lenguaje,
+planificación de acciones, Qwen, CLIPS, arquitecturas neuro-simbólicas.
 
 \tableofcontents
 \listoffigures
 %\listofalgorithms
-%\listoftables
+\renewcommand{\listtablename}{Índice de tablas}
+\listoftables
 
+% openany también se aplica a la transición desde los preliminares.
+\let\cleardoublepage\clearpage
 \mainmatter
+\fancyhead[LO]{\thesection}
 \input{Ch01_Introduction.tex}
 \input{Ch02_Background.tex}
 \input{Ch03_TheoreticalFramework.tex}
@@ -85,7 +132,13 @@
 \input{Appendix_Operation.tex}
 
 \bibliographystyle{ieeetr}
+\clearpage
+\fancyhead[LO]{} % Evitar arrastrar A.7 al encabezado de referencias.
+\begingroup
+\tolerance=5000
+\setlength{\emergencystretch}{3em}
 \bibliography{referencias}
+\endgroup
 
 
 \end{document}

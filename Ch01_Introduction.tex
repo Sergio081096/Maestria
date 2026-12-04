@@ -23,7 +23,7 @@ El dominio de referencia se apoya en General Purpose Service Robot (GPSR), una p
 
 La motivación de la arquitectura neuro-simbólica es separar la interpretación lingüística de la expansión operativa de los objetivos. Esta separación permite inspeccionar las representaciones intermedias y las reglas utilizadas para producir las acciones. No obstante, su utilidad depende tanto de la fidelidad de la interpretación como de la cobertura y corrección del componente simbólico. El contraste con GPT directo permite examinar qué ventajas y limitaciones presenta cada organización del sistema y qué costos acompañan su despliegue.
 
-El interés de la comparación no consiste en demostrar que un paradigma es universalmente superior. Se trata de identificar qué errores, costos y condiciones de uso caracterizan a cada arquitectura cuando se evalúan con las mismas órdenes, el mismo dominio y criterios comunes de cumplimiento.
+La comparación busca identificar los errores, costos y condiciones de uso que caracterizan a cada arquitectura bajo las mismas órdenes, el mismo dominio y criterios comunes de cumplimiento.
 
 
 \section{Planteamiento del problema}
@@ -50,11 +50,11 @@ La evaluación principal considera tareas resolubles dentro de la cobertura impl
 
 La comparación es computacional y examina objetivos y planes sin ejecutarlos físicamente en Justina. La compatibilidad con el contrato de acciones y el cumplimiento simbólico no garantizan el éxito de la percepción, navegación, manipulación o interacción. La integración de Qwen--CLIPS en Justina y su utilización durante la RoboCup 2026 se documentan como una experiencia de aplicación separada.
 
-Para apoyar el diagnóstico, se incorpora un control que proporciona objetivos de referencia aprobados por el mismo adaptador y a las mismas reglas CLIPS. Este control permite examinar el procesamiento posterior a la interpretación y no constituye una cuarta configuración principal. Los recursos de inferencia local y el costo del acceso a GPT mediante una interfaz de programación de aplicaciones (API) se reportan según su disponibilidad; no se dispone de mediciones internas del cómputo del proveedor.
+Para apoyar el diagnóstico, se incorpora un control que introduce objetivos de referencia previamente aprobados en el mismo adaptador y las mismas reglas CLIPS. Este control permite examinar el procesamiento posterior a la interpretación y no constituye una cuarta configuración principal. Los recursos de inferencia local y el costo del acceso a GPT mediante una interfaz de programación de aplicaciones (API) se reportan según su disponibilidad; no se dispone de mediciones internas del cómputo del proveedor.
 
 \section{Hipótesis}
 
-La hipótesis principal plantea que, en las tareas resolubles del dominio implementado, cada configuración Qwen--CLIPS alcanza una mayor proporción de planes con cumplimiento simbólico completo que GPT directo. Su fundamento es la separación entre interpretación y expansión operativa, aunque la comparación de sistemas completos no permite atribuir una diferencia exclusivamente a esa separación.
+La hipótesis principal plantea que, en las tareas resolubles del dominio implementado, cada configuración Qwen--CLIPS alcanza una mayor proporción de ejecuciones con cumplimiento simbólico completo que GPT directo. Se fundamenta en la separación entre interpretación y expansión operativa, dentro del alcance comparativo establecido en la sección anterior.
 
 La hipótesis complementaria plantea que GPT directo presenta mayor robustez ante reformulaciones léxicas y sintácticas independientes de las plantillas de entrenamiento. El criterio es conservar el cumplimiento de la tarea ante expresiones equivalentes.
 
@@ -92,4 +92,4 @@ La aportación experimental consiste en caracterizar estas configuraciones bajo 
 
 \section{Estructura del documento}
 
-El capítulo 2 revisa los antecedentes y sitúa la propuesta. El capítulo 3 define las representaciones, las arquitecturas y los criterios de corrección. El capítulo 4 explica la construcción de datos y el diseño metodológico; el capítulo 5 describe la implementación y sus comprobaciones. El capítulo 6 establece el protocolo experimental, y el capítulo 7 presenta los resultados y la experiencia con Justina. Los capítulos 8 y 9 desarrollan la discusión, las conclusiones y el trabajo futuro. El Apéndice~\ref{app:operacion} reúne los procedimientos de operación e integración.
+El capítulo 2 revisa los antecedentes y sitúa la propuesta. El capítulo 3 define las representaciones, las arquitecturas y los criterios de corrección. El capítulo 4 explica la construcción del dominio y los datos, y las decisiones metodológicas; el capítulo 5 describe la implementación, sus comprobaciones y la experiencia de aplicación en RoboCup 2026. El capítulo 6 establece el protocolo experimental, y el capítulo 7 presenta los resultados de la comparación computacional. Los capítulos 8 y 9 desarrollan la discusión, las conclusiones y el trabajo futuro. El Apéndice~\ref{app:operacion} reúne los detalles de operación, reproducibilidad y procedencia de las campañas.

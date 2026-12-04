@@ -1,0 +1,8 @@
+{
+  "source": "/home/sergio/Qwen2.5-7B/reports/revision_semantica_20261111/dictamenes_sergio.csv",
+  "source_sha256": "bfd21e7f96c6096ee88bd833484b4aacec6530891c972bdd2176f189c78e2649",
+  "groups": 979,
+  "represented_results": 4500,
+  "human_approvals_added": 0,
+  "policy": "Preparación documental; sin aprobación atribuida al autor."
+}

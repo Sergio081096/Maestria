@@ -32,3 +32,12 @@
 !current_research/
 !setup/
 !tables/
+
+# Datos derivados y cálculo reproducible del capítulo 7.
+!Resultados_capitulo7/
+!Resultados_capitulo7/**
+
+# Hoja de revisión personal y fuente de la figura metodológica.
+!Revision_dictamenes/
+!Revision_dictamenes/**
+!Figures/generar_figuras_metodologia_cap4.py

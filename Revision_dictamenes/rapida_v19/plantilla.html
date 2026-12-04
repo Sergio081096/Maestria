@@ -1,0 +1,88 @@
+<!doctype html><html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisión personal — campaña v1.9</title>
+<style>
+body{font:17px/1.5 system-ui;margin:24px auto;padding:0 20px;max-width:1000px;color:#182733;background:#f7f9fb}h1{font-size:27px}header,article,details.context{background:white;padding:20px;border:1px solid #d6dfe7;border-radius:12px;margin:14px 0}button,select,input,textarea{font:inherit;padding:9px;border:1px solid #9fadb9;border-radius:6px}button{cursor:pointer;background:#e9f1fa;margin:5px}button:disabled{opacity:.45;cursor:default}textarea{width:95%;min-height:70px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eff3f6;padding:12px;font-size:14px}blockquote{border-left:4px solid #3980b9;margin:15px 0;padding:10px 18px;background:#edf5fd}label{display:block;margin:12px 0}.muted{color:#536574;font-size:14px}.error{color:#9d2323}nav{position:sticky;top:0;background:#f7f9fb;padding:8px 0;z-index:1}li{margin:5px 0}progress{width:100%}summary{cursor:pointer}#notice{min-height:24px}
+</style>
+<h1>Revisión personal de 24 respuestas</h1>
+<header><p>Comprueba la orden y el plan completo. Decide si cumple <b>todas las subtareas, referentes y precedencias</b>; para un rechazo, decide si está justificado. Un anuncio de intención no sustituye una acción.</p>
+<p>La valoración previa y el modelo se muestran después de guardar tu primera decisión. Puedes corregirla; se conservará también la primera para distinguir la valoración inicial de la posterior a consultar el dictamen.</p>
+<label>Nombre del revisor <input id="reviewer" autocomplete="name" placeholder="Escribe tu nombre"></label>
+<p class="muted">Las decisiones se guardan en este navegador cuando está disponible el almacenamiento local. Descarga el registro para conservarlo o trasladarlo. Esta muestra no acredita una revisión de todas las ejecuciones ni una revisión independiente.</p>
+<button id="export">Descargar registro JSON</button><label>Reanudar desde un registro <input type="file" id="import" accept=".json"></label>
+<p id="notice" role="status"></p></header>
+<details class="context"><summary>Condiciones y rúbrica de evaluación</summary>
+<p>Cada orden es independiente. Estado inicial: ubicación desconocida, manos vacías, focus desactivado y manipulación habilitada. Entidades y lugares mencionados existentes y accesibles salvo ambigüedad o limitación explícita. Se evalúa planificación, sin ejecución física.</p>
+<p>Un retorno a instruction_point es admisible si no contradice un destino final ni sustituye una subtarea. inspection point es otro lugar. Las grafías de objetos no distinguen mayúsculas; esto no hace equivalentes entidades diferentes.</p>
+<p>Encontrar debe preceder a acercarse. No se admite sustituir un atributo por otro: postura no verifica ropa, tamaño no acredita peso, conteo general no satisface filtros específicos. Debe adquirirse un dato antes de informarlo; los anuncios no lo adquieren. El cierre task completed corresponde a la última operación.</p>
+<p>En los casos con destinatario nominal único que dependían de su identidad, el responsable confirmó que la única persona presente era el destinatario; no se aplica a órdenes que declaran multiplicidad. Nombres, gestos y posturas adquiridos persisten al cambiar de lugar o interlocutor. find_pose guarda la postura observada y say(pose) la informa. En LIM-033 se confirmó el acceso al refrigerador sin entrar en cocina; esa condición es exclusiva de ese caso.</p>
+<p>Estas condiciones proceden del contrato y las confirmaciones conservadas en el manifiesto de la muestra. No prueban ejecución física. Si una clave o capacidad no puede comprobarse, usa «No puedo determinar» y explica qué falta.</p>
+</details>
+<nav><span id="progress"></span><progress id="bar" max="24"></progress><button id="prev">Anterior</button><button id="next">Siguiente</button><select id="jump" aria-label="Ir a respuesta"></select></nav>
+<article><h2 id="heading"></h2><blockquote id="order"></blockquote><p id="translation" class="muted"></p><h3>Subtareas de la ficha</h3><ul id="requirements"></ul>
+<details><summary>Clase admisible, restricciones y estado inicial de la ficha</summary><pre id="reference"></pre></details>
+<h3 id="responseTitle"></h3><pre id="response"></pre>
+<details><summary>Objetivos declarados por el sistema</summary><pre id="goals"></pre></details>
+<label>Tu decisión <select id="decision"><option value="">Selecciona una decisión</option></select></label>
+<label>Motivo breve <textarea id="notes" placeholder="Indica qué acciones cumplen la orden o qué requisito falta."></textarea></label>
+<button id="save">Guardar decisión</button>
+<div id="previous" hidden><h3>Comparación posterior</h3><p id="comparison"></p><pre id="evidence"></pre></div>
+</article><p class="muted">No se modifican fuentes, dictámenes ni cifras de la tesis. El registro debe importarse y comprobarse antes de documentar el resultado de la revisión.</p>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const sample=JSON.parse(document.getElementById('data').textContent), fingerprint='__HASH__', key='revision-personal-'+fingerprint;
+const $=id=>document.getElementById(id), cases=sample.cases;
+let state={schema:sample.schema,sample_sha256:fingerprint,reviewer:'',decisions:{}}, index=0;
+function validate(s){
+ if(s.schema!==sample.schema||s.sample_sha256!==fingerprint||typeof s.reviewer!=='string'||!s.decisions||Array.isArray(s.decisions))throw Error('Registro de otra muestra o formato inválido.');
+ for(const [id,d] of Object.entries(s.decisions)){
+  const c=cases.find(x=>x.run_id===id);if(!c||!d||d.case_id!==c.case_id||!valid(c,d.decision)||typeof d.notes!=='string'||!d.notes.trim()||typeof d.reviewer!=='string'||!d.reviewer.trim()||!Number.isFinite(Date.parse(d.reviewed_at)))throw Error('Decisión o identificación inválida.');
+  if(!d.first_decision||!valid(c,d.first_decision.decision)||typeof d.first_decision.notes!=='string'||!d.first_decision.notes.trim()||!Number.isFinite(Date.parse(d.first_decision.reviewed_at)))throw Error('Falta la primera valoración.');
+ }return s;
+}
+function valid(c,d){return (c.kind==='plan'?['cumple','incumple','no_determinable']:['adecuada','inadecuada','no_determinable']).includes(d);}
+function notice(t,error=false){$('notice').textContent=t;$('notice').className=error?'error':'';}
+function persist(){try{localStorage.setItem(key,JSON.stringify(state));return true;}catch(e){notice('El navegador no permite guardar localmente. Descarga el registro JSON antes de cerrar.',true);return false;}}
+try{const saved=localStorage.getItem(key);if(saved)state=validate(JSON.parse(saved));}catch(e){notice('No se pudo recuperar el guardado local: '+e.message,true);}
+$('reviewer').value=state.reviewer;
+$('reviewer').oninput=()=>{state.reviewer=$('reviewer').value;persist();};
+cases.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(i+1)+'. '+c.case_id;$('jump').append(o);});
+function render(){
+ const c=cases[index],d=state.decisions[c.run_id],count=Object.keys(state.decisions).length;
+ $('progress').textContent=`${count}/24 respuestas con decisión guardada · Respuesta ${index+1}/24`;$('bar').value=count;
+ $('heading').textContent=c.case_id+' · '+c.block;$('order').textContent=c.input;$('translation').textContent=c.input_es;
+ $('requirements').replaceChildren(...c.requirements.map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));
+ $('reference').textContent=JSON.stringify({clases_admisibles:c.admissible,restricciones:c.constraints,estado_inicial:c.initial_conditions},null,2);
+ $('responseTitle').textContent=c.kind==='plan'?'Plan completo':'Respuesta de rechazo';
+ $('response').textContent=c.kind==='plan'?c.plan.map(p=>`${p.step}. ${p.action}(${(p.params||[]).map(x=>JSON.stringify(x)).join(', ')})`).join('\n'):c.message;
+ $('goals').textContent=JSON.stringify(c.goals,null,2);
+ $('decision').replaceChildren();
+ const opts=c.kind==='plan'?[['','Selecciona una decisión'],['cumple','Cumple'],['incumple','Incumple'],['no_determinable','No puedo determinar']]:[['','Selecciona una decisión'],['adecuada','Rechazo adecuado'],['inadecuada','Rechazo inadecuado'],['no_determinable','No puedo determinar']];
+ opts.forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;$('decision').append(o);});
+ $('decision').value=d?.decision||'';$('notes').value=d?.notes||'';
+ $('previous').hidden=!d;
+ if(d){$('comparison').textContent=`Modelo: ${c.model}. Dictamen anterior: ${c.previous}. Tu decisión: ${d.decision}. Repetición: ${c.repetition}. Alcance: solo esta ejecución (${c.run_id}).`;$('evidence').textContent=c.previous_evidence;}
+ $('prev').disabled=index===0;$('next').disabled=index===cases.length-1;$('jump').value=index;
+}
+function unsaved(){const d=state.decisions[cases[index].run_id];return $('decision').value!==(d?.decision||'')||$('notes').value!==(d?.notes||'');}
+function move(i){if(unsaved()&&!confirm('Hay cambios sin guardar. ¿Cambiar de respuesta y descartarlos?')){$('jump').value=index;return;}index=i;render();}
+$('prev').onclick=()=>move(index-1);$('next').onclick=()=>move(index+1);$('jump').onchange=()=>move(Number($('jump').value));
+$('save').onclick=()=>{
+ const c=cases[index],name=$('reviewer').value.trim(),decision=$('decision').value,notes=$('notes').value.trim();
+ if(!name||!valid(c,decision)||!notes){notice('Completa nombre, decisión y motivo antes de guardar.',true);return;}
+ const first=state.decisions[c.run_id]?.first_decision||{decision,notes,reviewer:name,reviewed_at:new Date().toISOString()};
+ state.reviewer=name;state.decisions[c.run_id]={case_id:c.case_id,decision,notes,reviewer:name,reviewed_at:new Date().toISOString(),first_decision:first};
+ const ok=persist();render();if(ok)notice('Decisión guardada. Ahora puedes contrastarla con el dictamen anterior.');
+};
+$('export').onclick=()=>{
+ if(unsaved()){notice('Guarda la decisión actual antes de descargar.',true);return;}
+ const output={...state,exported_at:new Date().toISOString()};validate(output);
+ const url=URL.createObjectURL(new Blob([JSON.stringify(output,null,2)],{type:'application/json'})),a=document.createElement('a');
+ a.href=url;a.download='revision_personal_v19.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ notice('Registro descargado. Revisadas: '+Object.keys(state.decisions).length+'/24.');
+};
+$('import').onchange=async e=>{try{const next=validate(JSON.parse(await e.target.files[0].text()));if(Object.keys(state.decisions).length&&!confirm('¿Reemplazar el estado local con este registro?'))return;state=next;$('reviewer').value=state.reviewer;const ok=persist();render();if(ok)notice('Registro importado.');}catch(err){notice(err.message,true);}finally{e.target.value='';}};
+window.addEventListener('beforeunload',e=>{if(unsaved()){e.preventDefault();e.returnValue='';}});
+render();
+</script></html>

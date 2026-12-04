@@ -1,0 +1,10 @@
+policy,model,block,fulfilled,attempts,percentage
+primer_intento,qwen3b_clips,principal,845,900,93.88888888888889
+primer_intento,qwen3b_clips,composition,150,200,75.0
+primer_intento,qwen3b_clips,limits,5,160,3.125
+primer_intento,qwen7b_clips,principal,900,900,100.0
+primer_intento,qwen7b_clips,composition,140,200,70.0
+primer_intento,qwen7b_clips,limits,5,160,3.125
+primer_intento,gpt_direct,principal,888,900,98.66666666666667
+primer_intento,gpt_direct,composition,198,200,99.0
+primer_intento,gpt_direct,limits,2,160,1.25

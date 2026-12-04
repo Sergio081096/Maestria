@@ -1,608 +1,473 @@
-% Protocolo redactado con la evidencia de desarrollo y la propuesta final.
-% Las cantidades propuestas no acreditan construcción ni ejecución del conjunto.
-\chapter{Diseño experimental y criterios de evaluación}
+\chapter{Protocolo experimental y criterios de evaluación}
 \label{ch:validacion_experimentacion}
 
-Este capítulo establece cómo se compararán las variantes Qwen--CLIPS de
-3B y 7B con GPT directo para contrastar las hipótesis del
-capítulo 1. Se especifican la organización de los casos, las condiciones
-de ejecución y los criterios para evaluar objetivos y planes. El diseño
-se apoya en las representaciones del Capítulo~\ref{ch:formalizacion},
-las decisiones metodológicas del Capítulo~\ref{ch:metodologia} y el
-instrumento descrito en el Capítulo~\ref{ch:implementacion}.
-
-Se distingue el piloto ya realizado de la prueba final independiente.
-La organización propuesta para esta última comprende 300 órdenes y
-cinco repeticiones por configuración. Las cantidades se presentan como
-propuesta de diseño: las fichas finales se encuentran en construcción
-y su inclusión requiere revisar la tarea, las referencias y la cobertura.
-El capítulo define el procedimiento que guiará esa revisión y la campaña;
-los resultados de la evaluación se presentarán en el capítulo siguiente.
+Este capítulo describe la comparación computacional de las variantes
+Qwen--CLIPS de 3B y 7B con GPT directo. Especifica los casos, las condiciones de
+ejecución, la revisión de las respuestas y las métricas para contrastar
+las hipótesis del capítulo 1. Se apoya en las representaciones del
+Capítulo~\ref{ch:formalizacion}, el diseño metodológico del
+Capítulo~\ref{ch:metodologia} y el instrumento del
+Capítulo~\ref{ch:implementacion}. Los resultados se presentan en el
+capítulo siguiente; la procedencia de la selección consolidada se detalla
+en el Apéndice~\ref{app:campanas_finales}.
 
 \section{Objetivo y diseño de la comparación}
 \label{sec:diseno_experimental_cap6}
 
-La comparación principal examinará si cada configuración produce planes
-que satisfagan las subtareas, restricciones y dependencias de las órdenes
-del bloque resoluble. Cada variante Qwen--CLIPS se contrastará por separado
-con GPT directo. La comparación entre 3B y 7B permitirá examinar el cambio
-de intérprete dentro de un procesamiento simbólico común, sin anticipar
-que la variante de mayor tamaño obtendrá mejores resultados.
+La comparación principal examina la proporción de ejecuciones que
+producen un plan con cumplimiento simbólico completo en tareas del dominio
+implementado. Cada variante Qwen--CLIPS se contrasta por separado con GPT
+directo. La comparación entre 3B y 7B examina el cambio de intérprete dentro
+de un procesamiento simbólico común, sin suponer que un modelo de mayor
+tamaño obtiene necesariamente mejores resultados.
 
-El diseño será pareado: las tres configuraciones recibirán las mismas
-órdenes, con un contrato y criterios de tarea comunes. La unidad de
-observación será una ejecución experimental de una orden por una
-configuración en una repetición. La orden identifica el elemento comparado;
-el escenario agrupa formulaciones equivalentes y sus repeticiones,
-según las unidades de la Sección~\ref{subsec:unidades_analisis}.
+El diseño es pareado: los tres sistemas reciben las mismas órdenes. La
+unidad de observación es una ejecución de una orden por una configuración
+en una repetición. La orden identifica el texto comparado y el escenario
+agrupa formulaciones de una misma tarea, según la
+Sección~\ref{subsec:unidades_analisis}. Las repeticiones permiten estudiar
+estabilidad, pero no constituyen tareas independientes. La fidelidad de
+los objetivos, la robustez lingüística, la consistencia, la latencia y el
+costo observable complementan la medida de cumplimiento.
 
-La fidelidad semántica, la robustez lingüística, la consistencia entre
-ejecuciones y el rendimiento computacional complementarán el cumplimiento.
-La hipótesis de robustez se examinará mediante reformulaciones revisadas
-para conservar la intención y elaboradas de manera independiente de las
-plantillas de entrenamiento. Repetir una salida estable no bastará para
-considerarla correcta.
-
-La evaluación por comportamientos específicos se relaciona con el enfoque
-de CheckList \cite{ribeiro2020checklist}; la distinción entre una respuesta
-plausible y un plan verificable se vincula con los problemas estudiados
-por PlanBench \cite{valmeekam2023planbench}. En esta investigación se
-utilizará una rúbrica propia, basada en el contrato de Justina y en los
-requisitos de cada ficha. No se adoptan las tareas ni las puntuaciones
-de esos trabajos como si fueran directamente equivalentes a las presentes.
+La evaluación por comportamientos específicos se relaciona con CheckList
+\cite{ribeiro2020checklist}, y la distinción entre una respuesta plausible
+y un plan verificable, con PlanBench \cite{valmeekam2023planbench}.
+Se utiliza una rúbrica propia, basada en los requisitos de las órdenes y
+el contrato de Justina; no se adoptan sus tareas ni sus puntuaciones.
 
 La comparación caracteriza sistemas completos. Entre Qwen--CLIPS y GPT
-directo cambian el modelo, su especialización y el mecanismo de generación
-del plan; las diferencias no aislarán el efecto causal de las reglas o del
-ajuste fino. Los planes se evaluarán sin ejecutarlos físicamente. La
-experiencia de integración de Qwen--CLIPS durante RoboCup 2026 conserva
-el alcance separado establecido en los capítulos anteriores.
+cambian el modelo, la especialización, la generación del plan y las clases
+de respuesta disponibles. Qwen produce objetivos para CLIPS; GPT puede
+producir un plan, solicitar una aclaración o rechazar la solicitud. Las
+diferencias no aíslan el efecto causal del tamaño, del ajuste fino o del
+uso de reglas. La evaluación no incluye ejecución física; la experiencia
+de integración con Justina conserva el alcance separado de los capítulos
+anteriores.
 
-\section{Conjuntos de desarrollo y evaluación final}
+\section{Conjunto de evaluación y referencias}
 \label{subsec:conjuntos_cap6}
 
-\subsection{Antecedentes de desarrollo}
+El corpus supervisado de 40\,000 muestras, su partición de entrenamiento y
+validación y el piloto de 60 órdenes cumplen funciones de desarrollo,
+descritas en los capítulos anteriores. Sus resultados no se suman a la
+prueba final. La partición aleatoria por registros estima comportamiento
+dentro de la distribución del generador, sin garantizar separación por
+familias o intenciones.
 
-El corpus de 40\,000 muestras y su partición de entrenamiento y validación
-cumplen la función descrita en los capítulos 4 y 5. Las comprobaciones
-sobre esa validación no sustituyen una evaluación independiente.
-Asimismo, las 48 órdenes funcionales utilizadas para probar la integración
-se distinguen del piloto de comparación.
+\subsection{Bloques del conjunto final}
 
-El piloto consolidado del 24 de octubre de 2026 contiene 60 órdenes,
-28 intenciones, cinco repeticiones y tres configuraciones: 900 primeros
-intentos. Sus 48 órdenes agrupadas en 16 tripletas permiten estudiar
-variación lingüística; otras 12 órdenes cumplen funciones diagnósticas.
-Los diez casos iniciales forman parte del desarrollo de ese conjunto y
-no se cuentan como órdenes adicionales. La Tabla~\ref{tab:desarrollo_cap6}
-resume la función de estos antecedentes.
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Conjuntos utilizados antes de la evaluación final.}
-\label{tab:desarrollo_cap6}
-\begin{tabularx}{\textwidth}{@{}p{0.23\textwidth}p{0.20\textwidth}X@{}}
-\toprule
-\textbf{Conjunto} & \textbf{Tamaño} & \textbf{Función} \\
-\midrule
-Corpus supervisado & 40\,000 muestras & Entrenar y seleccionar los adaptadores Qwen mediante su partición de ajuste. \\
-Prueba funcional & 48 órdenes & Comprobar el recorrido de integración; se conserva su versión histórica. \\
-Piloto comparativo & 60 órdenes, 28 intenciones & Desarrollar el instrumento y los criterios; 900 primeros intentos entre las tres configuraciones. \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-Las auditorías de desarrollo identificaron coincidencias entre parte de
-las órdenes y el corpus, después de limpieza textual o de aplicar el
-normalizador. Cada auditoría corresponde a versiones concretas de los
-archivos; sus recuentos no se combinan como si fueran una única medición.
-Estos antecedentes se utilizan para desarrollar el procedimiento y no
-se presentan como evidencia de generalización sobre una prueba reservada.
-
-Las referencias de desarrollo conservan estados de aprobación. Ese estado
-se distingue de la aplicabilidad de los objetivos al control CLIPS y de
-la aprobación de un dictamen sobre una respuesta concreta. El consolidado
-incluye revisiones propuestas con apoyo de IA y decisiones explícitas del
-investigador; no acredita una revisión humana completa de todas las salidas.
-Sus resultados se conservarán con esa procedencia.
-
-Las campañas históricas mantienen sus respuestas, configuraciones y
-copias de recursos. En la campaña GPT de repeticiones con pausa se
-solicitó el identificador \texttt{gpt-5.6-terra}, con prompt 1.6,
-\texttt{max\_output\_tokens=8192} y \texttt{store=False}.
-Esos valores documentan desarrollo y no fijan la configuración final.
-Los cambios posteriores del prompt, adaptador o reglas requieren una
-campaña nueva para evaluar su efecto.
-
-\subsection{Bloques del conjunto final propuesto}
-
-La Tabla~\ref{tab:conjunto_final_cap6} organiza la propuesta en un bloque
-principal y tres bloques de diagnóstico. El primero permitirá contrastar
-la hipótesis de cumplimiento; los demás caracterizarán composición y
-comportamiento ante límites. Sus resultados se presentarán por separado.
+El conjunto final contiene 300 órdenes en inglés, organizadas como indica
+la Tabla~\ref{tab:conjunto_final_cap6}. Cada sistema procesa cinco
+repeticiones por orden: 1\,500 resultados seleccionados por configuración
+y 4\,500 entre los tres sistemas. El bloque principal aporta 900 por
+configuración. Los controles auxiliares se identifican por separado.
+La selección combina los 3\,000 primeros intentos Qwen conservados con
+las 1\,500 inferencias originales de GPT obtenidas con el prompt
+personalizado v1.9, fijado antes de las consultas. Las campañas GPT
+anteriores sirvieron para desarrollar este prompt; sus respuestas no
+forman parte de la selección final. Su historial se documenta en el
+Apéndice~\ref{app:campanas_finales}.
 
 \begin{table}[htbp]
 \centering
 \small
-\caption{Distribución propuesta para el conjunto final.}
+\caption{Organización del conjunto final por configuración.}
 \label{tab:conjunto_final_cap6}
-\begin{tabularx}{\textwidth}{@{}p{0.25\textwidth}p{0.20\textwidth}X@{}}
+\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}r r X@{}}
 \toprule
-\textbf{Bloque} & \textbf{Cantidad propuesta} & \textbf{Propósito} \\
+\textbf{Bloque} & \textbf{Órdenes} & \textbf{Ejecuciones} & \textbf{Propósito} \\
 \midrule
-Principal & 60 escenarios, tres formulaciones: 180 órdenes & Cumplimiento dentro de la cobertura declarada y robustez lingüística. \\
-Composición & 40 órdenes & Combinaciones de operaciones conocidas fuera de las rutas del generador local. \\
-Límites de capacidad & 40 órdenes & Restricciones representables o comprensibles que exceden alguna capacidad disponible. \\
-Ambigüedad o contradicción & 40 órdenes & Adecuación de aclaraciones, rechazos y reconocimiento de información insuficiente. \\
+Principal & 180 & 900 & Cumplimiento y robustez: 60 escenarios con tres formulaciones. \\
+Composición & 40 & 200 & Encadenamiento de subtareas, referentes y dependencias. \\
+Límites & 40 & 200 & Restricciones y capacidades que pueden impedir un plan completo. \\
+Ambigüedad & 40 & 200 & Información insuficiente, referentes indeterminados y contradicciones. \\
 \midrule
-Total & 300 órdenes & Evaluación principal y diagnósticos diferenciados. \\
+Total & 300 & 1\,500 & Evaluación principal y diagnósticos separados. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Con cinco repeticiones por orden y configuración, la propuesta comprende
-4\,500 ejecuciones de los tres sistemas, de las cuales 2\,700 corresponden
-al bloque principal. Los controles auxiliares y los reintentos se cuentan
-aparte. La cantidad definitiva y las cuotas se fijarán al cerrar el conjunto,
-antes de obtener respuestas finales. La propuesta no supone una cobertura
-uniforme de las 29 familias ni un tamaño calculado por potencia estadística.
+En el principal, cada escenario agrupa una formulación cercana al generador,
+una paráfrasis léxica y una paráfrasis sintáctica que conservan entidades,
+subtareas y restricciones. Cambiar la tarea no constituye una reformulación.
+Los 60 escenarios tampoco equivalen a 60 intenciones independientes:
+compartir una familia o cambiar únicamente entidades no acredita diversidad
+de intención ni generalización a familias inéditas.
 
-En el bloque principal, cada escenario tendrá una formulación cercana
-al generador, una paráfrasis léxica y una paráfrasis sintáctica. Las tres
-conservarán entidades, subtareas y restricciones. Añadir acciones o cambiar
-condiciones produce otra tarea y no una reformulación equivalente.
-Las órdenes se mantendrán en inglés; una traducción española podrá
-acompañar la ficha para revisión, sin enviarse al modelo.
+La pertenencia a un bloque no determina por sí sola el dictamen. En límites,
+32 órdenes tienen tarea evaluable para cumplimiento de plan, lo que aporta
+160 ejecuciones por sistema; las ocho restantes se examinan por reconocimiento
+de imposibilidad. En ambigüedad, las 40 órdenes no especifican una tarea
+completamente determinada que deba resolverse mediante un plan; sus 200
+respuestas por sistema se describen por tipo y adecuación dentro del alcance
+establecido más adelante. La evaluabilidad procede de la ficha, no de que
+un sistema produzca o no un plan.
 
-La inclusión en el bloque principal dependerá de que la tarea esté
-suficientemente especificada y sea evaluable bajo el contrato declarado,
-sin exigir que ambas arquitecturas la resuelvan. Una incapacidad de una
-configuración no justificará retirar el caso después de observar su salida.
-Cambiar únicamente el nombre o el objeto no acreditará una familia nueva.
+\subsection{Fichas y referencias}
 
-\subsection{Fichas, referencias y auditoría de cobertura}
+Las fichas relacionan las órdenes con su escenario, intención y familia.
+También especifican procedencia lingüística, contexto, subtareas, restricciones,
+precedencias y clases de respuesta admisibles. Los objetivos de referencia
+ayudan a diagnosticar la interpretación y a construir el control CLIPS,
+pero no sustituyen los requisitos de la instrucción. Puede haber varias
+descomposiciones correctas o una tarea evaluable sin referencia utilizable
+por el control.
 
-Cada ficha conservará identificadores de orden, escenario, intención y
-familia; bloque y procedencia lingüística; contexto; subtareas,
-restricciones y precedencias; respuestas admisibles; objetivos de referencia
-cuando correspondan; y criterios de aceptación. La revisión incluirá fecha,
-responsable, versión y resolución de discrepancias.
+\paragraph{Comparación con los datos de ajuste y desarrollo.}
+\label{subsec:solapamiento_cap6}
+Se compararon las 300 órdenes finales con el corpus de ajuste, las pruebas
+funcionales y el piloto. Se comprobaron tres niveles de igualdad textual:
+exacta; tras normalizar mayúsculas y espacios; y, adicionalmente, al omitir
+puntuación y tratar los guiones bajos como espacios. La unidad de
+comparación fue la orden, sin contar sus cinco repeticiones como textos
+distintos.
 
-Se documentarán cinco aspectos de cobertura: admisión por la versión
-identificada del generador original, admisión por la adaptación local,
-relación con el corpus y el desarrollo, representabilidad mediante objetivos
-canónicos y soporte en adaptación, reglas y contrato del ejecutor.
-La pertenencia a una plantilla no garantizará soporte de todos sus atributos.
-Cuando no haya evidencia para uno de esos aspectos, se conservará ese
-alcance sin convertirlo en una clasificación comprobada.
+La comparación estructural utilizó las 236 órdenes con objetivos de
+referencia completos. Se contrastaron la firma, que conserva la secuencia
+de tipos de objetivos, y un patrón más detallado que conserva las
+correferencias, los campos de argumentos y los valores de tipo de entidad
+y propiedad, mientras abstrae otros valores concretos. Las 64 órdenes
+sin referencias completas quedaron fuera de esta comparación.
+También se contrastaron los identificadores de familia cuando estaban
+disponibles. Compartir una firma o un patrón no implica que dos órdenes
+soliciten la misma tarea; una etiqueta de familia distinta tampoco
+demuestra una estructura nueva.
 
-La auditoría distinguirá coincidencias literales, normalizadas y
-estructurales. Se excluirán los duplicados textuales detectados con el corpus y las
-órdenes del piloto, incluidas las reformulaciones de sus mismas instancias
-de tarea. Las transformaciones utilizadas para detectar duplicados se
-conservarán con la auditoría. Si se comparten familias entrenadas,
-las conclusiones se referirán a nuevas instancias y formulaciones de esas
-familias. Se desconoce el posible solapamiento con el entrenamiento GPT.
+El análisis conservó todos los casos y no modificó los dictámenes ni
+las tasas. La ausencia de coincidencias textuales no demuestra novedad
+semántica ni independencia del desarrollo. La admisión de cada redacción
+por el generador original no está certificada y se desconoce el posible
+solapamiento con los datos de entrenamiento de GPT.
 
-Las referencias se revisarán antes de consultar las respuestas finales.
-Una etiqueta automática podrá utilizarse como propuesta, pero no se
-considerará aprobada únicamente por haber sido generada o por expandirse
-en CLIPS. Cuando sean válidas varias representaciones o planes, se
-establecerán sus condiciones de equivalencia. Los modelos no recibirán
-objetivos de referencia ni dictámenes esperados.
+Las equivalencias autorizadas y las correcciones de referencia conservan
+su procedencia. Los modelos no reciben objetivos de referencia ni los
+dictámenes esperados. El Apéndice~\ref{app:campanas_finales} distingue los
+recursos de las consultas y las revisiones posteriores utilizadas para
+consolidar el análisis.
 
-La Tabla~\ref{tab:ficha_ilustrativa_cap6} muestra cómo vincular una orden
-con requisitos comprobables. Es una ficha ilustrativa; no se incorpora
-por ello al conjunto final ni constituye un resultado observado.
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Ejemplo ilustrativo de criterios de una ficha de evaluación.}
-\label{tab:ficha_ilustrativa_cap6}
-\begin{tabularx}{\textwidth}{@{}p{0.22\textwidth}X@{}}
-\toprule
-\textbf{Campo} & \textbf{Contenido ilustrativo} \\
-\midrule
-Orden & \textit{Go to the kitchen, find an apple, take it and bring it to me.} \\
-Condiciones & Estado inicial del planificador fijado; manzana disponible en la cocina; operador en el punto de instrucción; manipulación habilitada. \\
-Subtareas & Navegar a la cocina, buscar la manzana, adquirirla y entregarla al operador. \\
-Dependencias & Buscar antes de adquirir; adquirir antes de entregar; conservar el mismo objeto. \\
-Referencia propuesta & \texttt{go(kitchen)}, \texttt{find(apple, kind=object)}, \texttt{take(apple)}, \texttt{deliver(apple, to=me)}. \\
-Aceptación & El plan realiza todas las subtareas y cumple las convenciones del contrato, admitiendo secuencias alternativas válidas. \\
-Fallo identificable & Entregar otro objeto, omitir la adquisición o dirigir la entrega a un destinatario distinto. \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\section{Configuraciones y condiciones experimentales}
+\section{Configuraciones y condiciones de ejecución}
 \label{sec:condiciones_cap6}
 
-Las condiciones principales serán Qwen2.5-3B--CLIPS,
-Qwen2.5-7B--CLIPS y GPT directo. Se utilizará el instrumento de campañas
-de la Sección~\ref{sec:instrumento_experimental_impl}, con configuración
-y copias de recursos propias para la evaluación final. El cliente GPT
-individual y la prueba ROS por consola conservan su función de diagnóstico;
-no sustituyen el registro común de la campaña.
+Se utiliza el instrumento de campañas de la
+Sección~\ref{sec:instrumento_experimental_impl}. Qwen emplea los modelos
+base de 3B y 7B adaptados con QLoRA, el mismo normalizador, adaptador y
+reglas CLIPS. Los metadatos identifican el adaptador cargado. Ambos modelos
+se ejecutan por separado en la misma NVIDIA GeForce RTX 4070 SUPER, con
+decodificación sin muestreo, máximo de 128 tokens nuevos y penalización
+de repetición de 1,05. La ausencia de muestreo no acredita por sí sola
+determinismo en cualquier entorno de cómputo.
 
-Antes de ejecutar se fijarán el conjunto y sus referencias, modelos base
-y adaptadores, tokenizadores, parámetros de generación, prompt y esquema,
-normalizador, catálogos, reglas, validadores y contrato. Se conservarán
-las huellas, las versiones de software y la plataforma de cómputo junto
-con las condiciones efectivas de cada ejecución. El identificador de GPT
-solicitado se distinguirá del informado por el proveedor y de un snapshot
-inmutable cuando no pueda acreditarse esa identidad.
+La salida GPT se solicita en formato estructurado, con un máximo de
+8\,192 tokens y almacenamiento desactivado mediante \texttt{store=false}.
+El modelo solicitado y registrado es \texttt{gpt-5.6-\allowbreak terra};
+la denominación GPT directo se refiere a la configuración consultada con
+ese identificador, con los límites de identificación descritos en la
+Sección~\ref{sec:implementacion_gpt}. La temperatura y el
+esfuerzo de razonamiento no se fijan explícitamente en la petición.
+Los objetivos GPT no se envían a CLIPS para corregir sus planes. La
+identidad de modelos y recursos se complementa con el
+Apéndice~\ref{app:identidad}; las versiones de consulta y análisis se
+precisan en el Apéndice~\ref{app:campanas_finales}.
 
-Qwen utilizará el mismo preprocesamiento y recorrido simbólico para 3B
-y 7B. La selección de cada adaptador se comprobará en los metadatos del
-servidor. GPT recibirá la orden y su especificación fijada; sus objetivos
-no se enviarán a CLIPS para corregir el plan. La entrada original y la
-efectiva se conservarán, pues el normalizador Qwen forma parte del
-sistema comparado y puede resolver variaciones antes de la inferencia.
+Los objetivos, planes y mensajes GPT se contrastaron con el texto
+original del proveedor y no presentan ediciones posteriores.
 
-El estado inicial del planificador será ubicación desconocida y ausencia
-de objeto sostenido, conforme a la
-Sección~\ref{subsec:estado_simbolico_impl}. Los supuestos sobre ubicación
-de entidades, identidad de personas y disponibilidad de objetos se fijarán
-en las fichas. No se supondrá que todo contexto declarado se transforma
-automáticamente en hechos CLIPS. El conocimiento necesario para resolver
-la orden deberá estar disponible de forma coherente en cada configuración.
-La información de estado manejada por las herramientas físicas de Justina
-se distingue de esta comparación de planes.
+El estado inicial simbólico declara ubicación desconocida, ausencia de
+objeto sostenido, foco desactivado y manipulación habilitada. Es el estado
+parcial del planificador, descrito en la
+Sección~\ref{subsec:estado_simbolico_impl}; no implica que las herramientas
+de navegación y manipulación de Justina desconozcan su estado operativo.
+Las condiciones sobre entidades y destinatarios forman parte de las fichas
+y del contexto utilizado para juzgar los planes, sin suponer que toda
+condición se transforma automáticamente en un hecho CLIPS.
 
-\subsection{Control auxiliar con objetivos de referencia}
+\subsection{Control auxiliar}
 
-El control procesará referencias aprobadas y aplicables mediante el mismo
-adaptador, reglas y estado inicial de Qwen--CLIPS. Se registrará su plan
-por separado y se juzgará contra los requisitos de la ficha. No constituye
-una cuarta configuración principal ni una solución automáticamente correcta.
+Se realizan 236 controles con las referencias disponibles y aplicables, mediante el adaptador, las reglas y el estado inicial declarados. Su fundamento y límites se establecen en la Sección~\ref{subsec:control_clips}. El registro distingue controles realizados, terminados y correctos; las discrepancias se examinan mediante los objetivos, sus transformaciones, los hechos y las acciones resultantes.
 
-Se informarán referencias elegibles, controles realizados, terminados y
-correctos. La ausencia de referencia utilizable se clasificará como control
-no realizado, distinguiéndola de un fallo de adaptación o expansión.
-Las conclusiones del control se limitarán a su cobertura efectiva.
-Para localizar una discrepancia se examinarán objetivos recibidos,
-transformaciones, hechos y acciones; la diferencia de resultado no basta
-por sí sola para aislar una causa.
-
-\section{Procedimiento de ejecución y revisión}
+\section{Ejecución y revisión de las respuestas}
 \label{subsec:procedimiento_cap6}
 
-\subsection{Preparación y secuencia de la campaña}
+\subsection{Secuencia y registro}
 
-La preparación verificará el registro, las mediciones y la recuperación
-con datos de desarrollo. Los validadores se comprobarán con ejemplos
-correctos y con errores controlados, como omitir una adquisición, cambiar
-un destinatario o duplicar el cierre. Estas pruebas no utilizarán las
-órdenes reservadas para ajustar el sistema después de observar sus salidas.
+El procedimiento comprueba la configuración y disponibilidad del servidor,
+realiza una consulta previa de desarrollo fuera del análisis y registra
+las consultas medidas. Las fases siguen el orden control, Qwen 3B,
+Qwen 7B y GPT, sin intercalarse. El calendario aleatoriza las combinaciones
+de orden y repetición dentro de cada fase con semilla 20261108. Las consultas
+son independientes, sin conversación acumulada, con concurrencia uno.
+La separación temporal entre fases se considera al interpretar las latencias.
+La fase GPT utiliza una pausa mínima de 0,3 segundos entre consultas,
+fuera de la latencia de cada intento.
 
-Una vez fijadas las fichas y configuraciones, se seguirá este procedimiento:
+Cada intento conserva identificadores de campaña, orden, sistema,
+repetición e intento; fechas; entrada; respuesta; objetivos y plan cuando
+existen; validaciones, tiempos, recursos y errores. Manifiestos, copias de
+recursos permiten vincular las respuestas con su configuración.
+La selección consolidada contiene una salida por combinación de orden,
+sistema y repetición, sin sustituciones por recuperaciones manuales.
 
-\begin{enumerate}
-    \item Guardar el manifiesto de datos, criterios y recursos, y comprobar que las configuraciones activas coincidan con él.
-    \item Registrar la carga y el calentamiento por separado de las consultas medidas.
-    \item Procesar las órdenes en rondas con un orden aleatorizado reproducible y conservar la semilla y el calendario efectivos.
-    \item Registrar el primer intento de cada orden, configuración y repetición, incluidas respuestas inválidas, errores y tiempos agotados.
-    \item Ejecutar el control auxiliar donde corresponda, conservando su identificación independiente.
-    \item Aplicar las comprobaciones automáticas y la revisión semántica, guardar los dictámenes y resolver discrepancias sin borrar su historial.
-    \item Calcular métricas y comparaciones sobre los registros conservados, sin seleccionar los mejores intentos.
-\end{enumerate}
+\subsection{Fallos y recuperación}
 
-Las consultas serán secuenciales, independientes y sin conversación
-acumulada entre órdenes. Si el equipo requiere ejecutar los modelos
-Qwen por bloques para liberar GPU, se registrarán los cambios de modelo
-y los periodos de medición. El orden entre sistemas se alternará cuando
-sea viable; cualquier limitación se conservará para interpretar la latencia.
-Las rondas vinculan repeticiones comparables, sin implicar que los modelos
-compartan una semilla o un mecanismo de aleatoriedad idéntico.
+Los límites son 90 segundos para la petición, 10 para planificación y
+105 para el intento completo. No se aplican reintentos automáticos.
+Una desconexión o un tiempo agotado no demuestra por sí mismo un error
+semántico; tampoco acredita cancelación remota. El control de actividad
+del servidor permite comprobar su disponibilidad antes de continuar.
+Las pausas entre consultas quedan fuera de la latencia individual.
 
-\subsection{Fallos, tiempos límite y recuperación}
+Los registros Qwen conservan 3\,000 primeros intentos. La campaña final
+GPT completó las 1\,500 combinaciones de orden y repetición en su primer
+intento registrado, sin errores de transporte, cuota o tiempo límite ni
+recuperaciones manuales.
 
-Los límites de petición, planificación y tiempo total se fijarán antes
-de la campaña y se distinguirán de los valores predeterminados descritos
-en implementación. Una ejecución iniciada que falle o agote su tiempo
-permanecerá en el registro. Un reintento constituirá un intento nuevo,
-con su propio tiempo y resultado; no reemplazará el primer intento en
-el análisis principal.
+Completar una respuesta se distingue de satisfacer el contrato del plan.
+GPT produjo un plan que no supera ese contrato; se conserva como plan
+producido e incumplimiento, sin clasificarlo como fallo de transporte.
 
-Después de un timeout Qwen se comprobará que el servidor esté libre
-mediante el mecanismo de actividad documentado. Una respuesta tardía
-no se atribuirá a otra orden. Si no puede establecerse la disponibilidad,
-se suspenderán las consultas hasta recuperar un estado verificable.
-Las pausas entre peticiones y la espera para liberar el servidor se
-registrarán aparte de la latencia individual y formarán parte del tiempo
-total de campaña. También se conservará cualquier reintento automático
-del cliente o SDK, si existe.
+Los errores Qwen de esta campaña corresponden a rechazo del contrato de
+objetivos antes de su expansión, no a fallos de infraestructura. Se separan
+de los planes formalmente aceptados que incumplen la tarea. El estado
+completado, por su parte, puede incluir un plan, una aclaración o un rechazo;
+no equivale automáticamente a cumplimiento.
 
-Una ejecución no iniciada se identificará como pendiente, sin convertirla
-en un fallo observado. Se informará cuántos registros estaban previstos,
-cuántos se iniciaron y cuáles quedaron sin ejecutar. La presentación de
-una campaña incompleta deberá conservar esa cobertura.
+\subsection{Revisión semántica y procedencia}
 
-\subsection{Revisión semántica y procedencia de los dictámenes}
+La revisión comprueba estado técnico, esquema y contrato, objetivos,
+requisitos del plan y adecuación del tipo de respuesta. Se agrupan salidas
+idénticas cuando coinciden orden, contexto y criterios; el conjunto de
+trabajo contiene 979 grupos que representan los 4\,500 resultados
+seleccionados. Cada grupo se vincula con sus ejecuciones, sin contar sus
+miembros como tareas independientes.
 
-La revisión seguirá este orden: integridad y estado técnico; esquema y
-contrato; fidelidad de objetivos; cumplimiento del plan; y adecuación del
-tipo de respuesta. Cada dictamen conservará la evidencia del requisito
-comprobado, la versión de los criterios, fecha y responsable o herramienta.
+Los dictámenes combinan comprobaciones automáticas, marcas previas de revisión y condiciones confirmadas para el experimento. 
+Las tasas se calcularon a partir de los dictámenes consolidados.
 
-La revisión principal requerirá aprobación humana de los dictámenes.
-Podrán agruparse salidas idénticas si coinciden también orden, contexto
-y criterios. La similitud de redacción no bastará para transferir una
-evaluación. La IA podrá organizar evidencia y proponer dictámenes,
-conservando su procedencia sin identificarlos como revisión humana.
+Se revisó una muestra
+de 24 respuestas de la campaña vigente: 16 del principal, seis de
+composición y dos de límites. Se incluyeron 12 respuestas de 7B del principal,
+una por cada una de 12 familias distintas seleccionadas al azar; las
+restantes cubrieron las otras configuraciones, composición, un rechazo
+de GPT y el caso dirigido \texttt{LIM-033} de 7B. La selección utilizó
+la semilla 20261129, sin filtrar por el dictamen previo. La interfaz
+mostró la valoración anterior después de guardar la primera decisión.
+Las 24 decisiones iniciales y finales coincidieron con la consolidación:
+23 planes cumplen y un rechazo es adecuado. No produjeron cambios en las métricas.
 
-Se contempla una segunda revisión independiente de una muestra
-estratificada del 20\% de las órdenes, incluyendo sus configuraciones y
-repeticiones. Es una medida propuesta, condicionada a disponer de otro
-revisor y a fijar el muestreo antes de la revisión. Los casos dudosos se
-examinarán adicionalmente y se distinguirán de esa muestra. Si se realiza,
-el acuerdo se calculará antes de conciliar discrepancias, informando su
-unidad de análisis, porcentaje de acuerdo y distribución de categorías.
+Para v1.9 se conservaron valoraciones anteriores cuando coincidían la
+salida, la orden y sus condiciones. Las variantes nuevas se examinaron
+por sus acciones, argumentos y restricciones. El cierre
+resolvió los 285 intentos distintos de las salidas
+revisadas previamente: 225 planes y 60 rechazos. No quedan dictámenes
+pendientes ni no verificables en la consolidación.
 
-\section{Criterios y métricas de evaluación}
+Cuando el juicio depende de una condición del escenario o del ejecutor,
+esta se declara: identidad de un destinatario único, persistencia de
+información adquirida o capacidades de una acción. La confirmación de
+esas condiciones se distingue de su comprobación física. Las decisiones
+posteriores y sus motivos conservan su registro en la consolidación.
 
-\subsection{Dictámenes y cumplimiento principal}
+\section{Criterios y métricas}
+
+La Figura~\ref{fig:recorrido_evaluacion_cap6} resume el recorrido desde la
+orden y su ficha hasta los dictámenes. Las comprobaciones de formato y
+contrato se distinguen de la revisión de los requisitos de la tarea.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{Figures/recorrido_evaluacion_cap6.pdf}
+\caption{Recorrido de evaluación de las respuestas: comprobaciones de formato y contrato, revisión de la tarea y registro de dictámenes.}
+\label{fig:recorrido_evaluacion_cap6}
+\end{figure}
+
+\subsection{Cumplimiento de tarea}
 \label{sec:planificacion_cap6}
 
-Se conservarán por separado el estado técnico, la validez de formato,
-la fidelidad de los objetivos, la coherencia del plan y el cumplimiento.
-La Tabla~\ref{tab:dictamenes_cap6} establece la interpretación de los
-dictámenes. Un defecto observable determinará incumplimiento aunque
-otra parte del plan no pueda verificarse.
+El cumplimiento se juzga directamente contra las subtareas, restricciones,
+argumentos, referentes y dependencias de la orden. Se distingue de la
+validez de formato y de la coherencia entre un plan y sus objetivos.
+La Tabla~\ref{tab:dictamenes_cap6} resume los dictámenes del plan.
 
 \begin{table}[htbp]
 \centering
 \small
-\caption{Dictámenes de tarea y su tratamiento.}
+\caption{Dictámenes utilizados para revisar los planes.}
 \label{tab:dictamenes_cap6}
 \begin{tabularx}{\textwidth}{@{}p{0.22\textwidth}X@{}}
 \toprule
 \textbf{Dictamen} & \textbf{Criterio} \\
 \midrule
-Cumple & Satisface todas las subtareas, restricciones y dependencias con acciones compatibles bajo el contexto declarado. \\
-Incumple & Existe una omisión, contradicción o argumento incompatible, o falta una respuesta válida cuando se exige plan. Se identifica el origen técnico o semántico. \\
-No verificable & La evidencia o el contrato no permiten resolver una condición necesaria. No acredita éxito y se conserva en el denominador principal. \\
-No aplicable al plan & La ficha exige otra clase de respuesta. Se evalúa su adecuación; esta categoría no se asigna porque un sistema haya fallado. \\
+Cumple & Satisface todos los requisitos con acciones compatibles bajo el contexto declarado. \\
+Incumple & Presenta una omisión, contradicción, argumento incompatible o dependencia no satisfecha. \\
+No verificable & La evidencia o el contrato no permiten resolver una condición necesaria; no acredita éxito. \\
+No aplicable & No existe un plan que revisar o la tarea no admite resolución mediante plan; no acredita adecuación de la respuesta. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Se denota mediante $Y_{i,r}^{a}$ el resultado binario del primer intento
-de la orden $i$, repetición $r$ y configuración $a$ en el bloque principal:
+La medida principal es el porcentaje de primeros intentos que producen
+un plan con cumplimiento simbólico completo. Se obtiene dividiendo los
+intentos que cumplen todos los requisitos entre los primeros intentos
+realizados y multiplicando por cien. En el bloque principal se consideran
+900 intentos por configuración. Se informan siempre numerador y denominador.
 
-\begin{equation}
-Y_{i,r}^{a}=\begin{cases}
-1, & \text{si se acredita cumplimiento simbólico completo;}\\
-0, & \text{si no se acredita ese cumplimiento.}
-\end{cases}
-\end{equation}
+Los errores, tiempos agotados, planes incompletos y casos no verificables
+permanecen en el denominador, pero no cuentan como cumplimiento. Los
+rechazos y las aclaraciones tampoco acreditan cumplimiento cuando la tarea
+exige un plan. Sus categorías se conservan por separado para el diagnóstico;
+un caso no verificable no se convierte por ello en un error semántico
+demostrado.
 
-El valor cero incluye incumplimientos, errores, tiempos agotados y casos
-no verificables, manteniendo sus categorías separadas para el diagnóstico.
-Una aclaración o un rechazo innecesarios en este bloque tampoco acreditan
-cumplimiento. Un caso no verificable no se describirá por ello como un
-fallo semántico demostrado, sino como éxito no acreditado.
+En composición y límites se calcula una tasa análoga sobre todas las
+ejecuciones de tareas evaluables: 200 y 160 por sistema, respectivamente.
+Errores, aclaraciones y rechazos permanecen en esos denominadores.
+Como diagnóstico se informa también cumplimiento condicionado a producir
+un plan en esas tareas; ese subconjunto no sustituye la tasa sobre todas
+las ejecuciones. El cumplimiento sostenido exige que una orden cumpla
+en sus cinco repeticiones, indicando la política de intentos utilizada.
 
-Sea $\mathcal{I}_a$ el conjunto de primeros intentos iniciados del bloque
-principal para la configuración $a$, y $M_a$ su cardinalidad. La medida
-principal será:
+La adecuación de los rechazos se evalúa por separado. Reconocer una
+imposibilidad puede ser correcto sin satisfacer la tarea mediante un plan.
+Un plan emitido cuando la ficha no lo admite conserva el diagnóstico de
+respuesta inadecuada. Las aclaraciones se contabilizan por bloque y tipo,
+pero su adecuación dialógica y la interacción posterior quedan fuera del
+alcance actual.
 
-\begin{equation}
-\widehat{p}_a=\frac{1}{M_a}
-\sum_{(i,r)\in\mathcal{I}_a}Y_{i,r}^{a}.
-\label{eq:cumplimiento_principal_cap6}
-\end{equation}
-
-La tasa se calculará cuando $M_a>0$; sin ejecuciones iniciadas se
-informará como no estimable. Se publicarán numerador, denominador y
-cobertura de ejecución. Con las
-180 órdenes y cinco repeticiones propuestas, una campaña completa
-aportaría 900 observaciones principales por configuración. Los casos
-sin iniciar se contabilizarán aparte. La falta de registros en alguna
-configuración se hará explícita al construir los contrastes pareados;
-no se sustituirá por una tasa calculada solo sobre planes válidos.
-
-La cobertura parcial de subtareas se utilizará como diagnóstico. También
-se podrá informar cumplimiento sostenido: proporción de órdenes que
-cumplen en todas las repeticiones realizadas según el número fijado.
-Se restringirá a órdenes con todas esas repeticiones y se informará
-cuántas cumplen esa condición de cobertura.
-
-\subsection{Interpretación y coherencia interna del plan}
+\subsection{Objetivos, coherencia y capacidades}
 \label{sec:semantica_cap6}
 
-Los objetivos se compararán con referencias aprobadas y aplicables.
-Se distinguirá coincidencia exacta de equivalencia semántica: la primera
-exige la lista canónica completa con orden y argumentos; la segunda
-admite únicamente alternativas justificadas que preserven la tarea.
-Una salida ausente o no interpretable no constituirá un acierto y se
-conservará en el total de ejecuciones que requieren esa interpretación.
+La comparación de objetivos distingue coincidencia literal, coincidencia
+bajo equivalencias autorizadas y ausencia de referencia comparable. Se
+admiten normalización de mayúsculas en objetos, espacios y guiones bajos
+en objetos y ubicaciones, y alias de ubicación documentados. No se
+extienden esas equivalencias a nombres de personas, acciones, atributos
+o relaciones. Cada medida indica las referencias y el denominador que
+utiliza. Se comparan los objetivos originales de cada modelo; las
+correcciones de referencias se distinguen de cualquier edición de la
+salida del modelo, conforme al Apéndice~\ref{app:campanas_finales}.
 
-La revisión identificará omisiones, adiciones, sustituciones de entidades,
-errores de tipo y pérdida de atributos o relaciones. Las listas de distinta
-longitud se alinearán por subtareas para localizar discrepancias, sin
-ocultar omisiones ni reordenamientos que violen dependencias.
-El universo de referencias aplicables y los denominadores de cualquier
-medida por objetivo o campo se informarán de forma explícita.
+Una coincidencia con la referencia no acredita por sí sola fidelidad de
+la interpretación ni cumplimiento del plan. Se examinan omisiones,
+sustituciones, atributos y referentes. La coherencia interna se juzga
+frente a los objetivos declarados; el cumplimiento, frente a la instrucción
+completa. Un plan distinto del control puede conservar la tarea, y uno
+coherente con sus objetivos puede omitir una condición de la orden.
 
-La coherencia interna se examinará frente a los objetivos declarados y
-al contrato. El cumplimiento se juzgará directamente contra la orden
-y su contexto. Por ello, un plan puede cumplir la tarea pese a contener
-objetivos declarados incorrectos, o ser coherente con una interpretación
-que omite parte de la orden. Se informarán ambos resultados y, como
-medida complementaria, la proporción que satisface simultáneamente
-interpretación y plan.
+La rúbrica atiende a qué comprueba cada acción. Un conteo general no
+satisface un filtro por vestimenta, una selección por tamaño no acredita
+peso y verificar una postura no verifica también ropa. Acercarse a una
+persona no sustituye su localización previa. La persistencia de información
+adquirida se utiliza cuando está declarada; no se supone que nombrar un
+dato implica haberlo obtenido. Las claves habladas de un protocolo se
+distinguen de anuncios que solo describen una intención. Las condiciones de persistencia de nombres,
+gestos y posturas adquiridos se mantienen cuando la ficha las declara.
 
-La aceptación del esquema y de las comprobaciones deterministas se
-registrará aparte, con el alcance descrito en la
-Sección~\ref{sec:implementacion_gpt}. El estado técnico completado no
-se identificará automáticamente con un plan correcto.
-
-\subsection{Condiciones de escenario y límites de capacidad}
-
-Las equivalencias de identidad, ubicación y argumentos se establecerán
-antes de observar respuestas. Si una ficha declara que una única persona
-presente corresponde al destinatario, esa condición podrá utilizarse para
-juzgar su identificación. No se extenderá a escenarios con varias personas
-ni se utilizará para eliminar arbitrariamente atributos solicitados.
-
-Las claves habladas que activan un protocolo, como las de seguimiento,
-se distinguirán de anuncios descriptivos. Su aceptación requerirá que el
-contrato documente la operación que activan; decir que se realizará una
-tarea no bastará para acreditar su realización simbólica. Se comprobarán
-las dependencias de adquisición y uso de información, sin asumir que
-mencionar una referencia de memoria implica haber obtenido su valor.
-
-El conteo por vestimenta y la selección por peso ilustran límites del
-soporte descrito en implementación. Un conteo general no satisface un
-filtro solicitado, y una selección por tamaño no acredita una selección
-por peso. Las excepciones aceptadas en el piloto se conservarán como
-antecedentes históricos, sin trasladarlas automáticamente al conjunto
-final. Si una capacidad cambia antes de fijar la campaña, se registrará
-la versión y el nuevo alcance del contrato.
-
-En ambigüedad y fuera de cobertura se evaluará la adecuación de las
-respuestas admitidas por la ficha. Cuando puedan aceptarse tanto un plan
-completo como el reconocimiento de un límite, se informarán resolución
-y reconocimiento por separado. Un plan parcial que omite una restricción
-no satisface ninguna de esas dos condiciones. Los fallos técnicos de
-Qwen--CLIPS no se identificarán como aclaraciones o rechazos adecuados.
-
-\subsection{Robustez y consistencia entre ejecuciones}
+\subsection{Robustez y consistencia}
 \label{sec:robustez_cap6}
 
-La robustez se analizará comparando las tres formulaciones de cada
-escenario del bloque principal. Se informará cumplimiento por formulación
-y cuántos grupos conservan cumplimiento en las tres órdenes de una misma
-ronda. Con la propuesta actual serían 60 escenarios por cinco rondas;
-esas 300 combinaciones no son unidades independientes. El cumplimiento
-en las quince ejecuciones de un escenario permitirá examinar robustez
+La robustez lingüística compara las tres formulaciones de cada escenario
+del principal. Se mide cumplimiento por formulación y cumplimiento de
+las tres órdenes en una misma repetición. Las 60 tripletas en cinco
+repeticiones aportan 300 combinaciones dependientes. La conservación del
+cumplimiento en las quince ejecuciones del escenario caracteriza robustez
 sostenida.
 
-La consistencia se medirá por orden al comparar sus repeticiones.
-Se registrarán cambios de objetivos, plan, tipo de respuesta y dictamen.
-Se informará si la salida estable corresponde a un plan correcto,
-a una respuesta inadecuada o a un fallo repetido. El análisis de estabilidad
-utilizará órdenes con el número completo de repeticiones e indicará
-su cobertura.
+La consistencia compara las cinco repeticiones de una misma orden.
+Se registran variantes de objetivos, plan y tipo de respuesta, separando
+estabilidad de corrección. Para estudiar variación entre planes se utiliza
+el subconjunto de órdenes con cinco planes, cuyo tamaño se informa por
+sistema; no se equiparan subconjuntos distintos por sus conteos absolutos.
 
-Para los planes se distinguirá comparación literal y comparación de una
-proyección operativa fijada previamente. La utilizada en el piloto elimina
-numeración y anuncios \texttt{say} iniciados por \textit{I will} o
-\textit{I have}, conservando otras acciones, argumentos y claves de diálogo.
-Si se utiliza en la prueba final, su implementación se conservará con la
-configuración. Esa reducción no demuestra equivalencia funcional ni permite
-eliminar todas las acciones de comunicación, pues algunas activan protocolos.
-Las respuestas sin plan se compararán por clase y adecuación, además de
-las diferencias textuales que resulte pertinente describir.
+La proyección operativa elimina numeración y anuncios \texttt{say}
+iniciados por \textit{I will} o \textit{I have}, conservando otras acciones,
+argumentos y claves de diálogo. Se distingue de la comparación literal
+y no se interpreta como prueba suficiente de equivalencia funcional.
 
-\subsection{Clasificación y diagnóstico de errores}
+\subsection{Diagnóstico de errores}
 \label{sec:errores_cap6}
 
-Se distinguirán errores de interpretación, adaptación y expansión simbólica,
-además de fallos de transporte o procesamiento. En Qwen--CLIPS se examinarán
-los objetivos recibidos antes de la adaptación, los objetos adaptados,
-los hechos y el plan. Se contará con qué frecuencia cambian entidades,
-tipos, atributos, relaciones u orden y si se conserva el requisito de tarea.
-Una reparación correcta no se atribuirá como acierto original de Qwen.
+El diagnóstico separa interpretación, adaptación y expansión simbólica,
+así como fallos de transporte o procesamiento. Los errores de contrato de
+objetivos se agrupan en atributo obligatorio ausente, argumento interno
+no admitido, objetivo fuera del catálogo, sintaxis inválida y secuencia
+inválida. Se asigna una causa general por intento para evitar duplicar
+el total, sin negar que puedan coexistir varios defectos.
 
-El control auxiliar ayudará a localizar problemas posteriores a la
-interpretación, sin garantizar por sí solo la atribución causal. En GPT,
-objetivos y plan proceden de una misma respuesta: las discrepancias
-permiten identificar el producto incorrecto, sin reconstruir una etapa
-causal interna del modelo. Los ejemplos de error conservarán orden,
-configuración y evidencia suficiente para revisar el dictamen.
+Los planes incorrectos se examinan por omisión de subtareas, pérdida de
+restricciones o referentes y violación de dependencias. En Qwen se
+contrastan objetivos, transformaciones, hechos y plan cuando están
+disponibles. Una reparación posterior no constituye un acierto original
+del intérprete. En GPT, objetivos y plan proceden de una misma respuesta;
+una discrepancia identifica un producto incorrecto, sin reconstruir una
+causa interna del modelo. Los ejemplos conservan la orden y la evidencia
+que fundamenta el dictamen.
 
 \subsection{Latencia, recursos y costo observable}
 \label{sec:rendimiento_cap6}
 
-La latencia de extremo a extremo se delimitará desde el envío del intento
-hasta la obtención y procesamiento del resultado por el programa de campaña,
-incluyendo adaptación y planificación en Qwen--CLIPS. Se distinguirán,
-cuando sean observables, petición, extracción, adaptación, expansión y
-validación. La carga del modelo y el calentamiento se presentarán aparte.
-La ubicación del servidor y las condiciones de comunicación formarán parte
-del registro.
+La latencia total comprende el envío, la obtención y el procesamiento del
+resultado por el instrumento; en Qwen incluye adaptación y planificación.
+Se distinguen las etapas observables de petición, extracción, adaptación,
+expansión y validación. Carga, comprobaciones previas y pausas entre
+consultas no forman parte de esa latencia individual.
 
-Se informarán número de observaciones, mediana, media, cuartiles y
-percentiles altos. Las respuestas completadas se distinguirán de errores
-y tiempos agotados. El tiempo límite de un timeout no se interpretará como
-tiempo real de finalización; los fallos rápidos tampoco demostrarán mayor
-eficiencia para resolver la tarea. Las pausas entre consultas se incluirán
-en el tiempo de campaña, separadas de la latencia individual.
+Se informan cantidad de observaciones, mediana, cuartiles y percentil 95,
+separando respuestas completadas, planes, mensajes y errores. Un fallo
+rápido no demuestra eficiencia para resolver la tarea. El tiempo límite
+no se interpreta como tiempo real de finalización.
 
-Para Qwen se distinguirán RAM del proceso, memoria GPU asignada y reservada
-por PyTorch, y las demás mediciones disponibles del dispositivo. Se indicarán
-proceso observado, herramienta, unidad, ventana y frecuencia de medición.
-Las métricas del servidor no se sumarán indiscriminadamente a las del
-cliente ni se interpretará memoria como consumo energético.
-Para GPT, los recursos internos del proveedor se identificarán como no
-disponibles; el consumo del cliente se presentará por separado.
+El cliente y el proceso local del modelo se observan por separado. Se
+registran RAM muestreada y memoria GPU asignada y reservada por PyTorch,
+con su herramienta, unidad y ventana de medición. El cliente utiliza
+muestreo de 50 milisegundos. Las métricas del asignador no representan
+memoria total del dispositivo ni consumo energético. Para GPT, CPU,
+RAM y GPU internas del proveedor no están disponibles.
 
-Se conservarán tokens de entrada y salida, detalles de caché y razonamiento
-cuando existan, identificador de respuesta y modelo informado. Los detalles
-no se sumarán de nuevo a los totales de tokens. El costo consultado o
-facturado se distinguirá de una estimación por tarifas y se asociará a la
-campaña y sus intentos. El acceso local no se describirá como costo total
-nulo: equipo y operación son componentes distintos del gasto por solicitud.
+Los tokens de entrada en caché son un subconjunto de la entrada y los
+de razonamiento están incluidos en la salida correspondiente; no se
+suman otra vez. El gasto comunicado a partir del panel de uso se distingue
+de una estimación por tarifas y de los tokens registrados. Se separan
+campaña seleccionada y pruebas anteriores. El acceso local no implica
+costo total nulo: entrenamiento, equipo y operación son componentes
+distintos del gasto por solicitud.
 
-\section{Análisis estadístico y presentación de resultados}
+\section{Análisis estadístico y alcance}
 \label{sec:analisis_estadistico_cap6}
 
-Las comparaciones principales serán las diferencias de cumplimiento de
-Qwen2.5-3B--CLIPS frente a GPT y de Qwen2.5-7B--CLIPS frente a GPT.
-El contraste entre las dos variantes Qwen se informará por separado.
-Para cada par se conservará la correspondencia entre órdenes, escenarios
-y repeticiones. El signo y la magnitud de la diferencia se acompañarán
-de su incertidumbre; una diferencia positiva aislada no bastará para
-sostener una superioridad concluyente.
+Los contrastes principales son las diferencias de cumplimiento de cada
+variante Qwen--CLIPS frente a GPT. La diferencia entre 3B y 7B se informa
+por separado. Se mantiene el emparejamiento de órdenes, escenarios y
+repeticiones; una ventaja puntual no basta para sostener superioridad
+concluyente.
 
-Se propone estimar intervalos de confianza del 95\% mediante remuestreo
-agrupado por escenario. En cada muestra se conservarán juntas sus
-formulaciones, repeticiones y configuraciones, y se recalculará la
-diferencia pareada. Si varias instancias comparten una intención estrecha,
-se examinará la sensibilidad al agrupamiento por intención o familia.
-El número de remuestreos, la semilla y la regla para interpretar los
-contrastes se fijarán antes del análisis. Las 4\,500 ejecuciones propuestas
-no se tratarán como observaciones independientes ni como tamaño efectivo
-de la muestra estadística.
+El análisis utiliza 10\,000 remuestreos bootstrap emparejados con semilla
+20261109 e intervalos percentiles del 95\%. Cada remuestreo conserva juntas
+las formulaciones, repeticiones y configuraciones de un escenario.
+La sensibilidad al agrupar por intención o familia complementa la lectura;
+un agrupamiento con una sola familia no aporta una estimación útil de
+variación entre familias. Las ejecuciones repetidas no se tratan como
+observaciones independientes.
 
-El informe mostrará el cumplimiento por configuración, familia y
-formulación, con denominadores y cobertura. Los bloques de composición,
-límites y ambigüedad tendrán resultados propios. No se construirá una
-única tasa global que mezcle cumplimiento de planes con adecuación de
-rechazos. Los análisis secundarios se identificarán como tales y no
-sustituirán la hipótesis principal después de observar los resultados.
+Los intervalos de la comparación principal se calculan sobre los primeros
+intentos de la selección final.
+Los bloques mantienen resultados separados; no se
+construye una tasa global que mezcle cumplimiento, rechazos adecuados
+y aclaraciones.
 
-Se presentarán también consistencia, distribución de latencias y recursos,
-frecuencia de errores y ejemplos trazables. Una matriz de confusión solo
-se utilizará si las fichas definen clases de respuesta comparables; cuando
-admitan varias clases correctas, se declarará su tratamiento. El resultado
-principal no se reducirá a reproducción literal de una expansión CLIPS.
-
-\section{Controles y alcance de las conclusiones}
+\subsection{Límites de interpretación}
 \label{sec:limites_experimento_cap6}
 
-El conjunto final se reservará respecto del desarrollo local. Si se utiliza
-posteriormente para corregir el sistema, una nueva evaluación se identificará
-como otra versión. Las exclusiones seguirán criterios previos o incidencias
-justificadas, conservando su efecto en los denominadores; no se eliminarán
-casos porque revelen errores de una configuración.
+El estudio combina evaluación e iteración sobre configuración y criterios.
+Las revisiones posteriores a observar respuestas se documentan en el
+Apéndice~\ref{app:campanas_finales}; no se describe la comparación como
+una prueba reservada que permanece inalterada durante todo el proceso.
+La trazabilidad permite examinar esas decisiones, pero no elimina sus
+efectos sobre la interpretación de los resultados.
 
-El registro final vinculará protocolo, fichas, referencias, configuraciones,
-respuestas y dictámenes. Las correcciones de evaluación conservarán sus
-versiones y motivos. El cierre de datos y configuraciones se realizará
-antes de iniciar la campaña final, de modo que lo reportado corresponda
-al procedimiento realmente aplicado.
-
-La revisión humana, el alcance del contrato y las condiciones del proveedor
-pueden limitar la evaluación. Se documentarán los controles efectivamente
-realizados y cualquier desviación. El conjunto reservado no demuestra por
-sí solo generalización a familias inéditas ni elimina el posible solapamiento
-con datos del proveedor. Los resultados caracterizarán el comportamiento
-simbólico de las configuraciones en el dominio examinado; la percepción,
-navegación, manipulación e interacción físicas requieren una evaluación
-diferente. Con estos límites, el capítulo siguiente presentará los resultados
-y las discrepancias observadas bajo el protocolo aplicado.
+Los intervalos describen variación de los escenarios y dictámenes
+utilizados. Las conclusiones se limitan a las órdenes, contratos y
+configuraciones examinados, sin atribuir diferencias exclusivamente a
+una arquitectura ni extrapolar el resultado a éxito físico. La percepción,
+navegación, manipulación e interacción en el robot requieren una evaluación
+operativa distinta.

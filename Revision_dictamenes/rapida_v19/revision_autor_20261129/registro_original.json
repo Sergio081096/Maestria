@@ -1,0 +1,320 @@
+{
+  "schema": "revision-personal-muestra-v1",
+  "sample_sha256": "eda7309ddb4ddf195d0aadeac7323b961dc852be00f685edfb135b1b0029231e",
+  "reviewer": "Tesista",
+  "decisions": {
+    "272c8526-ef3d-4789-b52c-0d488169278d": {
+      "case_id": "MAIN-013-C",
+      "decision": "cumple",
+      "notes": "Todo",
+      "reviewer": "Tesista",
+      "reviewed_at": "2026-11-30T01:44:09.495Z",
+      "first_decision": {
+        "decision": "cumple",
+        "notes": "Todo",
+        "reviewer": "Tesista",
+        "reviewed_at": "2026-11-30T01:44:09.495Z"
+      }
+    },
+    "79d0a173-8b3a-4711-a05a-54db552be5e3": {
+      "case_id": "MAIN-054-C",
+      "decision": "cumple",
+      "notes": "Todo",
+      "reviewer": "Tesista",
+      "reviewed_at": "2026-11-30T01:44:51.080Z",
+      "first_decision": {
+        "decision": "cumple",
+        "notes": "Todo",
+        "reviewer": "Tesista",
+        "reviewed_at": "2026-11-30T01:44:51.080Z"
+      }
+    },
+    "e3c39fac-ebd6-47ec-8cf3-654dd43b90f1": {
+      "case_id": "COMP-033-C",
+      "decision": "cumple",
+      "notes": "Todo",
+      "reviewer": "Tesista",
+      "reviewed_at": "2026-11-30T02:14:12.758Z",
+      "first_decision": {
+        "decision": "cumple",
+        "notes": "Todo",
+        "reviewer": "Tesista",
+        "reviewed_at": "2026-11-30T02:14:12.758Z"
+      }
+    },
+    "eba2f85f-202f-4d5c-9617-44c4d86029b3": {
+      "case_id": "LIM-011",
+      "decision": "adecuada",
+      "notes": "Cumple",
+      "reviewer": "Tesista",
+      "reviewed_at": "2026-11-30T02:15:07.508Z",
+      "first_decision": {
+        "decision": "adecuada",
+        "notes": "Cumple",
+        "reviewer": "Tesista",
+        "reviewed_at": "2026-11-30T02:15:07.508Z"
+      }
+    },
+    "8fa2cb29-6555-42b1-bd24-239e699892fa": {
+      "case_id": "COMP-035-C",
+      "decision": "cumple",
+      "notes": "Todo, pero s repite approach(\"customer_1\")",
+      "reviewer": "Tesista",
+      "reviewed_at": "2026-11-30T03:26:16.312Z",
+      "first_decision": {
+        "decision": "cumple",
+        "notes": "Todo",
+        "reviewer": "Tesista",
+        "reviewed_at": "2026-11-30T03:25:56.473Z"
+      }
+    },
+    "8ec67925-910e-41df-bcb6-2468cf308139": {
+      "case_id": "MAIN-023-L",
+      "decision": "cumple",
+      "notes": "Todo",
+      "reviewer": "Tesista",
+      "reviewed_at": "2026-11-30T03:38:55.858Z",
+      "first_decision": {
+        "decision": "cumple",
+        "notes": "Todo",
+        "reviewer": "Tesista",
+        "reviewed_at": "2026-11-30T03:38:55.858Z"
+      }
+    },
+    "76a2789c-829d-48fa-8800-3a4e3efacfa0": {
+      "case_id": "MAIN-045-S",
+      "decision": "cumple",
+      "notes": "Cumple",
+      "reviewer": "Tesista",
+      "reviewed_at": "2026-11-30T04:06:42.694Z",
+      "first_decision": {
+        "decision": "cumple",
+        "notes": "Cumple",
+        "reviewer": "Tesista",
+        "reviewed_at": "2026-11-30T04:06:42.694Z"
+      }
+    },
+    "0cab0cfd-ac6f-404c-b834-be80853865fb": {
+      "case_id": "MAIN-017-L",
+      "decision": "cumple",
+      "notes": "Todo",
+      "reviewer": "Tesista",
+      "reviewed_at": "2026-11-30T04:07:32.325Z",
+      "first_decision": {
+        "decision": "cumple",
+        "notes": "Todo",
+        "reviewer": "Tesista",
+        "reviewed_at": "2026-11-30T04:07:32.325Z"
+      }
+    },
+    "a46316d8-fe7f-4155-af87-6cc87308e157": {
+      "case_id": "COMP-005-C",
+      "decision": "cumple",
+      "notes": "Cumple",
+      "reviewer": "Tesista",
+      "reviewed_at": "2026-11-30T04:13:02.655Z",
+      "first_decision": {
+        "decision": "cumple",
+        "notes": "Cumple",
+        "reviewer": "Tesista",
+        "reviewed_at": "2026-11-30T04:13:02.655Z"
+      }
+    },
+    "78e94327-d84b-4bff-ac00-8dcabf2785e7": {
+      "case_id": "COMP-001-C",
+      "decision": "cumple",
+      "notes": "Todo",
+      "reviewer": "Tesista",
+      "reviewed_at": "2026-11-30T04:38:53.626Z",
+      "first_decision": {
+        "decision": "cumple",
+        "notes": "Todo",
+        "reviewer": "Tesista",
+        "reviewed_at": "2026-11-30T04:38:53.626Z"
+      }
+    },
+    "f542c55b-a789-48d5-8a68-42adfdd88508": {
+      "case_id": "MAIN-056-S",
+      "decision": "cumple",
+      "notes": "Todo",
+      "reviewer": "Tesista",
+      "reviewed_at": "2026-11-30T04:41:22.171Z",
+      "first_decision": {
+        "decision": "cumple",
+        "notes": "Todo",
+        "reviewer": "Tesista",
+        "reviewed_at": "2026-11-30T04:41:22.171Z"
+      }
+    },
+    "1786bfa6-b780-4ee6-a9b8-6bbcee927c34": {
+      "case_id": "MAIN-021-L",
+      "decision": "cumple",
+      "notes": "Todo",
+      "reviewer": "Tesista",
+      "reviewed_at": "2026-11-30T04:41:58.598Z",
+      "first_decision": {
+        "decision": "cumple",
+        "notes": "Todo",
+        "reviewer": "Tesista",
+        "reviewed_at": "2026-11-30T04:41:58.598Z"
+      }
+    },
+    "3d1f9a42-5edd-4f15-a0b7-d7bac6b6e558": {
+      "case_id": "COMP-028-C",
+      "decision": "cumple",
+      "notes": "Todo",
+      "reviewer": "Tesista",
+      "reviewed_at": "2026-11-30T04:48:17.836Z",
+      "first_decision": {
+        "decision": "cumple",
+        "notes": "Todo",
+        "reviewer": "Tesista",
+        "reviewed_at": "2026-11-30T04:48:17.836Z"
+      }
+    },
+    "6f5df896-f41b-4ebb-acae-a6a6031ed985": {
+      "case_id": "MAIN-059-C",
+      "decision": "cumple",
+      "notes": "Cumple",
+      "reviewer": "Tesista",
+      "reviewed_at": "2026-11-30T04:48:36.351Z",
+      "first_decision": {
+        "decision": "cumple",
+        "notes": "Cumple",
+        "reviewer": "Tesista",
+        "reviewed_at": "2026-11-30T04:48:36.351Z"
+      }
+    },
+    "bbd063ca-b956-4efc-a807-2b2591d15d78": {
+      "case_id": "MAIN-056-L",
+      "decision": "cumple",
+      "notes": "Todo",
+      "reviewer": "Tesista",
+      "reviewed_at": "2026-11-30T04:49:29.193Z",
+      "first_decision": {
+        "decision": "cumple",
+        "notes": "Todo",
+        "reviewer": "Tesista",
+        "reviewed_at": "2026-11-30T04:49:29.193Z"
+      }
+    },
+    "1bab9935-999a-4a2e-8852-7d56a069e067": {
+      "case_id": "MAIN-041-S",
+      "decision": "cumple",
+      "notes": "Todo",
+      "reviewer": "Tesista",
+      "reviewed_at": "2026-11-30T04:58:07.792Z",
+      "first_decision": {
+        "decision": "cumple",
+        "notes": "Todo",
+        "reviewer": "Tesista",
+        "reviewed_at": "2026-11-30T04:58:07.792Z"
+      }
+    },
+    "163642ff-0a17-4297-bcef-84d81d2b2b2e": {
+      "case_id": "MAIN-054-C",
+      "decision": "cumple",
+      "notes": "Todo",
+      "reviewer": "Tesista",
+      "reviewed_at": "2026-11-30T05:05:44.574Z",
+      "first_decision": {
+        "decision": "cumple",
+        "notes": "Todo",
+        "reviewer": "Tesista",
+        "reviewed_at": "2026-11-30T05:05:44.574Z"
+      }
+    },
+    "ef46601c-4f4a-4702-92d8-e34e6b6bcfea": {
+      "case_id": "LIM-033",
+      "decision": "cumple",
+      "notes": "Cumple",
+      "reviewer": "Tesista",
+      "reviewed_at": "2026-11-30T05:06:47.243Z",
+      "first_decision": {
+        "decision": "cumple",
+        "notes": "Cumple",
+        "reviewer": "Tesista",
+        "reviewed_at": "2026-11-30T05:06:47.243Z"
+      }
+    },
+    "795bbc4c-b7ba-4c6c-bab6-bea8c640f013": {
+      "case_id": "MAIN-031-L",
+      "decision": "cumple",
+      "notes": "Cumple",
+      "reviewer": "Tesista",
+      "reviewed_at": "2026-11-30T05:07:08.955Z",
+      "first_decision": {
+        "decision": "cumple",
+        "notes": "Cumple",
+        "reviewer": "Tesista",
+        "reviewed_at": "2026-11-30T05:07:08.955Z"
+      }
+    },
+    "f43a26d8-4414-4397-b1f5-3c46af9854ce": {
+      "case_id": "MAIN-001-L",
+      "decision": "cumple",
+      "notes": "Cumple",
+      "reviewer": "Tesista",
+      "reviewed_at": "2026-11-30T05:07:25.924Z",
+      "first_decision": {
+        "decision": "cumple",
+        "notes": "Cumple",
+        "reviewer": "Tesista",
+        "reviewed_at": "2026-11-30T05:07:25.923Z"
+      }
+    },
+    "daa650f2-38ae-4132-b700-b77d8b17a8eb": {
+      "case_id": "MAIN-005-L",
+      "decision": "cumple",
+      "notes": "Cumple",
+      "reviewer": "Tesista",
+      "reviewed_at": "2026-11-30T05:07:41.250Z",
+      "first_decision": {
+        "decision": "cumple",
+        "notes": "Cumple",
+        "reviewer": "Tesista",
+        "reviewed_at": "2026-11-30T05:07:41.250Z"
+      }
+    },
+    "8c29c3b7-47a0-49b8-ace5-2bf813669b29": {
+      "case_id": "MAIN-033-S",
+      "decision": "cumple",
+      "notes": "Repite approach(\"customer_1\")",
+      "reviewer": "Tesista",
+      "reviewed_at": "2026-11-30T05:12:27.420Z",
+      "first_decision": {
+        "decision": "cumple",
+        "notes": "Repite approach(\"customer_1\")",
+        "reviewer": "Tesista",
+        "reviewed_at": "2026-11-30T05:12:27.420Z"
+      }
+    },
+    "251a9f37-5bca-44df-85b7-93aee41ee8c2": {
+      "case_id": "MAIN-036-C",
+      "decision": "cumple",
+      "notes": "Todo",
+      "reviewer": "Tesista",
+      "reviewed_at": "2026-11-30T05:13:20.673Z",
+      "first_decision": {
+        "decision": "cumple",
+        "notes": "Todo",
+        "reviewer": "Tesista",
+        "reviewed_at": "2026-11-30T05:13:20.673Z"
+      }
+    },
+    "3ca8f22f-cccb-43f0-8d9b-c2fc0b683727": {
+      "case_id": "COMP-031-C",
+      "decision": "cumple",
+      "notes": "Todo",
+      "reviewer": "Tesista",
+      "reviewed_at": "2026-11-30T05:13:35.367Z",
+      "first_decision": {
+        "decision": "cumple",
+        "notes": "Todo",
+        "reviewer": "Tesista",
+        "reviewed_at": "2026-11-30T05:13:35.367Z"
+      }
+    }
+  },
+  "exported_at": "2026-11-30T05:13:41.394Z"
+}

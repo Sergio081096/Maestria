@@ -1,4 +1,4 @@
-\chapter{Metodología y diseño de las arquitecturas evaluadas}
+\chapter{Construcción del dominio y diseño metodológico}
 \label{ch:metodologia}
 
 En esta investigación se desarrolló una arquitectura para transformar
@@ -66,22 +66,14 @@ inicio y finalización. Estas condiciones permiten plantear la misma tarea
 a ambos sistemas, aunque cada uno utilice mecanismos distintos para
 representar y aplicar el conocimiento.
 
-Dado que entre las arquitecturas cambian también el modelo de lenguaje y
-su adaptación, las diferencias observadas no pueden atribuirse
-exclusivamente a la presencia de reglas. Las conclusiones se refieren al
-comportamiento de las configuraciones evaluadas dentro del dominio
-establecido.
-
 \subsection{Estrategia general de evaluación}
 \label{subsec:estrategia_evaluacion_cap4}
 
-La unidad de observación es el procesamiento de una orden por una configuración en una repetición. En el bloque principal, el dictamen es binario: cumplimiento completo cuando el plan satisface todos los requisitos, e incumplimiento si omite alguno o no se obtiene un plan evaluable. La cobertura parcial se utiliza para diagnosticar errores.
+La comparación utiliza las mismas órdenes para las tres configuraciones y toma el cumplimiento simbólico completo como medida principal. El diseño considera la relación entre reformulaciones y repeticiones de un mismo escenario; la definición de unidades, los denominadores y el análisis estadístico se desarrollan en el Capítulo~\ref{ch:validacion_experimentacion}.
 
-La comparación empareja las mismas órdenes y considera la dependencia entre reformulaciones y repeticiones de un escenario. El Capítulo~\ref{ch:validacion_experimentacion} establece denominadores, agregación e intervalos de confianza.
+Se incorpora el control auxiliar definido en la Sección~\ref{subsec:control_clips} para examinar el procesamiento posterior a la interpretación. El protocolo experimental establece su cobertura y tratamiento.
 
-El control auxiliar procesa referencias aprobadas mediante el mismo adaptador, reglas y estado inicial de Qwen--CLIPS. Se distinguen referencias aplicables, controles realizados, terminados y correctos. La ausencia de referencia no se cuenta como fallo ni como acierto del control.
-
-Se separaron los datos utilizados para ajustar o corregir componentes de los destinados a la comparación. La revisión de referencias precede a la observación de respuestas. La experiencia física en RoboCup se documenta aparte, conforme al alcance del capítulo 1.
+El diseño distingue los datos de ajuste, desarrollo y comparación, y establece revisar las referencias antes de observar respuestas. En la ejecución, algunas configuraciones, referencias y condiciones del escenario reciben revisiones posteriores; el Capítulo~\ref{ch:validacion_experimentacion} y el Apéndice~\ref{app:campanas_finales} documentan su alcance. La experiencia de RoboCup se describe por separado en la Sección~\ref{sec:experiencia_robocup}.
 
 \section{Construcción del dominio experimental}
 \label{sec:construccion_dominio}
@@ -133,12 +125,12 @@ También se distinguió una ubicación de navegación de un soporte de colocaci�
 
 La configuración de evaluación identifica la versión de los catálogos utilizados en la generación y en las instrucciones de GPT. La alineación del adaptador se comprueba mediante sus transformaciones y hechos de salida, pues no consulta directamente esos catálogos.
 
-Los catálogos concretan $K$, pero el contexto $C$ y el contrato $\mathcal{D}$ se documentan por separado, conforme a la Sección~\ref{subsec:contexto_contrato_estado}. Para cada caso deben fijarse el estado inicial $S_0$, los supuestos de identidad y ubicación y las condiciones necesarias para juzgar los efectos de las acciones. Compartir nombres de entidades no demuestra por sí solo que ambas arquitecturas reciban condiciones equivalentes.
+Los catálogos concretan $K$, mientras que el contexto $C$ y el contrato $\mathcal{D}$ se documentan por separado, conforme a la Sección~\ref{subsec:contexto_contrato_estado}. Para cada caso se especifican el estado inicial $S_0$, los supuestos de identidad y ubicación y las condiciones necesarias para juzgar los efectos de las acciones.
 
 En la comparación computacional, $S_0$ se fija con ubicación desconocida
 y ausencia de objeto sostenido. Este valor inicial corresponde a la
 representación del planificador. En Justina, las herramientas de navegación
-y manipulación manejan la información de estado necesaria para resolver
+y manipulación manejan la información del estado necesaria para resolver
 las operaciones solicitadas; la relación con el estado previsto por CLIPS
 se describe en la Sección~\ref{subsec:estado_simbolico_impl}.
 
@@ -188,7 +180,7 @@ Estos identificadores deben permitir agrupar formulaciones y repeticiones sin co
 
 Las etiquetas del conjunto de entrenamiento utilizan el vocabulario canónico de la Tabla~\ref{tab:vocabulario_goals} y conservan el orden de los objetivos. Se denotan mediante $G_{\mathrm{etq}}$ para distinguir su procedencia de las referencias experimentales $G_{\mathrm{ref}}$. Para construirlas se desarrollaron funciones semánticas asociadas con las familias de comandos, que transforman las entidades y relaciones del contexto de generación en objetivos.
 
-La construcción es programática: la etiqueta se obtiene del contexto con
+La construcción es automática: la etiqueta se obtiene del contexto con
 el que se produce la instrucción, sin solicitar una interpretación al
 modelo sometido al ajuste. En las tareas compuestas, las funciones
 propagan el objeto o la persona de referencia hacia las subtareas
@@ -197,8 +189,6 @@ tipo mediante \texttt{kind}, mientras que los argumentos conservan los
 destinos, destinatarios y atributos relevantes.
 
 La Figura~\ref{fig:ejemplo_muestra_cap4} muestra dos formulaciones del corpus que comparten etiqueta, junto con los campos de generación y metadatos que las vinculan.
-
-La revisión manual inicial de pares orden--objetivos fue parcial; se complementó con comprobaciones automatizadas de etiquetas y propiedades de generación, sin constituir una anotación independiente y exhaustiva del corpus.
 
 Los controles de la Sección~\ref{subsec:validacion_datos} detectan errores de contrato y de composición, pero no sustituyen una comparación semántica independiente entre cada instrucción y su etiqueta. Un error compartido por la función generadora y sus controles puede propagarse a varias muestras.
 
@@ -211,7 +201,7 @@ distinción entre objetivos y acciones ejecutables: la expansión de
 \subsection{Referencias para la evaluación comparativa}
 \label{subsec:referencias_experimentales}
 
-Las referencias finales comparten el formato canónico de las etiquetas, pero requieren una revisión de la orden y de sus condiciones de escenario antes de observar las respuestas de los sistemas. Una etiqueta generada puede servir como propuesta; su origen automático no acredita que sea una referencia aprobada.
+Las referencias finales comparten el formato canónico de las etiquetas. El criterio de diseño es revisar la orden y sus condiciones de escenario antes de observar las respuestas; las correcciones posteriores conservan su versión y procedencia, según el Apéndice~\ref{app:campanas_finales}. Una etiqueta generada puede servir como propuesta, pero su origen automático no acredita que sea una referencia aprobada.
 
 Cada caso debe establecer las subtareas, restricciones, dependencias y clases de respuesta admisibles. Cuando proceda un plan, se revisan los objetivos de referencia y los efectos requeridos, admitiendo alternativas que cumplan la tarea. Cuando proceda aclaración o rechazo, se fijan los criterios para juzgar su adecuación. Las referencias y decisiones de revisión deben conservar su procedencia y versión.
 
@@ -226,7 +216,7 @@ La Figura~\ref{fig:construccion_dataset_cap4} resume el procedimiento de generac
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{Figures/construccion_dataset_cap4.pdf}
-    \caption{Construcción del conjunto de datos a partir de catálogos y estructuras de tareas. El balance guía la selección y redistribución de cuotas; la comprobación con CLIPS examina la expansión de las secuencias seleccionadas. Elaboración propia.}
+    \caption{Construcción del conjunto de datos a partir de catálogos y estructuras de tareas. El balance guía la selección y redistribución de cuotas; la comprobación con CLIPS examina la expansión de las secuencias seleccionadas.}
     \label{fig:construccion_dataset_cap4}
 \end{figure}
 
@@ -237,7 +227,7 @@ La Figura~\ref{fig:ejemplo_muestra_cap4} ilustra la separación entre las planti
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{Figures/ejemplo_construccion_muestra_cap4.pdf}
-    \caption{Construcción de dos muestras de entrenamiento con campos compartidos y variantes lingüísticas distintas. Las órdenes y sus etiquetas corresponden a dos filas del corpus; se verificaron las plantillas y la función semántica que las construyen. La etiqueta se obtiene del contexto de generación, sin inferencia de Qwen ni expansión a un plan. Elaboración propia.}
+    \caption{Construcción de dos muestras de entrenamiento con campos compartidos y variantes lingüísticas distintas. Las órdenes y sus etiquetas corresponden a dos filas del corpus; se verificaron las plantillas y la función semántica que las construyen. La etiqueta se obtiene del contexto de generación, sin inferencia de Qwen ni expansión a un plan.}
     \label{fig:ejemplo_muestra_cap4}
 \end{figure}
 
@@ -370,7 +360,7 @@ La Figura~\ref{fig:separacion_conjuntos_cap4} distingue la partición del corpus
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{Figures/separacion_conjuntos_cap4.pdf}
-    \caption{Función de los datos de ajuste, desarrollo y evaluación final. El corpus de ajuste permite entrenar y seleccionar los adaptadores; las pruebas de desarrollo orientan las correcciones. La prueba final se reserva para comparar configuraciones fijadas sobre órdenes y referencias revisadas. Elaboración propia.}
+    \caption{Función de los datos de ajuste, desarrollo y evaluación final. Las versiones de campaña y las revisiones posteriores de configuración, referencias y criterios se distinguen en el análisis consolidado.}
     \label{fig:separacion_conjuntos_cap4}
 \end{figure}
 
@@ -380,17 +370,21 @@ Por ello, los resultados sobre esta división describen el comportamiento
 de los modelos bajo la distribución generada y no bastan para establecer su
 capacidad de generalización a formulaciones independientes.
 
-La auditoría de la prueba final debe distinguir coincidencias literales, normalizadas y estructurales con el corpus de ajuste y con los datos de desarrollo. La ausencia de duplicados textuales no acredita familias inéditas. Si se comparten familias o firmas entrenadas, las conclusiones deben referirse a nuevas instancias o formulaciones de esas estructuras, según la evidencia disponible. No se conoce el posible solapamiento con los datos de entrenamiento del proveedor GPT.
+Se compararon las 300 órdenes finales con el corpus de ajuste de
+40\,000 muestras, las 48 pruebas funcionales y el piloto de 60 órdenes.
+El análisis distinguió coincidencias textuales exactas, normalizadas y
+estructurales, según el procedimiento de la
+Sección~\ref{subsec:solapamiento_cap6}. La comparación con el corpus
+comprende conjuntamente entrenamiento y validación.
 
-
-La prueba final se reserva para la comparación conforme al esquema de la Figura~\ref{fig:separacion_conjuntos_cap4}. Las reformulaciones de una misma intención se identifican como grupo y el procedimiento audita su relación con los datos de desarrollo. El procedimiento y las condiciones de independencia se especifican en el Capítulo~\ref{ch:validacion_experimentacion}.
+La evaluación final compara las configuraciones conforme a la función de datos indicada en la Figura~\ref{fig:separacion_conjuntos_cap4}, sin acreditar una reserva inalterada durante todo el proceso. Las reformulaciones de una misma intención se identifican como grupo y se examina su relación con los datos de desarrollo. El procedimiento y los límites de independencia se especifican en el Capítulo~\ref{ch:validacion_experimentacion}.
 
 Durante el desarrollo se utilizaron además 48 comandos para comprobar el
 funcionamiento del sistema. Estos casos constituyen una prueba funcional
 y se mantienen separados de la evaluación experimental. Su descripción
 corresponde a la verificación de la implementación.
 
-El protocolo final recoge además un piloto de 60 órdenes utilizado para desarrollar la comparación. Los 48 comandos funcionales y las 60 órdenes tienen propósitos diferentes y no se suman para describir la diversidad de tareas. Los ejemplos usados para corregir los sistemas, incluidos los del piloto, se mantienen fuera de la prueba final.
+El protocolo final recoge además un piloto de 60 órdenes utilizado para desarrollar la comparación. Los 48 comandos funcionales y las 60 órdenes tienen propósitos diferentes y no se suman para describir la diversidad de tareas. Sus resultados se conservan como registros de desarrollo y no se suman a las ejecuciones finales; las estructuras compartidas se examinan mediante el análisis de solapamiento.
 
 
 
@@ -423,26 +417,21 @@ en hechos y ejecuta las reglas. Se comprueba que no queden objetivos
 pendientes, que no se emita la respuesta correspondiente a un objetivo no
 soportado y que se produzca la señal de finalización
 \texttt{GPSR\_DONE}. La aceptación indica que la secuencia satisface estas
-condiciones de expansión, sin acreditar por sí sola el cumplimiento
-semántico o físico de la tarea.
+condiciones de expansión.
 
 La auditoría recorre etiquetas válidas en orden de archivo hasta un límite configurado; las pruebas del generador seleccionan un ejemplo por familia del lote. Son controles parciales de expansión. Los resultados y la cobertura comprobada se presentan en la Sección~\ref{sec:implementacion_dataset}.
 
-Los metadatos describen procedencia y estructura, pero no registran el resultado individual de CLIPS. La evaluación independiente utiliza referencias revisadas a partir de la intención y las capacidades declaradas, sin condicionar su aprobación a que CLIPS resuelva el caso.
+Los metadatos describen procedencia y estructura, pero no registran el resultado individual de CLIPS. La comparación final utiliza referencias revisadas a partir de la intención y las capacidades declaradas, sin condicionar su aprobación a que CLIPS resuelva el caso.
 
 
 
 \section{Diseño de la arquitectura Qwen--CLIPS}
 \label{sec:diseno_qwen_clips}
 
-\subsection{Función asignada a Qwen}
-
-Se especializaron las variantes base Qwen2.5-3B y Qwen2.5-7B para producir objetivos canónicos serializados en JSON. Ambas comparten representación, corpus y procesamiento simbólico posterior. La interfaz permite examinar la interpretación antes de su expansión en acciones.
-
 \subsection{Especialización para interpretación semántica}
 \label{subsec:especializacion_qwen}
 
-Ambas variantes base se especializan con el mismo procedimiento supervisado. La comparación no incluye variantes Instruct y, por tanto, no evalúa qué punto de partida sería superior para esta tarea.
+Las variantes base Qwen2.5-3B y Qwen2.5-7B se especializan para producir objetivos canónicos serializados en JSON. Comparten representación, corpus, procedimiento supervisado y procesamiento simbólico posterior. La comparación no incluye variantes Instruct y, por tanto, no evalúa qué punto de partida sería superior para esta tarea.
 
 La especialización se realizó mediante aprendizaje supervisado con los
 pares de instrucciones y objetivos construidos para el dominio. Cada
@@ -451,21 +440,7 @@ respuesta esperada. Los metadatos de generación se conservaron para el
 análisis del conjunto y no se incluyeron en la respuesta que el modelo
 aprende a producir.
 
-Para concentrar el ajuste en la generación de los objetivos, se calculó
-la pérdida sobre los tokens de la respuesta, excluyendo las posiciones
-del prompt y del relleno. Se utilizó QLoRA \cite{dettmers2023qlora} con el modelo base cuantizado
-a cuatro bits y adaptadores entrenables, lo que permitió especializarlo
-dentro de los recursos de cómputo disponibles.
-
-Para mantener condiciones comparables, ambos ajustes compartieron el
-número de épocas, la tasa de aprendizaje, la configuración de los
-adaptadores y un lote efectivo de ocho muestras. El lote por dispositivo
-y la acumulación de gradientes se ajustaron para cada variante,
-conservando ese tamaño efectivo. Sus valores se presentan en la
-Tabla~\ref{tab:hiperparametros_qwen}; la organización de los datos se
-describe en la Sección~\ref{subsec:particiones_ajuste}.
-
-La selección se realizó por separado para cada modelo mediante el menor valor de pérdida de validación (\texttt{eval\_loss}), con restauración automática del checkpoint seleccionado al terminar. Compartir el criterio no implica seleccionar el mismo paso de entrenamiento.
+Se utiliza QLoRA \cite{dettmers2023qlora} para ajustar los intérpretes dentro de los recursos disponibles. Ambos entrenamientos comparten el criterio de pérdida sobre la respuesta, las condiciones de especialización y la selección por menor pérdida de validación. La Sección~\ref{subsec:seleccion_checkpoint_qwen} documenta la selección y la Tabla~\ref{tab:hiperparametros_qwen} reúne los hiperparámetros; la organización de los datos corresponde a la Sección~\ref{subsec:particiones_ajuste}.
 
 Durante el desarrollo se exploró inicialmente Qwen2.5-0.5B.
 Las pruebas realizadas mostraron limitaciones para las órdenes
@@ -483,7 +458,7 @@ cada modelo se presentan en el capítulo 5, junto con el procedimiento
 de entrenamiento.
 
 
-\subsection{Interfaz entre objetivos y planificación simbólica}
+\subsection{Interfaz y expansión simbólica de objetivos}
 
 La interfaz distingue cuatro operaciones, de acuerdo con el flujo conceptual del capítulo anterior:
 
@@ -499,16 +474,12 @@ El adaptador desarrollado incorpora normalización, inferencias de tipo y repara
 La conversión se evalúa por la conservación de entidades, atributos, relaciones y orden, considerando las heurísticas de tipo señaladas en la Sección~\ref{subsec:catalogos_cap4}. Perder un destino, confundir referentes u omitir una restricción solicitada constituye un error de adaptación. La Sección~\ref{subsec:separacion_etapas_cap4} establece cómo se examinan esas transformaciones; sus mecanismos y formatos se describen en la implementación.
 
 
-\subsection{Función asignada a CLIPS}
-
 Se implementaron reglas para expandir los objetivos en su orden de entrada, utilizando ubicación, posesión y contexto de interacción. Se incorporaron anuncios, control del foco y retorno al punto de instrucción como convenciones del contrato común. El estado y las precondiciones modelados son parciales; sus mecanismos y límites se presentan en la Sección~\ref{subsec:estado_simbolico_impl}.
 
-Una explicación hablada de que una subtarea no está soportada no sustituye su cumplimiento en el bloque principal. En los casos de reconocimiento de límites, se juzga la adecuación de la respuesta conforme a la ficha del caso.
+La adecuación de explicaciones sobre subtareas no soportadas se evalúa conforme a los criterios del Capítulo~\ref{ch:validacion_experimentacion}.
 
 \section{Diseño de la arquitectura GPT directo}
 \label{sec:diseno_gpt_directo}
-
-\subsection{Funciones asignadas al modelo}
 
 Se implementó GPT directo para generar objetivos y acciones en una misma respuesta, sin expansión con CLIPS. La especificación se elaboró a partir del dominio y de las convenciones operativas de Justina. Los dos productos se conservan para evaluar fidelidad y coherencia, conforme a la arquitectura del Capítulo~\ref{ch:formalizacion}.
 
@@ -530,8 +501,13 @@ facilitar su compatibilidad con el ejecutor.
 El conocimiento operativo se presenta así mediante instrucciones en la
 arquitectura directa y mediante reglas en el componente CLIPS. El registro de
 comparación identifica la versión del modelo, el prompt y sus
-configuraciones de generación, evitando modificar estas condiciones a
-partir de los resultados de la prueba final. El identificador de GPT, la versión del prompt y los parámetros de generación aplicables se documentan en el Capítulo~\ref{ch:implementacion}; la política de reintentos corresponde al Capítulo~\ref{ch:validacion_experimentacion}.
+configuraciones de generación para distinguir cada campaña. Las revisiones
+posteriores a observar respuestas se documentan en el
+Apéndice~\ref{app:campanas_finales}; no se atribuyen retrospectivamente a
+las consultas anteriores. El identificador de GPT y la configuración de
+la interfaz se describen en el Capítulo~\ref{ch:implementacion}; las
+condiciones de la campaña y los reintentos corresponden al
+Capítulo~\ref{ch:validacion_experimentacion}.
 
 La especificación debe reflejar el contrato del ejecutor, incluidas sus limitaciones confirmadas. Las reglas CLIPS son una fuente para recuperar convenciones, pero sus salidas no se adoptan automáticamente como soluciones correctas ni como secuencias obligatorias para GPT. No se incluyen las referencias ni los dictámenes esperados de los casos finales en las entradas del modelo.
 
@@ -541,7 +517,7 @@ La especificación debe reflejar el contrato del ejecutor, incluidas sus limitac
 
 Se definió una respuesta con estado, mensaje, objetivos, plan y marcas de inicio y cierre. JSON Schema restringe la estructura; los controles locales comprueban campos y convenciones del contrato. El esquema y los validadores se describen en la Sección~\ref{sec:implementacion_gpt}.
 
-Los estados son \texttt{executable}, \texttt{clarification} y \texttt{rejected}. Los dos últimos requieren un mensaje y no contienen acciones. En el bloque principal, aclarar innecesariamente o rechazar una orden resoluble cuenta como ausencia de plan correcto. Los casos ambiguos o fuera del dominio se analizan por separado, sin equiparar un error de validación de Qwen--CLIPS con una aclaración conversacional.
+Los estados son \texttt{executable}, \texttt{clarification} y \texttt{rejected}. Los dos últimos requieren un mensaje y no contienen acciones. Esta distinción permite representar decisiones conversacionales explícitas, diferentes de los errores de validación de Qwen--CLIPS. Su evaluación por bloque se establece en el Capítulo~\ref{ch:validacion_experimentacion}.
 
 \section{Diseño de la comparación}
 \label{sec:diseno_comparacion}
@@ -589,7 +565,7 @@ El procedimiento evalúa los objetivos \(G_{\mathrm{pred}}^{\mathrm{Qwen}}\) y \
 
 En Qwen--CLIPS se registran las transformaciones entre los objetivos recibidos antes de la adaptación local, su representación adaptada y los hechos. El análisis cuantifica los cambios de entidades, tipos, atributos, relaciones u orden, y examina si esos cambios conservan los requisitos de la instrucción. Cuando exista una referencia aplicable, ambas representaciones se contrastan con ella y se analiza cómo las discrepancias aparecen en el plan. Las diferencias de formato se distinguen de las pérdidas o alteraciones de significado.
 
-El control presentado en la Sección~\ref{subsec:estrategia_evaluacion_cap4} apoya la localización de errores posteriores a la interpretación. Las transformaciones observadas permiten describir la intervención del adaptador, pero no estimar por sí solas una mejora causal del sistema: esa conclusión requeriría una comparación adicional que aislara su intervención.
+El control auxiliar apoya este diagnóstico conforme a la Sección~\ref{subsec:estrategia_evaluacion_cap4}, al permitir contrastar la adaptación de la predicción con la de una referencia aprobada.
 
 Las diferencias entre el programa experimental y la integración
 con ROS 2 se documentan para delimitar qué resultados de la
@@ -607,7 +583,7 @@ experimental.
 
 El registro de la comparación identifica las versiones de datos, catálogos, modelos, adaptadores, reglas, prompt, esquema y validadores. Cada caso conserva su contexto, estado inicial, condiciones de inferencia y criterios de revisión. La implementación de estos registros se describe en el Capítulo~\ref{ch:implementacion}; el tamaño del conjunto final, las repeticiones, los tiempos límite, los reintentos y los métodos de análisis corresponden al Capítulo~\ref{ch:validacion_experimentacion}.
 
-El alcance de la comparación queda delimitado por la revisión del corpus descrita en la Sección~\ref{subsec:etiquetas_entrenamiento}, la variación controlada y la partición de ajuste de la Sección~\ref{subsec:particiones_ajuste}, y los mecanismos de adaptación y seguimiento parcial del estado. Los resultados caracterizan sistemas completos en el dominio evaluado y no aíslan el efecto del modelo, del ajuste o de las reglas. La prueba final se separa del desarrollo local, sin conocer el posible solapamiento con los datos del proveedor GPT. La evaluación computacional no mide éxito de ejecución física. Estas condiciones guían la interpretación de los resultados y el análisis de los límites de cobertura.
+Los límites del corpus y de las particiones se describen en las secciones anteriores; el Capítulo~\ref{ch:validacion_experimentacion} precisa el alcance del procedimiento efectivo y el Capítulo~\ref{ch:discusion} examina sus consecuencias para interpretar los resultados.
 
 Con esta organización, el diseño relaciona la construcción de datos,
 la especialización del intérprete y la generación de planes con

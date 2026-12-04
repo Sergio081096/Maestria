@@ -1,0 +1,147 @@
+{
+  "estado": "verificado",
+  "comprobaciones": [
+    "tab:respuestas_cap7",
+    "tab:objetivos_cap7",
+    "tab:cumplimiento_cap7",
+    "tab:intervalos_cap7",
+    "tab:robustez_cap7",
+    "tab:consistencia_cap7",
+    "tab:errores_cap7",
+    "tab:latencia_cap7",
+    "tab:recursos_cap7",
+    "Resumen: 93,89%",
+    "Resumen: 100%",
+    "Resumen: 98,67%",
+    "Resumen: 99%",
+    "Resumen: 75%",
+    "Resumen: 70%",
+    "Resumen: 300 órdenes",
+    "Resumen: cinco repeticiones",
+    "Tokens: input_tokens_known",
+    "Tokens: output_tokens_known",
+    "Tokens: cached_input_tokens_known",
+    "Costos comunicado vigente e históricos",
+    "Objetivos y recursos conservados",
+    "Producto sin cambios: Resultados_capitulo7/resumen.json",
+    "Producto sin cambios: Resultados_capitulo7/cumplimiento.csv",
+    "Producto sin cambios: Resultados_capitulo7/intervalos.csv",
+    "Producto sin cambios: Resultados_capitulo7/robustez.csv",
+    "Producto sin cambios: Figures/cumplimiento_primer_intento_cap7.pdf",
+    "Producto sin cambios: Figures/respuestas_por_bloque_cap7.pdf",
+    "Producto sin cambios: Figures/latencia_planes_cap7.pdf"
+  ],
+  "fuentes": "/home/sergio/Qwen2.5-7B",
+  "diferencias_huellas_fuentes": [
+    {
+      "source": "reports/analisis_final_20261109/metricas.json",
+      "previous_sha256": "e6596602012b1b8db2fbb9ef6d0e648c31eb8945aac6b8a97322550a819bf2e4",
+      "current_sha256": "405ce866153236ad4456950b7cec48aa34269c8e85ca60486881bb61308179d9"
+    }
+  ],
+  "alcance": "Cotejo numérico de nueve tablas, cifras del resumen, tokens, costos y productos. La interpretación de discusión y conclusiones requiere revisión editorial adicional.",
+  "reproduccion_paquete": {
+    "comando": "python3 reproducibilidad/material.py reproducir --salida reproducibilidad/salidas/cierre_tesis",
+    "estado": "passed",
+    "semantic_totals_match": true,
+    "paired_intervals_match": true,
+    "latency_match": true,
+    "consistency_match": true,
+    "tokens_match": true,
+    "verificacion_fuentes": {
+      "status": "passed",
+      "files_verified": 478,
+      "original_attempts": 4500,
+      "gpt_original_outputs": 1500,
+      "gpt_models": [
+        {
+          "requested": "gpt-5.6-terra",
+          "returned": "gpt-5.6-terra",
+          "responses": 1500
+        }
+      ],
+      "models": "pesos externos no requeridos para verificar resultados"
+    }
+  },
+  "recálculo_capitulo7": {
+    "resumen_completo_identico": true,
+    "csv_identicos": [
+      "cumplimiento.csv",
+      "intervalos.csv",
+      "robustez.csv"
+    ],
+    "figuras_conservadas_sin_cambios": true
+  },
+  "revision_editorial": {
+    "archivos": [
+      "TesisMaestria.tex",
+      "Ch07_Results.tex",
+      "Ch08_Discusion.tex",
+      "Ch09_Conclusions.tex"
+    ],
+    "resultado": "Cifras e interpretación coherentes con la campaña vigente. No se modificaron tasas, inferencias ni dictámenes. Las conclusiones mantienen la superioridad condicionada por bloque, la independencia limitada, el origen compartido de principal y robustez, la menor latencia de 7B sin causa determinada y la ausencia de comparación del costo total."
+  },
+  "paquete": {
+    "nombre": "qwen-clips-tesis-v19-20261129-final.tar.gz",
+    "sha256": "283d66acccd85997d009fd78debfa5e44edd2440e750282dcb9df425acf015de",
+    "archivos_inventariados": 478,
+    "inventario_y_archivos_verificados": true,
+    "diferencias_copia_trabajo": [
+      "reports/README.md"
+    ],
+    "revision_personal_posterior_fuera_del_paquete": true
+  },
+  "revision_personal": {
+    "total_muestra": 24,
+    "revisadas": 24,
+    "sin_revisar": 0,
+    "coinciden": 24,
+    "discrepan": 0,
+    "no_determinables": 0,
+    "primera_valoracion_coincide": 24,
+    "alcance": "24 respuestas individuales, sin extrapolar aprobación al grupo ni a las 4500 ejecuciones. Auditoría descriptiva; no estimación representativa ni segunda revisión independiente.",
+    "estado": "Muestra revisada sin discrepancias registradas; documentar alcance en metodología",
+    "registro_sha256": "6a5ecd68dbbed7342ec087ac45a1b2cf8458e98e04b25392f3cfa98af78175d9",
+    "tratamiento_motivos": "Excluidos de la comparación y del CSV por indicación del autor; conservados sin interpretar en el registro original."
+  },
+  "justificacion_actualizacion_huella": "El archivo metricas.json tiene una huella nueva; el recálculo desde la copia congelada verificó que el resumen completo y los CSV utilizados por la tesis son idénticos. Se conserva la huella anterior en el manifiesto y en este registro.",
+  "huellas_documentos_revisados": {
+    "TesisMaestria.tex": "95b1febc01510dfb2b73adfa579ecc45e0225b524238cad1206f598826052e18",
+    "Ch07_Results.tex": "df461bd30b028a73809d8558eac0bd933cee19286e4185a76ee1b0fa97079569",
+    "Ch08_Discusion.tex": "6e837cadc39f28d15a1f5f726383a48a933325e3cc427b0b34610b4abd865639",
+    "Ch09_Conclusions.tex": "bbe95a0a80a4456b3aa6024c92bc3be6829c3a742c1dd92ff18a3506d3114357",
+    "Appendix_Operation.tex": "346235bcb922253599de0ae257de4a0725f8baa764a8d60a105e9f70906ba531",
+    "Ch03_TheoreticalFramework.tex": "f78cf3bfe4a8166f9a35a71cb6dc15f0f240697d691f896f1f5ded0fa739da4d",
+    "Ch05_Implementation.tex": "fd1f79c6da90068f2bc5ff9c4ec90962976ffa4e7a5b376290217ab49db0f6f2"
+  },
+  "pdf_final": {
+    "archivo": "TesisMaestria.pdf",
+    "sha256": "37712eefc4c963e3746919df531bd62864c2ee4d00771d61883b0d587d071c2b",
+    "paginas": 152,
+    "compilacion": "correcta; sin citas ni referencias sin resolver"
+  },
+  "revision_visual": {
+    "fecha_local": "2026-11-30",
+    "alcance": "Inspección visual de las 153 páginas iniciales mediante imágenes, ampliación de la gráfica de latencia y comprobación de las páginas afectadas después de recompilar.",
+    "paginas_finales": 152,
+    "correcciones": [
+      "Encabezados sin 0.0 en los preliminares ni A.7 arrastrado a referencias.",
+      "Eliminada la hoja vacía entre índices y capítulo 1.",
+      "Tabla de vocabulario: columnas y alineación ajustadas para conservar answer_question sin corte.",
+      "Plan completo del ejemplo de implementación en una página, con tipografía mayor.",
+      "Control de líneas viudas, huérfanas y separación de palabras entre páginas.",
+      "Encabezados de las tablas de consistencia y recursos sin cortes internos de palabras.",
+      "Tabla de síntesis de discusión colocada junto al texto; eliminada una página con solo dos líneas."
+    ],
+    "comprobaciones": {
+      "paginas_vacias": [],
+      "texto_fuera_margenes_con_tolerancia_5pt": [],
+      "encabezados_incorrectos": [],
+      "pagina_pdf_plan_completo": 95,
+      "cotejo_numerico": "verificado",
+      "cifras_y_figuras_cientificas_sin_cambios": true
+    },
+    "elementos_institucionales": "Diferidos hasta la revisión de los jueces, por instrucción del autor.",
+    "observacion_compilador": "Persiste el aviso previo de 0.79796 pt en una referencia bibliográfica, sin recorte visual del texto."
+  }
+}
